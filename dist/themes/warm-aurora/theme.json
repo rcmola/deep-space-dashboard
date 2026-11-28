@@ -1,0 +1,76 @@
+{
+  "id": "warm-aurora",
+  "name": {
+    "en": "Warm Aurora",
+    "tr": "Sıcak Aurora",
+    "de": "Warme Aurora",
+    "es": "Aurora cálida"
+  },
+  "author": "rcmola",
+  "version": "1.0.0",
+  "palette": [
+    {
+      "name": "Cream",
+      "hex": "#f7f4ed"
+    },
+    {
+      "name": "Ink",
+      "hex": "#1c1c1c"
+    },
+    {
+      "name": "Blue",
+      "hex": "#3d6dff"
+    },
+    {
+      "name": "Violet",
+      "hex": "#8b5cf6"
+    },
+    {
+      "name": "Pink",
+      "hex": "#ff3d8b"
+    },
+    {
+      "name": "Coral",
+      "hex": "#ff5a36"
+    },
+    {
+      "name": "Orange",
+      "hex": "#ff9a3c"
+    }
+  ],
+  "tokens": {
+    "--ds-font": "'Inter', 'Helvetica Neue', Arial, sans-serif",
+    "--ds-radius-k": "1.3",
+    "--ds-glass-blur": "18px",
+    "--ds-blob-blur": "80px",
+    "--ds-bg": "url(%THEME%/bg.webp) center / cover no-repeat, linear-gradient(180deg, #ece2f6 0%, #f7f4ed 32%, #f7f4ed 70%, #fcd3c4 100%)",
+    "--ds-blob1-rgb": "255,255,255",
+    "--ds-blob2-rgb": "255,255,255",
+    "--ds-popup-bg": "#fbfaf7",
+    "--ds-panel-bg": "#f7f4ed",
+    "--ds-modal-bg": "#fbfaf7",
+    "--ds-bg0-rgb": "251,250,247",
+    "--ds-ink": "#ffffff",
+    "--ds-tile-rgb": "251,250,247",
+    "--ds-tile-hover-rgb": "243,240,233",
+    "--ds-fg-rgb": "28,28,28",
+    "--ds-shade-rgb": "28,28,28",
+    "--ds-accent-rgb": "28,28,28",
+    "--ds-accent-soft": "#1c1c1c",
+    "--ds-accent2-rgb": "255,61,139",
+    "--ds-accent2-strong-rgb": "255,61,139",
+    "--ds-accent2-soft": "#c2185b",
+    "--ds-warn-rgb": "214,120,0",
+    "--ds-danger-rgb": "220,38,38",
+    "--ds-danger-strong-rgb": "220,38,38",
+    "--ds-ok-rgb": "22,150,80",
+    "--ds-ok-strong-rgb": "34,197,94",
+    "--ds-info-rgb": "61,109,255",
+    "--ds-heat": "#ff6a2b",
+    "--ds-plan-wall": "#1c1c1c",
+    "--ds-plan-mass": "#ece7dd",
+    "--ds-plan-win": "#3d6dff",
+    "--ds-plan-chip-rgb": "251,250,247"
+  },
+  "css": ".app::before, .app::after { display: none; } .tb { background: transparent; border-bottom-color: rgba(28,28,28,.06); } .sb { background: rgba(251,250,247,.55); border-right-color: rgba(28,28,28,.06); } .bb { background: rgba(251,250,247,.62); border-top-color: rgba(28,28,28,.06); } .mc { background: #fbfaf7; border-color: rgba(28,28,28,.06); box-shadow: 0 1px 2px rgba(28,28,28,.05); } .mc:hover { background: #f3f0e9; } .dcard { background: rgba(28,28,28,.03); } .fpa, .vsw button.act, .adm-view.act, .th-b.th-go, .adm-save:not(:disabled) { background: #1c1c1c; color: #ffffff; border-color: #1c1c1c; box-shadow: none; } .adm-tab.act { border-bottom-color: #1c1c1c; } .ftit { font-weight: 600; letter-spacing: -.02em; } .wx-card { --ds-fg-rgb: 255,255,255; }"
+}

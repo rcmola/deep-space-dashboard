@@ -38,7 +38,7 @@ const DS_LANG_NAMES = { en: 'English', tr: 'Türkçe', de: 'Deutsch', es: 'Espa�
 const DS_START_VIEWS = ['card', '2d', '3d', '3dplus'];
 
 /** Card version (semver, see WHATS_NEW.md). Raise it with every release. */
-const DS_VERSION = '1.9.0';
+const DS_VERSION = '1.10.0';
 
 /**
  * Folder URL of this card file (with a trailing /), e.g. /local/deep-space/ or /hacsfiles/deep-space-dashboard/.
@@ -90,6 +90,22 @@ const DS_I18N = {
     'admin.language': 'Language',
     'admin.langAuto': 'Auto ({lang})',
     'admin.langHint': 'Auto follows the language of the signed-in HA user. Applies to all screens after saving.',
+    'admin.tabTheme': '🎨 Theme',
+    'theme.mine': 'Installed themes',
+    'theme.github': 'More themes on GitHub',
+    'theme.preview': 'Preview',
+    'theme.install': 'Install theme',
+    'theme.update': 'Update',
+    'theme.active': 'Active',
+    'theme.installing': 'Installing…',
+    'theme.installed': '✓ Installed and active',
+    'theme.remove': 'Remove',
+    'theme.loading': 'Loading themes…',
+    'theme.remoteErr': 'GitHub cannot be reached (offline or blocked). Installed themes keep working.',
+    'theme.remoteNone': 'No other themes on GitHub yet.',
+    'theme.remoteOff': 'The GitHub list is turned off (themes_remote_url).',
+    'theme.noPreview': 'No preview image',
+    'theme.hint': 'Install saves the theme at once and applies it on all screens. Themes from GitHub are copied into the dashboard configuration and also work offline. How to make a theme: themes/README.md.',
     'admin.startFloor': 'Start floor',
     'admin.startView': 'Start view',
     'admin.startFloorAuto': 'Auto (first floor)',
@@ -434,6 +450,22 @@ const DS_I18N = {
     'admin.language': 'Dil',
     'admin.langAuto': 'Otomatik ({lang})',
     'admin.langHint': 'Otomatik, oturum açan HA kullanıcısının dilini kullanır. Kaydedince tüm ekranlarda geçerli olur.',
+    'admin.tabTheme': '🎨 Tema',
+    'theme.mine': 'Yüklü temalar',
+    'theme.github': 'GitHub’daki diğer temalar',
+    'theme.preview': 'Önizle',
+    'theme.install': 'Temayı yükle',
+    'theme.update': 'Güncelle',
+    'theme.active': 'Etkin',
+    'theme.installing': 'Yükleniyor…',
+    'theme.installed': '✓ Yüklendi ve etkin',
+    'theme.remove': 'Kaldır',
+    'theme.loading': 'Temalar yükleniyor…',
+    'theme.remoteErr': 'GitHub’a ulaşılamıyor (çevrimdışı ya da engelli). Yüklü temalar çalışmaya devam eder.',
+    'theme.remoteNone': 'GitHub’da henüz başka tema yok.',
+    'theme.remoteOff': 'GitHub listesi kapalı (themes_remote_url).',
+    'theme.noPreview': 'Önizleme resmi yok',
+    'theme.hint': 'Yükle, temayı hemen kaydeder ve tüm ekranlarda uygular. GitHub’dan gelen temalar dashboard ayarına kopyalanır, internetsiz de çalışır. Tema nasıl yapılır: themes/README.md.',
     'admin.startFloor': 'Açılış katı',
     'admin.startView': 'Açılış görünümü',
     'admin.startFloorAuto': 'Otomatik (ilk kat)',
@@ -778,6 +810,22 @@ const DS_I18N = {
     'admin.language': 'Sprache',
     'admin.langAuto': 'Automatisch ({lang})',
     'admin.langHint': 'Automatisch folgt der Sprache des angemeldeten HA-Benutzers. Gilt nach dem Speichern für alle Bildschirme.',
+    'admin.tabTheme': '🎨 Design',
+    'theme.mine': 'Installierte Designs',
+    'theme.github': 'Weitere Designs auf GitHub',
+    'theme.preview': 'Vorschau',
+    'theme.install': 'Design installieren',
+    'theme.update': 'Aktualisieren',
+    'theme.active': 'Aktiv',
+    'theme.installing': 'Wird installiert…',
+    'theme.installed': '✓ Installiert und aktiv',
+    'theme.remove': 'Entfernen',
+    'theme.loading': 'Designs werden geladen…',
+    'theme.remoteErr': 'GitHub ist nicht erreichbar (offline oder blockiert). Installierte Designs funktionieren weiter.',
+    'theme.remoteNone': 'Noch keine weiteren Designs auf GitHub.',
+    'theme.remoteOff': 'Die GitHub-Liste ist ausgeschaltet (themes_remote_url).',
+    'theme.noPreview': 'Kein Vorschaubild',
+    'theme.hint': 'Installieren speichert das Design sofort und wendet es auf allen Bildschirmen an. Designs von GitHub werden in die Dashboard-Konfiguration kopiert und funktionieren auch offline. Eigenes Design: themes/README.md.',
     'admin.startFloor': 'Startetage',
     'admin.startView': 'Startansicht',
     'admin.startFloorAuto': 'Automatisch (erste Etage)',
@@ -1122,6 +1170,22 @@ const DS_I18N = {
     'admin.language': 'Idioma',
     'admin.langAuto': 'Automático ({lang})',
     'admin.langHint': 'Automático usa el idioma del usuario de HA conectado. Se aplica a todas las pantallas al guardar.',
+    'admin.tabTheme': '🎨 Tema',
+    'theme.mine': 'Temas instalados',
+    'theme.github': 'Más temas en GitHub',
+    'theme.preview': 'Vista previa',
+    'theme.install': 'Instalar tema',
+    'theme.update': 'Actualizar',
+    'theme.active': 'Activo',
+    'theme.installing': 'Instalando…',
+    'theme.installed': '✓ Instalado y activo',
+    'theme.remove': 'Quitar',
+    'theme.loading': 'Cargando temas…',
+    'theme.remoteErr': 'No se puede acceder a GitHub (sin conexión o bloqueado). Los temas instalados siguen funcionando.',
+    'theme.remoteNone': 'Aún no hay otros temas en GitHub.',
+    'theme.remoteOff': 'La lista de GitHub está desactivada (themes_remote_url).',
+    'theme.noPreview': 'Sin imagen de vista previa',
+    'theme.hint': 'Instalar guarda el tema al momento y lo aplica en todas las pantallas. Los temas de GitHub se copian en la configuración del panel y funcionan sin conexión. Cómo crear un tema: themes/README.md.',
     'admin.startFloor': 'Planta inicial',
     'admin.startView': 'Vista inicial',
     'admin.startFloorAuto': 'Automático (primera planta)',
@@ -1918,6 +1982,181 @@ const DS_TOGGLE_DOMAINS = ['light', 'switch', 'fan', 'input_boolean'];
 /** Floor colour palette (can be changed per floor with YAML floor_colors) */
 const DS_FLOOR_PALETTE = ['#10b981', '#6366f1', '#8b5cf6', '#f59e0b', '#ec4899', '#06b6d4', '#ef4444'];
 
+// ── Themes (work package 06) ─────────────────────────────────────────
+// The card CSS reads its colours, font, corner scale and blur from CSS custom properties (--ds-*) set on :host.
+// A theme is a set of values for these tokens. "Default" is the original Deep Space look and the base of every
+// theme: another theme only overrides the tokens it changes. *-rgb tokens hold "r,g,b" channels so the CSS can
+// use them with any alpha: rgba(var(--ds-fg-rgb), .4).
+const DS_THEME_DEFAULT = {
+  id: 'default',
+  name: { en: 'Default', tr: 'Varsayılan', de: 'Standard', es: 'Predeterminado' },
+  // Main colours shown on the theme tile (Admin Panel → Theme)
+  palette: [
+    { name: 'Deep space', hex: '#0d0221' }, { name: 'Nebula', hex: '#4a1575' }, { name: 'Violet', hex: '#a78bfa' },
+    { name: 'Pink', hex: '#db2777' }, { name: 'Amber', hex: '#fbbf24' }, { name: 'Mint', hex: '#4ade80' },
+  ],
+  tokens: {
+    // Type and shape
+    '--ds-font': "'Inter', system-ui, sans-serif",
+    '--ds-radius-k': '1',                    // multiplies every px corner radius
+    '--ds-glass-blur': '16px',               // popup / glass backdrop blur
+    '--ds-blob-blur': '80px',                // ambient blobs behind the grid
+    // Backgrounds
+    '--ds-bg': 'linear-gradient(145deg, #0d0221 0%, #1a0638 18%, #2d0d5c 36%, #4a1575 54%, #3d0f5c 72%, #1a0638 100%)',
+    '--ds-blob1-rgb': '130,40,240',
+    '--ds-blob2-rgb': '200,40,120',
+    '--ds-popup-bg': 'linear-gradient(145deg,#0d0221,#2d0d5c 40%,#1a0638)',
+    '--ds-panel-bg': 'linear-gradient(160deg, #0d0221, #28104a)',   // Admin Panel
+    '--ds-modal-bg': '#1a0b33',
+    '--ds-bg0-rgb': '13,2,33',               // darkest background (rings, plan nodes)
+    '--ds-ink': '#1a0638',                   // dark text/border on bright surfaces
+    '--ds-tile-rgb': '20,10,40',             // room / device tiles (Card view)
+    '--ds-tile-hover-rgb': '40,22,70',
+    // Foreground: text, glass surfaces and borders are fg with alpha; shade is the dark overlay colour
+    '--ds-fg-rgb': '255,255,255',
+    '--ds-shade-rgb': '0,0,0',
+    // Accents and states
+    '--ds-accent-rgb': '167,139,250',
+    '--ds-accent-soft': '#c4b5fd',
+    '--ds-accent2-rgb': '244,114,182',       // shopping
+    '--ds-accent2-strong-rgb': '219,39,119',
+    '--ds-accent2-soft': '#f9a8d4',
+    '--ds-warn-rgb': '251,191,36',
+    '--ds-danger-rgb': '248,113,113',
+    '--ds-danger-strong-rgb': '239,68,68',
+    '--ds-ok-rgb': '74,222,128',
+    '--ds-ok-strong-rgb': '34,197,94',
+    '--ds-info-rgb': '96,165,250',
+    '--ds-heat': '#f97316',
+    // Plan views (2D vector plans)
+    '--ds-plan-wall': '#d9d2f0',
+    '--ds-plan-mass': '#0b0716',
+    '--ds-plan-win': '#7dd3fc',
+    '--ds-plan-chip-rgb': '10,6,24',
+  },
+};
+
+/** CSS declarations of a theme's tokens (Default tokens first, then the theme's overrides) */
+function dsThemeVars(theme, fileUrl) {
+  const t = Object.assign({}, DS_THEME_DEFAULT.tokens, theme?.tokens);
+  return Object.entries(t).map(([k, v]) => `${k}: ${fileUrl ? dsThemeFiles(v, fileUrl) : v};`).join(' ');
+}
+
+/**
+ * Theme files in tokens and CSS: url(%THEME%/bg.webp) points to a file in the theme's own folder.
+ * fileUrl(name) gives its URL (bundled folder, GitHub folder or embedded data URI); unknown → none.
+ */
+function dsThemeFiles(text, fileUrl) {
+  return String(text).replace(/url\(\s*['"]?%THEME%\/([\w.-]+)['"]?\s*\)/g, (m, f) => {
+    const u = fileUrl(f);
+    return u ? `url("${String(u).replace(/"/g, '%22')}")` : 'none';
+  });
+}
+
+/**
+ * Theme sources (Admin Panel → 🎨 Theme tab):
+ *   bundled  themes/<id>/ next to the card file, listed in themes/index.json; loaded on demand
+ *   GitHub   the same folder of the public repository (dist/themes/); "Install" copies the theme into the
+ *            dashboard config (admin.themes.<id>), so it works without internet afterwards
+ * A theme folder holds theme.json ({ id, name, author, version, tokens, css }), thumb.webp and preview.webp.
+ * Themes are data, never code: tokens and CSS are checked by dsThemeClean before use.
+ */
+const DS_THEMES = { default: DS_THEME_DEFAULT };   // bundled themes loaded so far (id → theme)
+const DS_THEME_LOADING = {};
+const DS_THEME_IDX = {};                            // index promises per base URL
+const DS_THEME_REMOTE = DS_CREDITS.repo
+  ? DS_CREDITS.repo.replace('https://github.com/', 'https://raw.githubusercontent.com/') + '/main/dist/themes/' : '';
+const DS_THEME_ID_RX = /^[a-z0-9][a-z0-9-]{0,40}$/;
+
+/** Validated copy of a theme object (null if unusable): only --ds-* tokens, no rule break-outs, no @import */
+function dsThemeClean(t, id) {
+  if (!t || typeof t !== 'object') return null;
+  const tid = id || t.id;
+  if (typeof tid !== 'string' || !DS_THEME_ID_RX.test(tid) || tid === 'default') return null;
+  const tokens = {};
+  Object.entries(t.tokens || {}).forEach(([k, v]) => {
+    if (/^--ds-[a-z0-9-]+$/.test(k) && typeof v === 'string' && v.length < 500 && !/[;{}<]/.test(v)) tokens[k] = v;
+  });
+  const css = typeof t.css === 'string' && t.css.length < 50000 && !/@import|<\//i.test(t.css) ? t.css : '';
+  const name = {};
+  Object.entries(t.name || {}).forEach(([k, v]) => { if (DS_LANGS[k] && typeof v === 'string') name[k] = v.slice(0, 60); });
+  return {
+    id: tid, name, tokens, css,
+    author: typeof t.author === 'string' ? t.author.slice(0, 60) : '',
+    palette: (Array.isArray(t.palette) ? t.palette : []).slice(0, 8)
+      .filter(c => c && typeof c.hex === 'string' && /^#[0-9a-f]{3,8}$/i.test(c.hex))
+      .map(c => ({ hex: c.hex, name: typeof c.name === 'string' ? c.name.slice(0, 30) : '' })),
+    version: typeof t.version === 'string' ? t.version.slice(0, 20) : '',
+  };
+}
+
+/** Index entries of a theme folder: [{ id, name, author, version }] ([] if missing / unreachable) */
+function dsThemeIndex(base) {
+  if (!base) return Promise.resolve([]);
+  if (base === DS_THEME_EMBED) {
+    const j = dsThemeEmbedded('index.json');
+    return Promise.resolve((Array.isArray(j?.themes) ? j.themes : []).map(e => dsThemeClean(e)).filter(Boolean));
+  }
+  if (!DS_THEME_IDX[base]) {
+    DS_THEME_IDX[base] = fetch(`${base}index.json?v=${DS_VERSION}`, { cache: 'no-cache' })
+      // 404 = the folder has no themes yet (e.g. a repository without dist/themes/): an empty list, not an error
+      .then(r => (r.ok ? r.json() : r.status === 404 ? { themes: [] } : Promise.reject(new Error('HTTP ' + r.status))))
+      .then(j => (Array.isArray(j?.themes) ? j.themes : []).map(e => dsThemeClean(e)).filter(Boolean))
+      .catch(e => { delete DS_THEME_IDX[base]; console.warn('[deep-space] theme index not loaded:', base, e?.message || e); return null; });
+  }
+  return DS_THEME_IDX[base];
+}
+
+/** theme.json of one theme folder (validated), or throws */
+async function dsThemeFetch(base, id) {
+  if (base === DS_THEME_EMBED) {
+    const e = dsThemeClean(dsThemeEmbedded(`${id}/theme.json`), id);
+    if (!e) throw new Error('not embedded');
+    return e;
+  }
+  const r = await fetch(`${base}${id}/theme.json?v=${DS_VERSION}`, { cache: 'no-cache' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const t = dsThemeClean(await r.json(), id);
+  if (!t) throw new Error('invalid theme.json');
+  return t;
+}
+
+/** Display name of a theme (or index entry) in a language */
+function dsThemeName(t, lang) {
+  return (t?.name && (t.name[lang] || t.name.en)) || t?.id || '';
+}
+
+/** Palette of a theme: its own list, else derived from its tokens (background, accents, states) */
+function dsThemePalette(t) {
+  if (t?.palette?.length) return t.palette;
+  const k = Object.assign({}, DS_THEME_DEFAULT.tokens, t?.tokens);
+  const hex = rgb => '#' + String(rgb).split(',').map(n => (+n || 0).toString(16).padStart(2, '0')).join('');
+  const bg = (String(k['--ds-bg']).match(/#[0-9a-f]{6}/gi) || []);
+  return [...bg.slice(0, 2), ...['--ds-accent-rgb', '--ds-accent2-rgb', '--ds-warn-rgb', '--ds-ok-rgb'].map(n => hex(k[n]))]
+    .map(h => ({ hex: h, name: '' }));
+}
+
+/** Embedded theme files (window.DS_THEME_FILES, sim opened from disk / single-file sim), else null */
+const DS_THEME_EMBED = 'embedded:';
+function dsThemeEmbedded(path) {
+  const f = window.DS_THEME_FILES;
+  return f && Object.prototype.hasOwnProperty.call(f, path) ? JSON.parse(JSON.stringify(f[path])) : null;
+}
+
+/**
+ * Last active theme of this browser (per device convenience): a bundled theme is drawn with it at once
+ * while its file is still loading, so a tablet restart does not flash the Default look.
+ */
+function dsThemeCacheGet() {
+  try { return JSON.parse(localStorage.getItem('ds-theme') || 'null'); } catch (e) { return null; }
+}
+function dsThemeCacheSet(t) {
+  try {
+    if (!t || t.id === 'default') localStorage.removeItem('ds-theme');
+    else localStorage.setItem('ds-theme', JSON.stringify({ id: t.id, tokens: t.tokens || {}, css: t.css || '' }));
+  } catch (e) { /* storage unavailable */ }
+}
+
 /** Emoji for HA mdi icons (so the card looks the same outside HA, e.g. in the simulation) */
 const DS_MDI_EMOJI = {
   'mdi:flower-tulip': '🌷', 'mdi:flower': '🌼', 'mdi:gate': '🚧', 'mdi:home-floor-0': '🏠',
@@ -2061,16 +2300,16 @@ const DS_SLOTS = { sb: ['S1', 'S2', 'S3', 'S4', 'S5'], bb: ['B1', 'B2', 'B3', 'B
 const DS_LAYOUT_DEFAULT = { S1: 'weather', S2: 'transport' };
 // quick_bar colours: [background, border, text]
 const DS_QB_COLORS = {
-  amber: ['rgba(251,191,36,.08)', 'rgba(251,191,36,.3)', '#fbbf24'],
-  blue: ['rgba(96,165,250,.08)', 'rgba(96,165,250,.3)', '#60a5fa'],
-  purple: ['rgba(167,139,250,.08)', 'rgba(167,139,250,.3)', '#a78bfa'],
-  green: ['rgba(74,222,128,.08)', 'rgba(74,222,128,.3)', '#4ade80'],
-  red: ['rgba(248,113,113,.08)', 'rgba(248,113,113,.3)', '#f87171'],
+  amber: ['rgba(var(--ds-warn-rgb),.08)', 'rgba(var(--ds-warn-rgb),.3)', 'rgb(var(--ds-warn-rgb))'],
+  blue: ['rgba(var(--ds-info-rgb),.08)', 'rgba(var(--ds-info-rgb),.3)', 'rgb(var(--ds-info-rgb))'],
+  purple: ['rgba(var(--ds-accent-rgb),.08)', 'rgba(var(--ds-accent-rgb),.3)', 'rgb(var(--ds-accent-rgb))'],
+  green: ['rgba(var(--ds-ok-rgb),.08)', 'rgba(var(--ds-ok-rgb),.3)', 'rgb(var(--ds-ok-rgb))'],
+  red: ['rgba(var(--ds-danger-rgb),.08)', 'rgba(var(--ds-danger-rgb),.3)', 'rgb(var(--ds-danger-rgb))'],
 };
 
 /** Bottom bar box (.qi) shared by the bar cards */
 function dsQiHtml(label, value, color, attrs = '') {
-  const [bg, bd, tx] = DS_QB_COLORS[color] || ['rgba(255,255,255,.05)', 'rgba(255,255,255,.1)', '#fff'];
+  const [bg, bd, tx] = DS_QB_COLORS[color] || ['rgba(var(--ds-fg-rgb),.05)', 'rgba(var(--ds-fg-rgb),.1)', 'rgb(var(--ds-fg-rgb))'];
   return `<div class="qi" ${attrs} style="background:${bg};border-color:${bd}">
     <div class="ql">${label}</div>
     <div class="qv" style="color:${tx}">${value}</div>
@@ -2079,7 +2318,7 @@ function dsQiHtml(label, value, color, attrs = '') {
 
 /** Mini thumbnail of a bar card for the Admin card list */
 function dsQiThumb(label, value, color) {
-  const [bg, bd, tx] = DS_QB_COLORS[color] || ['rgba(255,255,255,.05)', 'rgba(255,255,255,.1)', '#fff'];
+  const [bg, bd, tx] = DS_QB_COLORS[color] || ['rgba(var(--ds-fg-rgb),.05)', 'rgba(var(--ds-fg-rgb),.1)', 'rgb(var(--ds-fg-rgb))'];
   return `<div class="cl-tq"><div style="background:${bg};border-color:${bd}"><small>${label}</small><b style="color:${tx}">${value}</b></div></div>`;
 }
 
@@ -2307,7 +2546,7 @@ class DeepSpaceDashboard extends HTMLElement {
     this._fcDaily     = [];      // 7-day forecast data
     this._fcHourly    = [];      // 24-hour forecast data
     this._adminOpen   = false;   // is the Admin Panel open? (Requirement 10)
-    this._adminTab    = 0;       // 0 = Editing Main Dashboard, 1..n = floors
+    this._adminTab    = 0;       // 0 = Editing Main Dashboard, 1 = Theme, 2..n+1 = floors
     this.attachShadow({ mode: 'open' });
   }
 
@@ -2382,6 +2621,268 @@ class DeepSpaceDashboard extends HTMLElement {
 
   /** Translated UI string (see DS_I18N) */
   _t(key, vars) { return dsT(this._lang(), key, vars); }
+
+  // ── Themes (work package 06) ───────────────────────────────────────
+
+  /** Active theme id: saved `admin.theme`, else 'default' */
+  _themeId() {
+    const id = this._adminCfg().theme;
+    return typeof id === 'string' && DS_THEME_ID_RX.test(id) ? id : 'default';
+  }
+
+  /**
+   * Active theme: installed copy in the config (admin.themes.<id>) → bundled theme file (loaded on demand;
+   * meanwhile the cached copy of this browser, else Default)
+   */
+  _theme() {
+    const id = this._themeId();
+    if (id === 'default') return DS_THEME_DEFAULT;
+    const inst = dsThemeClean(this._adminCfg().themes?.[id], id);
+    if (inst) return inst;
+    if (DS_THEMES[id]) return DS_THEMES[id];
+    this._themeLoad(id);
+    const c = dsThemeCacheGet();
+    return c?.id === id ? c : DS_THEME_DEFAULT;
+  }
+
+  /** Contents of <style id="ds-theme">: the theme's tokens on :host, then its optional extra CSS */
+  _themeCss() {
+    const t = this._theme();
+    const id = this._themeId();
+    // Remember only a real (not fallback, not cached) copy of the active theme
+    if (t.id === id && (id === 'default' || DS_THEMES[id] === t || this._adminCfg().themes?.[id])) dsThemeCacheSet(t);
+    const src = this._adminCfg().themes?.[t.id] ? 'remote' : 'local';
+    const files = f => this._themeFile(t.id, src, f, t.version);
+    return `:host { ${dsThemeVars(t, files)} }\n${typeof t.css === 'string' ? dsThemeFiles(t.css, files) : ''}`;
+  }
+
+  /** Re-applies the active theme without a full render */
+  _themeApply() {
+    const st = this.shadowRoot?.getElementById('ds-theme');
+    if (st) st.textContent = this._themeCss();
+  }
+
+  /** Folder URL of the bundled themes: YAML `themes_url`, else themes/ next to the card file, else the asset folder */
+  _themeBase() {
+    const u = this._config?.themes_url;
+    if (u) return u.endsWith('/') ? u : u + '/';
+    if (window.DS_THEME_FILES && (!DS_CARD_BASE || location.protocol === 'file:')) return DS_THEME_EMBED;
+    return DS_CARD_BASE ? DS_CARD_BASE + 'themes/' : this._asset('themes/');
+  }
+
+  /** Folder URL of the GitHub themes: YAML `themes_remote_url` ('' turns the GitHub list off) */
+  _themeRemote() {
+    const u = this._config?.themes_remote_url;
+    if (u === '' || u === false) return '';
+    if (typeof u === 'string') return u.endsWith('/') ? u : u + '/';
+    return DS_THEME_REMOTE;
+  }
+
+  /** Loads a bundled theme once, then re-applies the theme */
+  async _themeLoad(id) {
+    if (DS_THEME_LOADING[id]) return;
+    DS_THEME_LOADING[id] = true;
+    try {
+      DS_THEMES[id] = await dsThemeFetch(this._themeBase(), id);
+      this._themeApply();
+    } catch (e) {
+      console.warn('[deep-space] theme not found:', id, e?.message || e);
+    }
+  }
+
+  /** Image URL of a theme (kind: 'thumb' | 'preview'); src: 'local' | 'remote' */
+  _themeImg(id, src, kind) { return this._themeFile(id, src, `${kind}.webp`); }
+
+  /** URL of a file in a theme folder (src: 'local' | 'remote'); embedded copy in the sim; '' if none */
+  _themeFile(id, src, file, ver) {
+    const base = src === 'remote' ? this._themeRemote() : this._themeBase();
+    if (base === DS_THEME_EMBED) return window.DS_ASSETS?.[`themes/${id}/${file}`] || '';
+    return base ? `${base}${id}/${file}?v=${encodeURIComponent(ver || DS_VERSION)}` : '';
+  }
+
+  /**
+   * "Install": makes a theme the active one and saves it right away (other unsaved Admin changes stay drafts).
+   * A GitHub theme is copied into admin.themes.<id>; a bundled theme or Default is referenced by its id.
+   */
+  async _themeInstall(id, src) {
+    if (this._themeBusy) return;
+    this._themeBusy = id;
+    this._themeMsg = { id, text: this._t('theme.installing') };
+    this._mountAdmin();
+    try {
+      const admin = JSON.parse(JSON.stringify(this._adminCfg()));
+      admin.version = 1;
+      if (id === 'default') delete admin.theme;
+      else {
+        if (src === 'remote') {
+          const t = await dsThemeFetch(this._themeRemote(), id);
+          admin.themes = Object.assign({}, admin.themes, { [id]: {
+            name: t.name, author: t.author, version: t.version, palette: t.palette, tokens: t.tokens, css: t.css,
+            source: 'github' } });
+        } else {
+          DS_THEMES[id] = await dsThemeFetch(this._themeBase(), id);
+        }
+        admin.theme = id;
+      }
+      await this._adminSave(admin);
+      this._config = Object.assign({}, this._config, { admin });
+      this._themeApply();
+      this._themeMsg = { id, text: this._t('theme.installed') };
+    } catch (e) {
+      this._themeMsg = { id, text: this._t('admin.saveFailed', { err: e?.message || e }), bad: true };
+    }
+    this._themeBusy = null;
+    if (this._adminOpen) this._mountAdmin();
+  }
+
+  /** Removes an installed GitHub copy that is not active */
+  async _themeRemove(id) {
+    const admin = JSON.parse(JSON.stringify(this._adminCfg()));
+    if (!admin.themes?.[id] || admin.theme === id) return;
+    delete admin.themes[id];
+    if (!Object.keys(admin.themes).length) delete admin.themes;
+    try {
+      await this._adminSave(admin);
+      this._config = Object.assign({}, this._config, { admin });
+      this._themeMsg = null;
+    } catch (e) {
+      this._themeMsg = { id, text: this._t('admin.saveFailed', { err: e?.message || e }), bad: true };
+    }
+    if (this._adminOpen) this._mountAdmin();
+  }
+
+  /** Starts loading both theme lists once per panel opening; the tab redraws when they arrive */
+  _themeLists() {
+    if (!this._themeLst) {
+      this._themeLst = { local: undefined, remote: undefined };
+      const done = (k, v) => { this._themeLst[k] = v; if (this._adminOpen) this._mountAdmin(); };
+      // Bundled themes: their theme.json files are small, load them too (colour swatch, faster Install)
+      dsThemeIndex(this._themeBase()).then(async v => {
+        const base = this._themeBase();
+        await Promise.all((v || []).filter(t => !DS_THEMES[t.id])
+          .map(t => dsThemeFetch(base, t.id).then(x => { DS_THEMES[t.id] = x; }).catch(() => {})));
+        done('local', v || []);
+      });
+      const rem = this._themeRemote();
+      if (rem) dsThemeIndex(rem).then(v => done('remote', v)); else this._themeLst.remote = [];
+    }
+    return this._themeLst;
+  }
+
+  /** 🎨 Theme tab: bundled + installed themes, then the GitHub themes; thumbnail, Preview and Install per theme */
+  _themeTabHtml() {
+    const lists = this._themeLists();
+    const lang = this._lang();
+    const active = this._themeId();
+    const inst = this._adminCfg().themes || {};
+    const local = lists.local || [];
+    const localIds = new Set(local.map(t => t.id));
+    // Installed: Default, bundled themes, GitHub copies in the config
+    const mine = [Object.assign({ src: 'local' }, DS_THEME_DEFAULT), ...local.map(t => Object.assign({ src: 'local' }, t)),
+      ...Object.entries(inst).filter(([id]) => !localIds.has(id)).map(([id, t]) => {
+        const c = dsThemeClean(t, id);
+        return c && Object.assign({ src: 'remote', installed: true }, c);
+      }).filter(Boolean)];
+    if (active !== 'default' && !mine.some(t => t.id === active)) mine.push({ id: active, src: 'local', name: { en: `${active} (?)` } });
+    // GitHub: themes not installed yet, or installed with an older version (offered as Update)
+    const remote = (lists.remote || []).filter(t => !localIds.has(t.id) && !(inst[t.id] && inst[t.id].version === t.version));
+
+    const tile = (t, src) => {
+      const isAct = t.id === active;
+      const instCopy = inst[t.id];
+      const update = src === 'remote' && instCopy && t.version && instCopy.version !== t.version;
+      const swatch = dsThemeVars(t.id === 'default' ? DS_THEME_DEFAULT
+        : (src === 'local' && DS_THEMES[t.id]) || dsThemeClean(instCopy, t.id) || t, f => this._themeFile(t.id, src, f, t.version))
+        .replace(/"/g, '&quot;');
+      const msg = this._themeMsg?.id === t.id ? `<div class="th-msg ${this._themeMsg.bad ? 'bad' : ''}">${dsEsc(this._themeMsg.text)}</div>` : '';
+      const img = this._themeImg(t.id, src, 'thumb');
+      const busy = this._themeBusy === t.id;
+      const btnInst = isAct ? `<button class="th-b act" disabled>✓ ${this._t('theme.active')}</button>`
+        : `<button class="th-b th-go" data-tinst="${dsEsc(t.id)}" data-src="${src}" ${this._themeBusy ? 'disabled' : ''}>${
+          busy ? '…' : this._t(update ? 'theme.update' : 'theme.install')}</button>`;
+      const rm = t.installed && !isAct ? `<button class="th-rm" data-trm="${dsEsc(t.id)}" title="${this._t('theme.remove')}">🗑</button>` : '';
+      return `<div class="th-tile ${isAct ? 'act' : ''}">
+        <div class="th-img" style="${swatch}" data-tprev="${dsEsc(t.id)}" data-src="${src}">
+          <span class="th-sw"><i></i><i></i><i></i></span>
+          ${img ? `<img src="${dsEsc(img)}" alt="" loading="lazy">` : ''}
+        </div>
+        <div class="th-nm"><b>${dsEsc(dsThemeName(t, lang))}</b>${rm}</div>
+        <small>${dsEsc([t.author, t.version && 'v' + t.version, src === 'remote' && !t.installed ? 'GitHub' : ''].filter(Boolean).join(' · ') || ' ')}</small>
+        ${this._themePalHtml(t, src)}
+        <div class="th-bs"><button class="th-b" data-tprev="${dsEsc(t.id)}" data-src="${src}">${this._t('theme.preview')}</button>${btnInst}</div>
+        ${msg}
+      </div>`;
+    };
+    const remoteBody = !this._themeRemote() ? `<div class="adm-muted">${this._t('theme.remoteOff')}</div>`
+      : lists.remote === undefined ? `<div class="adm-muted">${this._t('theme.loading')}</div>`
+      : lists.remote === null ? `<div class="adm-muted">${this._t('theme.remoteErr')}</div>`
+      : remote.length ? `<div class="th-grid">${remote.map(t => tile(t, 'remote')).join('')}</div>`
+      : `<div class="adm-muted">${this._t('theme.remoteNone')}</div>`;
+    return `<div class="th-wrap">
+      <div class="adm-cap">${this._t('theme.mine')}</div>
+      <div class="th-grid">${mine.map(t => tile(t, t.src)).join('')}</div>
+      <div class="adm-cap">${this._t('theme.github')}</div>
+      ${remoteBody}
+      <div class="adm-muted th-hint">${this._t('theme.hint')}</div>
+      ${this._themePrev ? this._themePrevHtml() : ''}
+    </div>`;
+  }
+
+  /** Large preview (80% of the screen) of one theme, with its Install button */
+  _themePrevHtml() {
+    const { id, src } = this._themePrev;
+    const img = this._themeImg(id, src, 'preview');
+    const all = [DS_THEME_DEFAULT, ...(this._themeLst?.local || []), ...(this._themeLst?.remote || [])];
+    const t = all.find(x => x.id === id) || { id, name: dsThemeClean(this._adminCfg().themes?.[id], id)?.name };
+    const isAct = id === this._themeId();
+    return `<div class="th-lb" id="th-lb">
+      <div class="th-lb-box">
+        <div class="th-lb-hd"><b>${dsEsc(dsThemeName(t, this._lang()))}</b>
+          <span>${isAct ? `<button class="th-b act" disabled>✓ ${this._t('theme.active')}</button>`
+            : `<button class="th-b th-go" data-tinst="${dsEsc(id)}" data-src="${src}">${this._t('theme.install')}</button>`}
+          <button class="th-b" id="th-lb-x">✕</button></span></div>
+        <div class="th-lb-pal">${dsThemePalette(this._themeFull(t, src)).map(c => `<span><i style="background:${dsEsc(c.hex)}"></i>${
+          c.name ? `<b>${dsEsc(c.name)}</b>` : ''}<code>${dsEsc(c.hex)}</code></span>`).join('')}</div>
+        <div class="th-lb-img"><span class="adm-muted">${this._t('theme.noPreview')}</span>${img ? `<img src="${dsEsc(img)}" alt="">` : ''}</div>
+      </div>
+    </div>`;
+  }
+
+  /** Best known copy of a theme for display: Default / loaded bundled file / installed copy / index entry */
+  _themeFull(t, src) {
+    if (t.id === 'default') return DS_THEME_DEFAULT;
+    return (src === 'local' && DS_THEMES[t.id]) || dsThemeClean(this._adminCfg().themes?.[t.id], t.id) || t;
+  }
+
+  /** Colour strip of a theme tile (name and hex as tooltip) */
+  _themePalHtml(t, src) {
+    const pal = dsThemePalette(this._themeFull(t, src));
+    return `<div class="th-pal">${pal.map(c => `<i style="background:${dsEsc(c.hex)}" title="${
+      dsEsc((c.name ? c.name + ' · ' : '') + c.hex)}"></i>`).join('')}</div>`;
+  }
+
+  /** 🎨 Theme tab events */
+  _bindThemeTab(el) {
+    // Missing images: drop them so the colour swatch / "no preview" text shows (no inline handlers: proxy CSP)
+    el.querySelectorAll('.th-img img, .th-lb-img img').forEach(i => {
+      if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove());
+    });
+    el.querySelectorAll('[data-tprev]').forEach(b => b.addEventListener('click', () => {
+      this._themePrev = { id: b.dataset.tprev, src: b.dataset.src };
+      this._mountAdmin();
+    }));
+    el.querySelectorAll('[data-tinst]').forEach(b => b.addEventListener('click', () => {
+      this._themePrev = null;
+      this._themeInstall(b.dataset.tinst, b.dataset.src);
+    }));
+    el.querySelectorAll('[data-trm]').forEach(b => b.addEventListener('click', () => this._themeRemove(b.dataset.trm)));
+    const lb = el.querySelector('#th-lb');
+    if (lb) {
+      const close = () => { this._themePrev = null; this._mountAdmin(); };
+      lb.addEventListener('click', e => { if (e.target === lb) close(); });
+      lb.querySelector('#th-lb-x')?.addEventListener('click', close);
+    }
+  }
 
   /** Intl locale of the active language (numbers, dates, sorting) */
   _locale() { return DS_LANGS[this._lang()]; }
@@ -3505,7 +4006,7 @@ class DeepSpaceDashboard extends HTMLElement {
     const hourlyBar = hrs.length ? `
       <div style="margin-bottom:12px">
         <div style="font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
-          color:rgba(255,255,255,.45);margin-bottom:6px">${this._t('wx.hourly')}</div>
+          color:rgba(var(--ds-fg-rgb),.45);margin-bottom:6px">${this._t('wx.hourly')}</div>
         <div style="display:flex;gap:3px;align-items:flex-end">
           ${hrs.map((h, i) => {
             const t    = parseFloat(h.temperature) || 0;
@@ -3520,27 +4021,27 @@ class DeepSpaceDashboard extends HTMLElement {
               title="${String(dt.getHours()).padStart(2,'0')}h · ${this._wxCond(hc)}">
               <div style="height:16px;display:flex;align-items:center;justify-content:center">
                 ${showIcon ? icon(hc, '16px') : ''}</div>
-              <div style="font-size:9px;color:rgba(255,255,255,.75)">${Math.round(t)}°</div>
+              <div style="font-size:9px;color:rgba(var(--ds-fg-rgb),.75)">${Math.round(t)}°</div>
               <div style="width:100%;height:${hpx}px;border-radius:3px 3px 0 0;position:relative;
                 background:${night
                   ? 'rgba(99,102,241,.6)'
                   : `linear-gradient(to top,${tempColor(t)},${tempColor(t)}88)`
                 }">
                 ${prec ? `<div style="position:absolute;top:-4px;left:50%;transform:translateX(-50%);
-                  width:4px;height:4px;border-radius:50%;background:#60a5fa"></div>` : ''}
+                  width:4px;height:4px;border-radius:50%;background:rgb(var(--ds-info-rgb))"></div>` : ''}
               </div>
-              <div style="font-size:8px;color:rgba(255,255,255,.4)">${String(dt.getHours()).padStart(2,'0')}h</div>
+              <div style="font-size:8px;color:rgba(var(--ds-fg-rgb),.4)">${String(dt.getHours()).padStart(2,'0')}h</div>
             </div>`;
           }).join('')}
         </div>
         <div style="display:flex;gap:12px;margin-top:6px">
           <div style="display:flex;align-items:center;gap:4px">
-            <div style="width:12px;height:8px;border-radius:2px;background:rgba(99,102,241,.6)"></div>
-            <span style="font-size:9px;color:rgba(255,255,255,.4)">${this._t('wx.night')}</span>
+            <div style="width:12px;height:8px;border-radius:calc(2px * var(--ds-radius-k));background:rgba(99,102,241,.6)"></div>
+            <span style="font-size:9px;color:rgba(var(--ds-fg-rgb),.4)">${this._t('wx.night')}</span>
           </div>
           <div style="display:flex;align-items:center;gap:4px">
-            <div style="width:8px;height:8px;border-radius:50%;background:#60a5fa"></div>
-            <span style="font-size:9px;color:rgba(255,255,255,.4)">${this._t('wx.precip')}</span>
+            <div style="width:8px;height:8px;border-radius:50%;background:rgb(var(--ds-info-rgb))"></div>
+            <span style="font-size:9px;color:rgba(var(--ds-fg-rgb),.4)">${this._t('wx.precip')}</span>
           </div>
         </div>
       </div>` : '';
@@ -3562,23 +4063,23 @@ class DeepSpaceDashboard extends HTMLElement {
       const barWidth = lo !== '—' ? ((hi - lo) / weekRange * 100) : 50;
 
       return `<div style="display:flex;align-items:center;gap:10px;padding:4px 0;
-        border-bottom:1px solid rgba(255,255,255,.06)">
-        <div style="width:80px;font-size:11px;color:rgba(255,255,255,.75);
+        border-bottom:1px solid rgba(var(--ds-fg-rgb),.06)">
+        <div style="width:80px;font-size:11px;color:rgba(var(--ds-fg-rgb),.75);
           font-weight:${i === 0 ? 600 : 400}">${label}</div>
         ${icon(f.condition, '20px')}
-        <div style="font-size:10px;color:rgba(255,255,255,.5);width:80px;white-space:nowrap">
+        <div style="font-size:10px;color:rgba(var(--ds-fg-rgb),.5);width:80px;white-space:nowrap">
           ${this._wxCond(f.condition)}</div>
-        <div style="font-size:11px;color:#60a5fa;width:28px;text-align:right">${lo}°</div>
-        <div style="flex:1;height:6px;background:rgba(255,255,255,.1);border-radius:3px;position:relative">
+        <div style="font-size:11px;color:rgb(var(--ds-info-rgb));width:28px;text-align:right">${lo}°</div>
+        <div style="flex:1;height:6px;background:rgba(var(--ds-fg-rgb),.1);border-radius:calc(3px * var(--ds-radius-k));position:relative">
           <div style="position:absolute;left:${barLeft}%;width:${barWidth}%;height:100%;
-            border-radius:3px;background:linear-gradient(to right,#34d399,#fbbf24,#f87171)"></div>
+            border-radius:calc(3px * var(--ds-radius-k));background:linear-gradient(to right,#34d399,rgb(var(--ds-warn-rgb)),rgb(var(--ds-danger-rgb)))"></div>
         </div>
-        <div style="font-size:11px;color:#f87171;width:28px">${hi}°</div>
+        <div style="font-size:11px;color:rgb(var(--ds-danger-rgb));width:28px">${hi}°</div>
         ${prec
-          ? `<div style="font-size:10px;color:#60a5fa;width:44px;text-align:right">💧${prec}mm</div>`
+          ? `<div style="font-size:10px;color:rgb(var(--ds-info-rgb));width:44px;text-align:right">💧${prec}mm</div>`
           : `<div style="width:44px"></div>`}
         ${wspd
-          ? `<div style="font-size:10px;color:rgba(255,255,255,.4);width:44px;text-align:right">🌬️${wspd}</div>`
+          ? `<div style="font-size:10px;color:rgba(var(--ds-fg-rgb),.4);width:44px;text-align:right">🌬️${wspd}</div>`
           : `<div style="width:44px"></div>`}
       </div>`;
     }).join('');
@@ -3590,14 +4091,14 @@ class DeepSpaceDashboard extends HTMLElement {
 
     return `
       <div id="wx-overlay" style="position:fixed;inset:0;z-index:9999;
-        background:rgba(0,0,0,.8);backdrop-filter:blur(16px);
+        background:rgba(var(--ds-shade-rgb),.8);backdrop-filter:blur(var(--ds-glass-blur));
         display:flex;align-items:center;justify-content:center">
         <div style="width:68vw;max-width:720px;max-height:90vh;overflow-y:auto;
-          position:relative;border-radius:22px;border:1px solid rgba(255,255,255,.12);
+          position:relative;border-radius:calc(22px * var(--ds-radius-k));border:1px solid rgba(var(--ds-fg-rgb),.12);
           scrollbar-width:none">
           <style>#wx-overlay ::-webkit-scrollbar{display:none}</style>
           <!-- Popup header: sky photo + effects -->
-          <div style="position:relative;overflow:hidden;border-radius:22px 22px 0 0;height:88px">
+          <div style="position:relative;overflow:hidden;border-radius:22px 22px 0 0;height:88px;--ds-fg-rgb:255,255,255;--ds-shade-rgb:0,0,0">
             <div style="position:absolute;inset:0;background:url('${photoUrl}') center/cover no-repeat"></div>
             <div style="position:absolute;inset:0;background:${overlay}"></div>
             ${period === 'night' && ['sunny','clear-night','windy'].includes(cond) ? starsSVG(1) : ''}
@@ -3610,28 +4111,28 @@ class DeepSpaceDashboard extends HTMLElement {
             <div style="position:relative;z-index:5;padding:12px 20px;display:flex;align-items:center;gap:14px">
               ${icon(cond, '44px')}
               <div>
-                <div style="font-size:30px;font-weight:200;color:#fff;letter-spacing:-2px;
-                  line-height:1;text-shadow:0 2px 12px rgba(0,0,0,.6)">${Math.round(temp)}°C</div>
-                <div style="font-size:12px;color:rgba(255,255,255,.7);margin-top:3px">
+                <div style="font-size:30px;font-weight:200;color:rgb(var(--ds-fg-rgb));letter-spacing:-2px;
+                  line-height:1;text-shadow:0 2px 12px rgba(var(--ds-shade-rgb),.6)">${Math.round(temp)}°C</div>
+                <div style="font-size:12px;color:rgba(var(--ds-fg-rgb),.7);margin-top:3px">
                   ${this._wxCond(cond)}${dsEsc(this._locationSuffix())}</div>
                 <div style="display:flex;gap:14px;margin-top:3px">
-                  <span style="font-size:10px;color:rgba(255,255,255,.55)">🌬️ ${Math.round(wind)} km/h ${dir}</span>
-                  <span style="font-size:10px;color:rgba(255,255,255,.55)">${moon.emoji} ${this._t('moon.' + moon.key)}</span>
-                  <span style="font-size:10px;color:rgba(255,255,255,.45)">☀️ ${el.toFixed(1)}°</span>
+                  <span style="font-size:10px;color:rgba(var(--ds-fg-rgb),.55)">🌬️ ${Math.round(wind)} km/h ${dir}</span>
+                  <span style="font-size:10px;color:rgba(var(--ds-fg-rgb),.55)">${moon.emoji} ${this._t('moon.' + moon.key)}</span>
+                  <span style="font-size:10px;color:rgba(var(--ds-fg-rgb),.45)">☀️ ${el.toFixed(1)}°</span>
                 </div>
               </div>
               <div id="wx-close" style="position:absolute;top:12px;right:12px;width:28px;height:28px;
-                border-radius:50%;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.2);
+                border-radius:50%;background:rgba(var(--ds-shade-rgb),.5);border:1px solid rgba(var(--ds-fg-rgb),.2);
                 cursor:pointer;display:flex;align-items:center;justify-content:center;
-                font-size:13px;color:rgba(255,255,255,.8);z-index:6">✕</div>
+                font-size:13px;color:rgba(var(--ds-fg-rgb),.8);z-index:6">✕</div>
             </div>
           </div>
           <!-- Popup body: forecast charts -->
-          <div style="background:linear-gradient(145deg,#0d0221,#2d0d5c 40%,#1a0638);
+          <div style="background:var(--ds-popup-bg);
             padding:12px 20px;border-radius:0 0 22px 22px">
             ${hourlyBar}
             <div style="font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
-              color:rgba(255,255,255,.4);margin-bottom:6px">${this._t('wx.daily')}</div>
+              color:rgba(var(--ds-fg-rgb),.4);margin-bottom:6px">${this._t('wx.daily')}</div>
             ${days7}
           </div>
         </div>
@@ -3771,8 +4272,8 @@ class DeepSpaceDashboard extends HTMLElement {
           const br = this._s(l.entity, 'brightness');
           const bp = br !== '—' ? Math.round(br / 2.55) + '%' : '';
           return `<div class="rc ${on ? 'on' : ''}" data-entity="${l.entity}"
-            style="border-color:${on ? floorColor + 'aa' : 'rgba(255,255,255,.08)'};
-                   background:${on ? floorColor + '22' : 'rgba(255,255,255,.05)'}">
+            style="border-color:${on ? floorColor + 'aa' : 'rgba(var(--ds-fg-rgb),.08)'};
+                   background:${on ? floorColor + '22' : 'rgba(var(--ds-fg-rgb),.05)'}">
             <div class="rc-top">
               <span style="font-size:22px">${room.icon || '💡'}</span>
               <div class="rc-b ${on ? 'b-on' : 'b-off'}"
@@ -3804,7 +4305,7 @@ class DeepSpaceDashboard extends HTMLElement {
       const initial = (p.name || '?')[0].toUpperCase();
       return `<div class="av ${home ? 'avh' : 'ava'}" title="${p.name || ''}"
         style="background-color:${p.color || '#374151'};${pic ? `background-image:url('${pic}');background-size:cover;background-position:center;` : ''}
-        box-shadow:${home ? '0 0 0 2px #22c55e,0 0 8px rgba(34,197,94,.4)' : '0 0 0 1.5px rgba(255,255,255,.15)'}">${pic ? '' : initial}</div>`;
+        box-shadow:${home ? '0 0 0 2px #22c55e,0 0 8px rgba(34,197,94,.4)' : '0 0 0 1.5px rgba(var(--ds-fg-rgb),.15)'}">${pic ? '' : initial}</div>`;
     }).join('');
 
     // ── Floor navigation pills ───────────────────────────────────────
@@ -3828,7 +4329,7 @@ class DeepSpaceDashboard extends HTMLElement {
         position: fixed;
         inset: 0;
         z-index: 0;
-        font-family: 'Inter', system-ui, sans-serif;
+        font-family: var(--ds-font);
         /* Laptop: left margin as wide as the HA sidebar */
         left: var(--ds-ha-sidebar, 0px);
       }
@@ -3850,9 +4351,7 @@ class DeepSpaceDashboard extends HTMLElement {
         grid-template-rows: var(--tb-h) 1fr var(--bb-h);
         grid-template-columns: var(--sb-w) 1fr;
         grid-template-areas: "tb tb" "sb mn" "bb bb";
-        background: linear-gradient(145deg,
-          #0d0221 0%, #1a0638 18%, #2d0d5c 36%,
-          #4a1575 54%, #3d0f5c 72%, #1a0638 100%);
+        background: var(--ds-bg);
         overflow: hidden;
       }
 
@@ -3860,14 +4359,14 @@ class DeepSpaceDashboard extends HTMLElement {
       .app::before {
         content:''; position:absolute;
         width:320px; height:240px; top:-70px; left:-50px;
-        border-radius:50%; background:rgba(130,40,240,.2);
-        filter:blur(80px); pointer-events:none; z-index:0;
+        border-radius:50%; background:rgba(var(--ds-blob1-rgb),.2);
+        filter:blur(var(--ds-blob-blur)); pointer-events:none; z-index:0;
       }
       .app::after {
         content:''; position:absolute;
         width:260px; height:190px; bottom:-40px; right:-40px;
-        border-radius:50%; background:rgba(200,40,120,.15);
-        filter:blur(80px); pointer-events:none; z-index:0;
+        border-radius:50%; background:rgba(var(--ds-blob2-rgb),.15);
+        filter:blur(var(--ds-blob-blur)); pointer-events:none; z-index:0;
       }
 
       /* ── TOPBAR ─────────────────────────────────────────────── */
@@ -3875,18 +4374,18 @@ class DeepSpaceDashboard extends HTMLElement {
         grid-area: tb;
         display: flex; align-items: center; justify-content: space-between;
         padding: 0 12px; gap: 8px;
-        background: linear-gradient(to bottom,rgba(0,0,0,.45),transparent);
-        border-bottom: 1px solid rgba(255,255,255,.06);
+        background: linear-gradient(to bottom,rgba(var(--ds-shade-rgb),.45),transparent);
+        border-bottom: 1px solid rgba(var(--ds-fg-rgb),.06);
         position: relative; z-index: 10;
         min-width: 0; overflow: hidden;
       }
       .time {
         font-size: clamp(20px, 3.2vw, 34px);
-        font-weight: 200; color: #fff; letter-spacing: -1px; flex-shrink: 0;
+        font-weight: 200; color: rgb(var(--ds-fg-rgb)); letter-spacing: -1px; flex-shrink: 0;
       }
       .dat {
         font-size: clamp(9px, 1vw, 11px);
-        color: rgba(255,255,255,.35); margin-top: 1px;
+        color: rgba(var(--ds-fg-rgb),.35); margin-top: 1px;
       }
 
       /* Floor pills: hidden when they overflow, never scroll */
@@ -3895,21 +4394,21 @@ class DeepSpaceDashboard extends HTMLElement {
         flex: 1; min-width: 0; overflow: hidden;
       }
       .fp {
-        padding: 4px 10px; border-radius: 50px;
+        padding: 4px 10px; border-radius: calc(50px * var(--ds-radius-k));
         font-size: clamp(9px, 1vw, 11px); font-weight: 500;
-        border: 1px solid rgba(255,255,255,.12);
-        color: rgba(255,255,255,.45); background: rgba(0,0,0,.2);
+        border: 1px solid rgba(var(--ds-fg-rgb),.12);
+        color: rgba(var(--ds-fg-rgb),.45); background: rgba(var(--ds-shade-rgb),.2);
         cursor: pointer; transition: all .2s;
         white-space: nowrap; flex-shrink: 0;
       }
-      .fpa { background:rgba(255,255,255,.15); color:#fff; border-color:rgba(255,255,255,.25); }
-      .fp:hover:not(.fpa) { color:rgba(255,255,255,.7); background:rgba(255,255,255,.07); }
+      .fpa { background:rgba(var(--ds-fg-rgb),.15); color:rgb(var(--ds-fg-rgb)); border-color:rgba(var(--ds-fg-rgb),.25); }
+      .fp:hover:not(.fpa) { color:rgba(var(--ds-fg-rgb),.7); background:rgba(var(--ds-fg-rgb),.07); }
 
       .tbr { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
       .wp {
-        background: rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1);
-        border-radius: 10px; padding: 3px 8px;
-        font-size: clamp(10px, 1.1vw, 12px); color: rgba(255,255,255,.6);
+        background: rgba(var(--ds-fg-rgb),.07); border:1px solid rgba(var(--ds-fg-rgb),.1);
+        border-radius: calc(10px * var(--ds-radius-k)); padding: 3px 8px;
+        font-size: clamp(10px, 1.1vw, 12px); color: rgba(var(--ds-fg-rgb),.6);
         cursor: pointer; display: flex; align-items: center; gap: 5px;
         flex-shrink: 0;
       }
@@ -3918,244 +4417,244 @@ class DeepSpaceDashboard extends HTMLElement {
         width: clamp(26px, 2.8vw, 32px); height: clamp(26px, 2.8vw, 32px);
         border-radius: 50%; display: flex; align-items: center; justify-content: center;
         font-size: clamp(9px, 1vw, 11px); font-weight: 600;
-        color: #fff; cursor: pointer; flex-shrink: 0;
+        color: rgb(var(--ds-fg-rgb)); cursor: pointer; flex-shrink: 0;
       }
       .ava { opacity: .5; }
 
       /* ── SIDEBAR ────────────────────────────────────────────── */
       .sb {
         grid-area: sb;
-        background: rgba(0,0,0,.3);
-        border-right: 1px solid rgba(255,255,255,.06);
+        background: rgba(var(--ds-shade-rgb),.3);
+        border-right: 1px solid rgba(var(--ds-fg-rgb),.06);
         padding: 8px; display: flex; flex-direction: column; gap: 7px;
         overflow-y: auto; position: relative; z-index: 5;
         scrollbar-width: none;
       }
       .sb::-webkit-scrollbar { display: none; }
       .lc {
-        background: rgba(255,255,255,.06);
-        border: 1px solid rgba(255,255,255,.09);
-        border-radius: 11px; padding: 9px 11px; flex-shrink: 0;
+        background: rgba(var(--ds-fg-rgb),.06);
+        border: 1px solid rgba(var(--ds-fg-rgb),.09);
+        border-radius: calc(11px * var(--ds-radius-k)); padding: 9px 11px; flex-shrink: 0;
       }
       .lbl {
         font-size: 8px; font-weight: 600; letter-spacing: .09em;
-        text-transform: uppercase; color: rgba(255,255,255,.3); margin-bottom: 5px;
+        text-transform: uppercase; color: rgba(var(--ds-fg-rgb),.3); margin-bottom: 5px;
       }
       .wx-card { cursor: pointer; transition: all .2s; }
       /* Internet card (03.07) */
       .net-card { cursor: pointer; }
       /* Calendar card (03.04) */
       .cal-card { cursor: pointer; }
-      .cal-hint { font-size: 10px; color: rgba(255,255,255,.45); padding: 2px 0; }
-      .cal-day { font-size: 8px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(167,139,250,.85); margin: 5px 0 2px; }
+      .cal-hint { font-size: 10px; color: rgba(var(--ds-fg-rgb),.45); padding: 2px 0; }
+      .cal-day { font-size: 8px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(var(--ds-accent-rgb),.85); margin: 5px 0 2px; }
       .cal-day:first-of-type { margin-top: 0; }
       .cal-row { display: flex; align-items: center; gap: 6px; font-size: 11px; padding: 2px 0; min-width: 0; }
-      .cal-row i { width: 3px; height: 13px; border-radius: 2px; flex-shrink: 0; }
-      .cal-tm { font-size: 9.5px; color: rgba(255,255,255,.5); flex-shrink: 0; min-width: 30px; }
-      .cal-sm { color: rgba(255,255,255,.9); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .cal-more { font-size: 9px; color: rgba(255,255,255,.35); margin-top: 3px; }
+      .cal-row i { width: 3px; height: 13px; border-radius: calc(2px * var(--ds-radius-k)); flex-shrink: 0; }
+      .cal-tm { font-size: 9.5px; color: rgba(var(--ds-fg-rgb),.5); flex-shrink: 0; min-width: 30px; }
+      .cal-sm { color: rgba(var(--ds-fg-rgb),.9); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .cal-more { font-size: 9px; color: rgba(var(--ds-fg-rgb),.35); margin-top: 3px; }
       .cal-qv { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
-      .cal-ov { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 9999; background: rgba(0,0,0,.8);
-        -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); display: flex; align-items: center; justify-content: center; }
-      .cal-pop { width: 520px; max-width: 92vw; max-height: 85vh; overflow-y: auto; scrollbar-width: none; color: #fff;
-        background: linear-gradient(145deg,#0d0221,#2d0d5c 40%,#1a0638); border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 18px 20px; }
+      .cal-ov { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 9999; background: rgba(var(--ds-shade-rgb),.8);
+        -webkit-backdrop-filter: blur(var(--ds-glass-blur)); backdrop-filter: blur(var(--ds-glass-blur)); display: flex; align-items: center; justify-content: center; }
+      .cal-pop { width: 520px; max-width: 92vw; max-height: 85vh; overflow-y: auto; scrollbar-width: none; color: rgb(var(--ds-fg-rgb));
+        background: var(--ds-popup-bg); border: 1px solid rgba(var(--ds-fg-rgb),.12); border-radius: calc(20px * var(--ds-radius-k)); padding: 18px 20px; }
       .cal-pop::-webkit-scrollbar { display: none; }
       .cal-ph { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
       .cal-pt { font-size: 16px; font-weight: 600; }
-      .cal-ps { font-size: 10px; color: rgba(255,255,255,.45); margin-top: 2px; }
-      .cal-x { font: inherit; color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 50%;
+      .cal-ps { font-size: 10px; color: rgba(var(--ds-fg-rgb),.45); margin-top: 2px; }
+      .cal-x { font: inherit; color: rgb(var(--ds-fg-rgb)); background: rgba(var(--ds-fg-rgb),.08); border: 1px solid rgba(var(--ds-fg-rgb),.12); border-radius: 50%;
         width: 30px; height: 30px; cursor: pointer; flex-shrink: 0; }
-      .cal-pday { font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(167,139,250,.9);
+      .cal-pday { font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(var(--ds-accent-rgb),.9);
         margin: 12px 0 4px; }
-      .cal-prow { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
-      .cal-prow i { width: 4px; align-self: stretch; border-radius: 2px; flex-shrink: 0; }
-      .cal-ptm { width: 84px; flex-shrink: 0; font-size: 11px; color: rgba(255,255,255,.6); }
+      .cal-prow { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(var(--ds-fg-rgb),.06); }
+      .cal-prow i { width: 4px; align-self: stretch; border-radius: calc(2px * var(--ds-radius-k)); flex-shrink: 0; }
+      .cal-ptm { width: 84px; flex-shrink: 0; font-size: 11px; color: rgba(var(--ds-fg-rgb),.6); }
       .cal-pi { display: flex; flex-direction: column; min-width: 0; }
       .cal-pi b { font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
-      .cal-pi small { font-size: 9.5px; color: rgba(255,255,255,.4); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .cal-pi small { font-size: 9.5px; color: rgba(var(--ds-fg-rgb),.4); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       /* Initials badge + popup tools + week grid (03.04) */
       .cal-av { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 15px; height: 15px;
-        border-radius: 50%; font-size: 7.5px; font-weight: 700; font-style: normal; color: #fff; margin-right: 4px; vertical-align: middle;
-        letter-spacing: 0; text-transform: none; box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
+        border-radius: 50%; font-size: 7.5px; font-weight: 700; font-style: normal; color: rgb(var(--ds-fg-rgb)); margin-right: 4px; vertical-align: middle;
+        letter-spacing: 0; text-transform: none; box-shadow: 0 0 0 1px rgba(var(--ds-fg-rgb),.25); }
       .cal-pi .cal-av { width: 18px; height: 18px; font-size: 9px; margin-right: 6px; }
       .cal-tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-      .cal-seg { display: flex; border: 1px solid rgba(255,255,255,.14); border-radius: 9px; overflow: hidden; }
-      .cal-seg button { font: inherit; font-size: 11px; color: rgba(255,255,255,.7); background: rgba(255,255,255,.04); border: 0;
+      .cal-seg { display: flex; border: 1px solid rgba(var(--ds-fg-rgb),.14); border-radius: calc(9px * var(--ds-radius-k)); overflow: hidden; }
+      .cal-seg button { font: inherit; font-size: 11px; color: rgba(var(--ds-fg-rgb),.7); background: rgba(var(--ds-fg-rgb),.04); border: 0;
         padding: 6px 10px; cursor: pointer; }
-      .cal-seg button + button { border-left: 1px solid rgba(255,255,255,.14); }
-      .cal-seg button.act { background: rgba(167,139,250,.35); color: #fff; }
+      .cal-seg button + button { border-left: 1px solid rgba(var(--ds-fg-rgb),.14); }
+      .cal-seg button.act { background: rgba(var(--ds-accent-rgb),.35); color: rgb(var(--ds-fg-rgb)); }
       .cal-seg button:disabled { opacity: .3; cursor: default; }
       .cal-pop.grid { width: 80%; height: 80%; max-width: none; max-height: none; overflow: hidden;
         display: flex; flex-direction: column; padding: 14px 16px; box-sizing: border-box; }
       .cg { flex: 1; min-height: 0; display: flex; flex-direction: column; }
       .cg-hd, .cg-ad, .cg-cv { display: grid; }
       .cg-dh { text-align: center; padding-bottom: 4px; }
-      .cg-dh small { display: block; font-size: 9px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+      .cg-dh small { display: block; font-size: 9px; letter-spacing: .06em; text-transform: uppercase; color: rgba(var(--ds-fg-rgb),.5); }
       .cg-dh b { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%;
         font-size: 16px; font-weight: 500; }
-      .cg-dh.td small { color: #a78bfa; }
-      .cg-dh.td b { background: #a78bfa; color: #1a0638; }
-      .cg-ad { border-bottom: 1px solid rgba(255,255,255,.12); padding-bottom: 3px; }
-      .cg-axl { font-size: 8px; color: rgba(255,255,255,.4); align-self: center; }
+      .cg-dh.td small { color: rgb(var(--ds-accent-rgb)); }
+      .cg-dh.td b { background: rgb(var(--ds-accent-rgb)); color: var(--ds-ink); }
+      .cg-ad { border-bottom: 1px solid rgba(var(--ds-fg-rgb),.12); padding-bottom: 3px; }
+      .cg-axl { font-size: 8px; color: rgba(var(--ds-fg-rgb),.4); align-self: center; }
       .cg-adc { display: flex; flex-direction: column; gap: 2px; padding: 0 2px; min-width: 0; }
-      .cg-chip { display: flex; align-items: center; font-size: 10px; padding: 2px 4px; border-radius: 4px; border-left: 3px solid;
+      .cg-chip { display: flex; align-items: center; font-size: 10px; padding: 2px 4px; border-radius: calc(4px * var(--ds-radius-k)); border-left: 3px solid;
         min-width: 0; white-space: nowrap; overflow: hidden; }
       .cg-chip span:last-child { overflow: hidden; text-overflow: ellipsis; }
       .cg-body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
       .cg-body::-webkit-scrollbar { display: none; }
       .cg-cv { position: relative; height: 100%; box-sizing: border-box; }
       .cg-ax { position: relative; }
-      .cg-ax span { position: absolute; right: 6px; font-size: 9px; color: rgba(255,255,255,.4); transform: translateY(-50%); }
+      .cg-ax span { position: absolute; right: 6px; font-size: 9px; color: rgba(var(--ds-fg-rgb),.4); transform: translateY(-50%); }
       .cg-ax span:first-child { transform: none; }
-      .cg-col { position: relative; border-left: 1px solid rgba(255,255,255,.08); min-width: 0; }
-      .cg-ev { position: absolute; box-sizing: border-box; min-height: 16px; margin-left: 1px; padding: 2px 4px; border-radius: 5px;
-        border-left: 3px solid; overflow: hidden; color: #fff; box-shadow: 0 0 0 1px rgba(13,2,33,.9); }
+      .cg-col { position: relative; border-left: 1px solid rgba(var(--ds-fg-rgb),.08); min-width: 0; }
+      .cg-ev { position: absolute; box-sizing: border-box; min-height: 16px; margin-left: 1px; padding: 2px 4px; border-radius: calc(5px * var(--ds-radius-k));
+        border-left: 3px solid; overflow: hidden; color: rgb(var(--ds-fg-rgb)); box-shadow: 0 0 0 1px rgba(var(--ds-bg0-rgb),.9); }
       .cg-et { display: flex; align-items: flex-start; min-width: 0; }
       .cg-et b { font-size: 10.5px; font-weight: 600; line-height: 1.25; overflow: hidden; overflow-wrap: break-word; }
-      .cg-ev small { display: block; font-size: 9px; color: rgba(255,255,255,.7); white-space: nowrap; overflow: hidden; }
-      .cg-now { position: absolute; left: 0; right: 0; height: 2px; background: #f87171; z-index: 2; }
-      .cg-now::before { content: ''; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: #f87171; }
+      .cg-ev small { display: block; font-size: 9px; color: rgba(var(--ds-fg-rgb),.7); white-space: nowrap; overflow: hidden; }
+      .cg-now { position: absolute; left: 0; right: 0; height: 2px; background: rgb(var(--ds-danger-rgb)); z-index: 2; }
+      .cg-now::before { content: ''; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: rgb(var(--ds-danger-rgb)); }
       .net-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
       .net-st { letter-spacing: 0; text-transform: none; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .net-st.on { color: rgba(74,222,128,.8); }
-      .net-st.off { color: #f87171; }
+      .net-st.on { color: rgba(var(--ds-ok-rgb),.8); }
+      .net-st.off { color: rgb(var(--ds-danger-rgb)); }
       .net-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
       .net-val { display: flex; align-items: baseline; gap: 3px; white-space: nowrap; overflow: hidden; }
-      .net-val span { font-size: 10px; color: #60a5fa; }
-      .net-val b { font-size: 15px; font-weight: 600; color: #fff; }
-      .net-val small { font-size: 8px; color: rgba(255,255,255,.35); }
-      .net-bar { height: 3px; border-radius: 2px; background: rgba(255,255,255,.08); margin-top: 4px; overflow: hidden; }
-      .net-bar i { display: block; height: 100%; border-radius: 2px; background: #60a5fa; }
-      .net-col + .net-col .net-val span { color: #a78bfa; }
-      .net-col + .net-col .net-bar i { background: #a78bfa; }
+      .net-val span { font-size: 10px; color: rgb(var(--ds-info-rgb)); }
+      .net-val b { font-size: 15px; font-weight: 600; color: rgb(var(--ds-fg-rgb)); }
+      .net-val small { font-size: 8px; color: rgba(var(--ds-fg-rgb),.35); }
+      .net-bar { height: 3px; border-radius: calc(2px * var(--ds-radius-k)); background: rgba(var(--ds-fg-rgb),.08); margin-top: 4px; overflow: hidden; }
+      .net-bar i { display: block; height: 100%; border-radius: calc(2px * var(--ds-radius-k)); background: rgb(var(--ds-info-rgb)); }
+      .net-col + .net-col .net-val span { color: rgb(var(--ds-accent-rgb)); }
+      .net-col + .net-col .net-bar i { background: rgb(var(--ds-accent-rgb)); }
       .qv .net-u { font-size: 8px; font-weight: 500; opacity: .6; }
       /* Internet popup (03.07) */
       .np-ov {
-        position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,.8);
-        backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+        position: fixed; inset: 0; z-index: 9999; background: rgba(var(--ds-shade-rgb),.8);
+        backdrop-filter: blur(var(--ds-glass-blur)); -webkit-backdrop-filter: blur(var(--ds-glass-blur));
         display: flex; align-items: center; justify-content: center;
       }
       .np-box {
         width: 520px; max-width: 92vw; max-height: 88vh; overflow-y: auto; box-sizing: border-box;
-        background: linear-gradient(145deg,#0d0221,#2d0d5c 40%,#1a0638);
-        border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 16px 20px; scrollbar-width: none;
+        background: var(--ds-popup-bg);
+        border: 1px solid rgba(var(--ds-fg-rgb),.12); border-radius: calc(20px * var(--ds-radius-k)); padding: 16px 20px; scrollbar-width: none;
       }
       .np-box::-webkit-scrollbar { display: none; }
       .np-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-      .np-title { font-size: 16px; font-weight: 600; color: #fff; }
-      .np-sub { font-size: 10px; color: rgba(255,255,255,.4); margin-top: 2px; }
+      .np-title { font-size: 16px; font-weight: 600; color: rgb(var(--ds-fg-rgb)); }
+      .np-sub { font-size: 10px; color: rgba(var(--ds-fg-rgb),.4); margin-top: 2px; }
       .np-x {
-        width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
-        cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 13px; color: rgba(255,255,255,.8);
+        width: 28px; height: 28px; border-radius: 50%; background: rgba(var(--ds-fg-rgb),.1); border: 1px solid rgba(var(--ds-fg-rgb),.15);
+        cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 13px; color: rgba(var(--ds-fg-rgb),.8);
       }
-      .np-lbl { font-size: 8px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: rgba(255,255,255,.3); margin: 2px 0 6px; }
+      .np-lbl { font-size: 8px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: rgba(var(--ds-fg-rgb),.3); margin: 2px 0 6px; }
       .np-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-      .np-tile { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.09); border-radius: 12px; padding: 9px 12px; }
-      .np-tl { font-size: 10px; color: #60a5fa; }
-      .np-tile.up .np-tl { color: #a78bfa; }
-      .np-tile.up .net-bar i { background: #a78bfa; }
-      .np-tv { font-size: 10px; color: rgba(255,255,255,.4); margin: 1px 0; white-space: nowrap; }
-      .np-tv b { font-size: 24px; font-weight: 600; color: #fff; }
-      .np-tp { font-size: 9px; color: rgba(255,255,255,.35); margin-top: 4px; min-height: 11px; }
+      .np-tile { background: rgba(var(--ds-fg-rgb),.06); border: 1px solid rgba(var(--ds-fg-rgb),.09); border-radius: calc(12px * var(--ds-radius-k)); padding: 9px 12px; }
+      .np-tl { font-size: 10px; color: rgb(var(--ds-info-rgb)); }
+      .np-tile.up .np-tl { color: rgb(var(--ds-accent-rgb)); }
+      .np-tile.up .net-bar i { background: rgb(var(--ds-accent-rgb)); }
+      .np-tv { font-size: 10px; color: rgba(var(--ds-fg-rgb),.4); margin: 1px 0; white-space: nowrap; }
+      .np-tv b { font-size: 24px; font-weight: 600; color: rgb(var(--ds-fg-rgb)); }
+      .np-tp { font-size: 9px; color: rgba(var(--ds-fg-rgb),.35); margin-top: 4px; min-height: 11px; }
       .np-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
       .np-row {
         display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-width: 0;
-        padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 11px;
+        padding: 6px 0; border-bottom: 1px solid rgba(var(--ds-fg-rgb),.06); font-size: 11px;
       }
-      .np-row span { color: rgba(255,255,255,.5); white-space: nowrap; }
-      .np-row b { font-weight: 600; color: #fff; text-align: right; }
-      .np-row small { display: block; font-size: 8px; font-weight: 400; color: rgba(255,255,255,.35); }
-      .np-row b.ok { color: #4ade80; }
-      .np-row b.bad { color: #f87171; }
-      .np-row b.warn { color: #fbbf24; }
+      .np-row span { color: rgba(var(--ds-fg-rgb),.5); white-space: nowrap; }
+      .np-row b { font-weight: 600; color: rgb(var(--ds-fg-rgb)); text-align: right; }
+      .np-row small { display: block; font-size: 8px; font-weight: 400; color: rgba(var(--ds-fg-rgb),.35); }
+      .np-row b.ok { color: rgb(var(--ds-ok-rgb)); }
+      .np-row b.bad { color: rgb(var(--ds-danger-rgb)); }
+      .np-row b.warn { color: rgb(var(--ds-warn-rgb)); }
       /* Shopping list card (03.03) */
       .shop-mini { display: flex; align-items: center; justify-content: center; padding: 6px 11px; }
       .shop-cart { position: relative; font-size: 26px; line-height: 1; padding: 2px 10px 0 0; }
       .shop-badge {
         position: absolute; top: -4px; right: -6px;
-        min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px;
-        background: #db2777; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 0; line-height: 1;
+        min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: calc(9px * var(--ds-radius-k));
+        background: rgb(var(--ds-accent2-strong-rgb)); color: rgb(var(--ds-fg-rgb)); font-size: 10px; font-weight: 700; letter-spacing: 0; line-height: 1;
         display: inline-flex; align-items: center; justify-content: center;
-        border: 2px solid #1a0638;
+        border: 2px solid var(--ds-ink);
       }
       /* Shopping popup */
-      .sp-ov { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,.8); backdrop-filter: blur(16px);
+      .sp-ov { position: fixed; inset: 0; z-index: 9999; background: rgba(var(--ds-shade-rgb),.8); backdrop-filter: blur(var(--ds-glass-blur));
         display: flex; align-items: center; justify-content: center; }
       .sp-box { width: 1040px; max-width: 97%; height: 96%; display: flex; flex-direction: column;
-        background: linear-gradient(145deg,#0d0221,#2d0d5c 40%,#1a0638);
-        border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 10px 14px 12px; box-sizing: border-box; }
+        background: var(--ds-popup-bg);
+        border: 1px solid rgba(var(--ds-fg-rgb),.12); border-radius: calc(18px * var(--ds-radius-k)); padding: 10px 14px 12px; box-sizing: border-box; }
       .sp-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-      .sp-title { font-size: 16px; font-weight: 600; color: #fff; }
-      .sp-sub { font-size: 10px; color: rgba(255,255,255,.45); margin-top: 2px; }
-      .sp-x { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.1);
-        border: 1px solid rgba(255,255,255,.15); cursor: pointer; display: flex; align-items: center;
-        justify-content: center; font-size: 13px; color: rgba(255,255,255,.8); flex-shrink: 0; }
+      .sp-title { font-size: 16px; font-weight: 600; color: rgb(var(--ds-fg-rgb)); }
+      .sp-sub { font-size: 10px; color: rgba(var(--ds-fg-rgb),.45); margin-top: 2px; }
+      .sp-x { width: 30px; height: 30px; border-radius: 50%; background: rgba(var(--ds-fg-rgb),.1);
+        border: 1px solid rgba(var(--ds-fg-rgb),.15); cursor: pointer; display: flex; align-items: center;
+        justify-content: center; font-size: 13px; color: rgba(var(--ds-fg-rgb),.8); flex-shrink: 0; }
       .sp-add { display: flex; gap: 8px; margin: 0 0 8px; }
-      .sp-add input { flex: 1; min-width: 0; height: 34px; box-sizing: border-box; padding: 0 12px; border-radius: 10px;
-        border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.07); color: #fff; font: inherit; font-size: 13px; outline: none; }
-      .sp-add input:focus { border-color: rgba(244,114,182,.7); }
-      .sp-add input::placeholder { color: rgba(255,255,255,.35); }
-      .sp-add button { height: 34px; padding: 0 16px; border-radius: 10px; border: 0; background: #db2777; color: #fff;
+      .sp-add input { flex: 1; min-width: 0; height: 34px; box-sizing: border-box; padding: 0 12px; border-radius: calc(10px * var(--ds-radius-k));
+        border: 1px solid rgba(var(--ds-fg-rgb),.18); background: rgba(var(--ds-fg-rgb),.07); color: rgb(var(--ds-fg-rgb)); font: inherit; font-size: 13px; outline: none; }
+      .sp-add input:focus { border-color: rgba(var(--ds-accent2-rgb),.7); }
+      .sp-add input::placeholder { color: rgba(var(--ds-fg-rgb),.35); }
+      .sp-add button { height: 34px; padding: 0 16px; border-radius: calc(10px * var(--ds-radius-k)); border: 0; background: rgb(var(--ds-accent2-strong-rgb)); color: rgb(var(--ds-fg-rgb));
         font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
       .sp-main { display: flex; gap: 12px; min-height: 0; flex: 1; }
       .sp-body { flex: 0 0 37%; min-width: 0; overflow-y: auto; scrollbar-width: none; min-height: 60px; }
       .sp-body::-webkit-scrollbar { display: none; }
       .sp-side { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0;
-        border-left: 1px solid rgba(255,255,255,.08); padding-left: 12px; }
+        border-left: 1px solid rgba(var(--ds-fg-rgb),.08); padding-left: 12px; }
       .sp-quick { flex: 1; min-height: 0; display: flex; flex-direction: column; }
       .sp-qhead { display: flex; align-items: center; gap: 8px; height: 26px; margin-bottom: 6px; flex-shrink: 0; }
-      .sp-lbl { font-size: 9px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: rgba(255,255,255,.4); }
-      .sp-back { height: 26px; padding: 0 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.15);
-        background: rgba(255,255,255,.07); color: #fff; font: inherit; font-size: 11px; cursor: pointer; }
-      .sp-qtitle { font-size: 13px; font-weight: 600; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .sp-lbl { font-size: 9px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: rgba(var(--ds-fg-rgb),.4); }
+      .sp-back { height: 26px; padding: 0 10px; border-radius: calc(8px * var(--ds-radius-k)); border: 1px solid rgba(var(--ds-fg-rgb),.15);
+        background: rgba(var(--ds-fg-rgb),.07); color: rgb(var(--ds-fg-rgb)); font: inherit; font-size: 11px; cursor: pointer; }
+      .sp-qtitle { font-size: 13px; font-weight: 600; color: rgb(var(--ds-fg-rgb)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .sp-grid { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: grid; gap: 6px; align-content: start; }
       .sp-grid::-webkit-scrollbar { display: none; }
       .sp-folders { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 86px; }
       .sp-items { grid-template-columns: repeat(5, 1fr); grid-auto-rows: 78px; }
-      .sp-tile, .sp-fold { position: relative; padding: 4px 3px; border-radius: 12px; border: 1px solid rgba(255,255,255,.1);
-        background: rgba(255,255,255,.05); color: #fff; font: inherit; cursor: pointer; min-width: 0;
+      .sp-tile, .sp-fold { position: relative; padding: 4px 3px; border-radius: calc(12px * var(--ds-radius-k)); border: 1px solid rgba(var(--ds-fg-rgb),.1);
+        background: rgba(var(--ds-fg-rgb),.05); color: rgb(var(--ds-fg-rgb)); font: inherit; cursor: pointer; min-width: 0;
         display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
-      .sp-tile:active, .sp-fold:active { background: rgba(255,255,255,.16); }
+      .sp-tile:active, .sp-fold:active { background: rgba(var(--ds-fg-rgb),.16); }
       .sp-tile span { font-size: 26px; line-height: 1; }
-      .sp-fold .sp-fico { font-size: 30px; line-height: 1; width: 46px; height: 46px; border-radius: 12px;
-        display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.08); }
-      .sp-tile small, .sp-fold small { font-size: 10px; color: rgba(255,255,255,.75); max-width: 100%; overflow: hidden;
+      .sp-fold .sp-fico { font-size: 30px; line-height: 1; width: 46px; height: 46px; border-radius: calc(12px * var(--ds-radius-k));
+        display: flex; align-items: center; justify-content: center; background: rgba(var(--ds-fg-rgb),.08); }
+      .sp-tile small, .sp-fold small { font-size: 10px; color: rgba(var(--ds-fg-rgb),.75); max-width: 100%; overflow: hidden;
         text-overflow: ellipsis; white-space: nowrap; }
       .sp-tile i, .sp-fold i { position: absolute; top: 3px; right: 4px; font-style: normal; font-size: 8.5px; font-weight: 700;
-        padding: 0 4px; border-radius: 6px; background: #db2777; color: #fff; }
-      .sp-tile.sp-on { border-color: rgba(244,114,182,.55); background: rgba(219,39,119,.12); }
+        padding: 0 4px; border-radius: calc(6px * var(--ds-radius-k)); background: rgb(var(--ds-accent2-strong-rgb)); color: rgb(var(--ds-fg-rgb)); }
+      .sp-tile.sp-on { border-color: rgba(var(--ds-accent2-rgb),.55); background: rgba(var(--ds-accent2-strong-rgb),.12); }
       @media (max-width: 620px) { .sp-main { flex-direction: column; } .sp-body { flex: 0 0 auto; max-height: 40%; }
         .sp-side { border-left: 0; padding-left: 0; } .sp-items { grid-template-columns: repeat(4, 1fr); } }
-      .sp-row { display: flex; align-items: center; gap: 4px; padding: 2px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
-      .sp-name { flex: 1; min-width: 0; font-size: 13px; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-left: 2px; }
-      .sp-q { font-size: 11px; color: #f9a8d4; font-weight: 600; }
-      .sp-btn { width: 28px; height: 28px; flex-shrink: 0; border-radius: 8px; border: 1px solid rgba(255,255,255,.12);
-        background: rgba(255,255,255,.06); color: #fff; font: inherit; font-size: 14px; line-height: 1; cursor: pointer; padding: 0; }
-      .sp-btn:active { background: rgba(255,255,255,.18); }
+      .sp-row { display: flex; align-items: center; gap: 4px; padding: 2px 0; border-bottom: 1px solid rgba(var(--ds-fg-rgb),.06); }
+      .sp-name { flex: 1; min-width: 0; font-size: 13px; color: rgb(var(--ds-fg-rgb)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-left: 2px; }
+      .sp-q { font-size: 11px; color: var(--ds-accent2-soft); font-weight: 600; }
+      .sp-btn { width: 28px; height: 28px; flex-shrink: 0; border-radius: calc(8px * var(--ds-radius-k)); border: 1px solid rgba(var(--ds-fg-rgb),.12);
+        background: rgba(var(--ds-fg-rgb),.06); color: rgb(var(--ds-fg-rgb)); font: inherit; font-size: 14px; line-height: 1; cursor: pointer; padding: 0; }
+      .sp-btn:active { background: rgba(var(--ds-fg-rgb),.18); }
       .sp-btn.sp-off { opacity: .3; }
-      .sp-btn.sp-chk { border-radius: 50%; border: 2px solid rgba(244,114,182,.7); background: transparent; font-size: 13px; color: rgba(255,255,255,.7); }
-      .sp-done .sp-name { color: rgba(255,255,255,.4); text-decoration: line-through; }
-      .sp-done .sp-btn.sp-chk { border-color: rgba(255,255,255,.25); }
+      .sp-btn.sp-chk { border-radius: 50%; border: 2px solid rgba(var(--ds-accent2-rgb),.7); background: transparent; font-size: 13px; color: rgba(var(--ds-fg-rgb),.7); }
+      .sp-done .sp-name { color: rgba(var(--ds-fg-rgb),.4); text-decoration: line-through; }
+      .sp-done .sp-btn.sp-chk { border-color: rgba(var(--ds-fg-rgb),.25); }
       .sp-sec { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding: 4px 0; }
       .sp-tog, .sp-clear { background: none; border: 0; font: inherit; cursor: pointer; padding: 6px 2px; }
-      .sp-tog { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.5); }
-      .sp-clear { font-size: 11px; color: #f472b6; }
-      .sp-hint { font-size: 12px; color: rgba(255,255,255,.4); padding: 14px 0; text-align: center; }
+      .sp-tog { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(var(--ds-fg-rgb),.5); }
+      .sp-clear { font-size: 11px; color: rgb(var(--ds-accent2-rgb)); }
+      .sp-hint { font-size: 12px; color: rgba(var(--ds-fg-rgb),.4); padding: 14px 0; text-align: center; }
       .wx-card:hover { filter: brightness(1.08); }
 
       /* People */
       .pr  { display:flex; align-items:center; gap:6px; padding:3px 0; }
       .pd  { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
-      .pn  { font-size:10px; color:rgba(255,255,255,.65); flex:1; }
-      .pt  { font-size:8px; padding:1px 6px; border-radius:8px; }
-      .ph  { background:rgba(34,197,94,.15); color:#4ade80; }
-      .pa  { background:rgba(255,255,255,.06); color:rgba(255,255,255,.3); }
+      .pn  { font-size:10px; color:rgba(var(--ds-fg-rgb),.65); flex:1; }
+      .pt  { font-size:8px; padding:1px 6px; border-radius:calc(8px * var(--ds-radius-k)); }
+      .ph  { background:rgba(var(--ds-ok-strong-rgb),.15); color:rgb(var(--ds-ok-rgb)); }
+      .pa  { background:rgba(var(--ds-fg-rgb),.06); color:rgba(var(--ds-fg-rgb),.3); }
 
       /* Stats bar */
       .sr   { display:flex; justify-content:space-between; align-items:center; margin-bottom:3px; }
-      .sl2  { font-size:9px; color:rgba(255,255,255,.4); }
-      .sv   { font-size:10px; font-weight:500; color:rgba(255,255,255,.75); }
-      .sbar { height:2px; background:rgba(255,255,255,.08); border-radius:1px; margin-bottom:7px; }
+      .sl2  { font-size:9px; color:rgba(var(--ds-fg-rgb),.4); }
+      .sv   { font-size:10px; font-weight:500; color:rgba(var(--ds-fg-rgb),.75); }
+      .sbar { height:2px; background:rgba(var(--ds-fg-rgb),.08); border-radius:calc(1px * var(--ds-radius-k)); margin-bottom:7px; }
 
       /* ── MAIN CONTENT ───────────────────────────────────────── */
       .mn {
@@ -4166,33 +4665,33 @@ class DeepSpaceDashboard extends HTMLElement {
       .mn::-webkit-scrollbar { display: none; }
       .ftit {
         font-size: clamp(16px, 2.4vw, 26px);
-        font-weight: 300; color: #fff; letter-spacing: -.5px; margin-bottom: 12px;
+        font-weight: 300; color: rgb(var(--ds-fg-rgb)); letter-spacing: -.5px; margin-bottom: 12px;
       }
       .rsec { margin-bottom: 12px; }
       .sl {
         font-size: 9px; font-weight: 600; letter-spacing: .08em;
-        text-transform: uppercase; color: rgba(255,255,255,.3);
+        text-transform: uppercase; color: rgba(var(--ds-fg-rgb),.3);
         margin-bottom: 7px; display: flex; align-items: center; gap: 6px;
       }
-      .sl::after { content:''; flex:1; height:1px; background:rgba(255,255,255,.06); }
+      .sl::after { content:''; flex:1; height:1px; background:rgba(var(--ds-fg-rgb),.06); }
       .lg { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:7px; }
 
       /* Light cards */
       .rc {
-        border-radius: 13px; padding: 10px; cursor: pointer;
+        border-radius: calc(13px * var(--ds-radius-k)); padding: 10px; cursor: pointer;
         transition: all .2s; position: relative; overflow: hidden;
       }
       .rc:hover { transform: translateY(-2px); filter: brightness(1.15); }
       .rc.on::after {
         content:''; position:absolute; top:0; left:0; right:0; height:50%;
-        background:linear-gradient(to bottom,rgba(255,255,255,.06),transparent);
+        background:linear-gradient(to bottom,rgba(var(--ds-fg-rgb),.06),transparent);
         pointer-events:none;
       }
       .rc-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:7px; }
-      .rc-b   { width:13px; height:13px; border-radius:50%; border:1.5px solid rgba(255,255,255,.2); transition:all .2s; }
-      .b-off  { background:rgba(255,255,255,.06); }
-      .rc-n   { font-size:11px; font-weight:500; color:rgba(255,255,255,.88); }
-      .rc-s   { font-size:9px; color:rgba(255,255,255,.38); margin-top:2px; }
+      .rc-b   { width:13px; height:13px; border-radius:50%; border:1.5px solid rgba(var(--ds-fg-rgb),.2); transition:all .2s; }
+      .b-off  { background:rgba(var(--ds-fg-rgb),.06); }
+      .rc-n   { font-size:11px; font-weight:500; color:rgba(var(--ds-fg-rgb),.88); }
+      .rc-s   { font-size:9px; color:rgba(var(--ds-fg-rgb),.38); margin-top:2px; }
 
       /* ── BOTTOMBAR ──────────────────────────────────────────────
          the position:fixed + grid-area combination always fits.
@@ -4200,171 +4699,171 @@ class DeepSpaceDashboard extends HTMLElement {
       .bb {
         grid-area: bb;
         display: flex; gap: 5px; padding: 0 10px;
-        background: rgba(0,0,0,.4);
-        border-top: 1px solid rgba(255,255,255,.06);
+        background: rgba(var(--ds-shade-rgb),.4);
+        border-top: 1px solid rgba(var(--ds-fg-rgb),.06);
         align-items: center;
         position: relative; z-index: 10;
         overflow: hidden;
       }
       .qi {
         flex: 1; min-width: 0;
-        border-radius: 10px; padding: 5px 7px;
-        border: 1px solid rgba(255,255,255,.08);
+        border-radius: calc(10px * var(--ds-radius-k)); padding: 5px 7px;
+        border: 1px solid rgba(var(--ds-fg-rgb),.08);
         cursor: pointer; transition: all .2s;
         display: flex; flex-direction: column; justify-content: center;
         overflow: hidden;
       }
       .qi:hover { filter: brightness(1.2); }
       .ql {
-        font-size: 8px; color: rgba(255,255,255,.35); margin-bottom: 1px;
+        font-size: 8px; color: rgba(var(--ds-fg-rgb),.35); margin-bottom: 1px;
         white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
       .qv {
-        font-size: clamp(10px, 1.2vw, 12px); font-weight: 600; color: #fff;
+        font-size: clamp(10px, 1.2vw, 12px); font-weight: 600; color: rgb(var(--ds-fg-rgb));
         white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
       /* Kiosk button: right side of the bottom bar (left of the admin gear), a square box styled like the .qi boxes */
       #ds-kiosk-toggle {
         flex: 0 0 auto; align-self: stretch; aspect-ratio: 1 / 1; margin: 5px 0; padding: 0;
         display: flex; align-items: center; justify-content: center; overflow: hidden;
-        border-radius: 10px; border: 1px solid rgba(167,139,250,.35); background: rgba(167,139,250,.10);
+        border-radius: calc(10px * var(--ds-radius-k)); border: 1px solid rgba(var(--ds-accent-rgb),.35); background: rgba(var(--ds-accent-rgb),.10);
         cursor: pointer; transition: all .2s; font-family: inherit;
       }
-      #ds-kiosk-toggle:hover { filter: brightness(1.2); border-color: #a78bfa; }
-      #ds-kiosk-toggle.menu-open { border-color: #f87171; background: rgba(248,113,113,.12); }
+      #ds-kiosk-toggle:hover { filter: brightness(1.2); border-color: rgb(var(--ds-accent-rgb)); }
+      #ds-kiosk-toggle.menu-open { border-color: rgb(var(--ds-danger-rgb)); background: rgba(var(--ds-danger-rgb),.12); }
       #ds-kiosk-toggle img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-      #ds-kiosk-toggle span { color: #c4b5fd; font-size: 14px; font-weight: 700; pointer-events: none; }
+      #ds-kiosk-toggle span { color: var(--ds-accent-soft); font-size: 14px; font-weight: 700; pointer-events: none; }
       /* Admin Panel gear: far right of the bottom bar, same square box as the kiosk button */
       #ds-admin-btn {
         flex: 0 0 auto; align-self: stretch; aspect-ratio: 1 / 1; margin: 5px 0; padding: 0;
         display: flex; align-items: center; justify-content: center;
-        border-radius: 10px; border: 1px solid rgba(167,139,250,.35); background: rgba(167,139,250,.10);
-        color: #c4b5fd; cursor: pointer; transition: all .2s;
+        border-radius: calc(10px * var(--ds-radius-k)); border: 1px solid rgba(var(--ds-accent-rgb),.35); background: rgba(var(--ds-accent-rgb),.10);
+        color: var(--ds-accent-soft); cursor: pointer; transition: all .2s;
       }
-      #ds-admin-btn:hover { filter: brightness(1.2); border-color: #a78bfa; }
+      #ds-admin-btn:hover { filter: brightness(1.2); border-color: rgb(var(--ds-accent-rgb)); }
       #ds-admin-btn svg { width: 55%; height: 55%; pointer-events: none; }
 
       /* ── Admin Panel (Requirement 10) ── */
       #ds-admin {
         position: absolute; inset: 0; z-index: 100;   /* inside .app; top offset set by _placeAdmin() */
         display: flex; flex-direction: column;
-        background: linear-gradient(160deg, #0d0221, #28104a);
-        color: #fff; font-family: inherit;
+        background: var(--ds-panel-bg);
+        color: rgb(var(--ds-fg-rgb)); font-family: inherit;
       }
-      .adm-h { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,.08); }
+      .adm-h { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid rgba(var(--ds-fg-rgb),.08); }
       .adm-h h2 { margin: 0; font-size: 17px; font-weight: 500; flex: 1; }
-      .adm-h .adm-u { font-size: 10px; color: rgba(255,255,255,.4); }
-      .adm-x { font: inherit; font-size: 13px; color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
-        border-radius: 10px; padding: 7px 14px; cursor: pointer; }
-      .adm-x:hover { background: rgba(255,255,255,.15); }
-      .adm-tabs { display: flex; gap: 4px; padding: 10px 18px 0; overflow-x: auto; border-bottom: 1px solid rgba(255,255,255,.08); }
-      .adm-tab { font: inherit; font-size: 12px; white-space: nowrap; color: rgba(255,255,255,.55); background: none;
+      .adm-h .adm-u { font-size: 10px; color: rgba(var(--ds-fg-rgb),.4); }
+      .adm-x { font: inherit; font-size: 13px; color: rgb(var(--ds-fg-rgb)); background: rgba(var(--ds-fg-rgb),.08); border: 1px solid rgba(var(--ds-fg-rgb),.12);
+        border-radius: calc(10px * var(--ds-radius-k)); padding: 7px 14px; cursor: pointer; }
+      .adm-x:hover { background: rgba(var(--ds-fg-rgb),.15); }
+      .adm-tabs { display: flex; gap: 4px; padding: 10px 18px 0; overflow-x: auto; border-bottom: 1px solid rgba(var(--ds-fg-rgb),.08); }
+      .adm-tab { font: inherit; font-size: 12px; white-space: nowrap; color: rgba(var(--ds-fg-rgb),.55); background: none;
         border: 0; border-bottom: 2px solid transparent; padding: 8px 12px; cursor: pointer; }
-      .adm-tab:hover { color: #fff; }
-      .adm-tab.act { color: #fff; border-bottom-color: #a78bfa; }
+      .adm-tab:hover { color: rgb(var(--ds-fg-rgb)); }
+      .adm-tab.act { color: rgb(var(--ds-fg-rgb)); border-bottom-color: rgb(var(--ds-accent-rgb)); }
       .adm-b { flex: 1; overflow: auto; padding: 18px; }
-      .adm-f { display: flex; align-items: center; gap: 8px; padding: 8px 18px; border-top: 1px solid rgba(255,255,255,.08);
-        font-size: 10px; color: rgba(255,255,255,.45); min-height: 34px; }
+      .adm-f { display: flex; align-items: center; gap: 8px; padding: 8px 18px; border-top: 1px solid rgba(var(--ds-fg-rgb),.08);
+        font-size: 10px; color: rgba(var(--ds-fg-rgb),.45); min-height: 34px; }
       .adm-msg { flex: 1; }
-      .adm-sig { font: inherit; font-size: 10px; color: rgba(255,255,255,.35); background: none; border: 0; padding: 0;
+      .adm-sig { font: inherit; font-size: 10px; color: rgba(var(--ds-fg-rgb),.35); background: none; border: 0; padding: 0;
         cursor: pointer; white-space: nowrap; letter-spacing: .02em; }
-      .adm-sig:hover { color: #c4b5fd; }
+      .adm-sig:hover { color: var(--ds-accent-soft); }
       .ab-wrap { max-width: 560px; display: flex; flex-direction: column; gap: 14px; }
       .ab-title { font-size: 20px; font-weight: 600; letter-spacing: .02em; }
-      .ab-title small { font-size: 12px; font-weight: 400; color: rgba(255,255,255,.45); margin-left: 8px; }
+      .ab-title small { font-size: 12px; font-weight: 400; color: rgba(var(--ds-fg-rgb),.45); margin-left: 8px; }
       .ab-row { display: flex; gap: 12px; font-size: 12px; }
-      .ab-row > span:first-child { width: 110px; flex-shrink: 0; color: rgba(255,255,255,.45); }
-      .ab-wrap a { color: #c4b5fd; text-decoration: none; }
+      .ab-row > span:first-child { width: 110px; flex-shrink: 0; color: rgba(var(--ds-fg-rgb),.45); }
+      .ab-wrap a { color: var(--ds-accent-soft); text-decoration: none; }
       .ab-wrap a:hover { text-decoration: underline; }
-      .ab-cap { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.45); margin-top: 6px; }
+      .ab-cap { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: rgba(var(--ds-fg-rgb),.45); margin-top: 6px; }
       .ab-c { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; font-size: 12px;
-        border-radius: 10px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); }
-      .ab-c span { color: rgba(255,255,255,.5); }
-      .ab-muted { font-size: 11px; color: rgba(255,255,255,.45); }
-      .adm-save { background: rgba(167,139,250,.35); border-color: #a78bfa; }
-      .adm-save:disabled { opacity: .35; cursor: default; background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.12); }
-      .adm-dirty { font-size: 11px; color: #fbbf24; }
+        border-radius: calc(10px * var(--ds-radius-k)); background: rgba(var(--ds-fg-rgb),.05); border: 1px solid rgba(var(--ds-fg-rgb),.08); }
+      .ab-c span { color: rgba(var(--ds-fg-rgb),.5); }
+      .ab-muted { font-size: 11px; color: rgba(var(--ds-fg-rgb),.45); }
+      .adm-save { background: rgba(var(--ds-accent-rgb),.35); border-color: rgb(var(--ds-accent-rgb)); }
+      .adm-save:disabled { opacity: .35; cursor: default; background: rgba(var(--ds-fg-rgb),.05); border-color: rgba(var(--ds-fg-rgb),.12); }
+      .adm-dirty { font-size: 11px; color: rgb(var(--ds-warn-rgb)); }
       /* Floor tab: rooms | devices */
       .adm-b:has(.adm-fl) { overflow: hidden; display: flex; }
       .adm-fl { flex: 1; display: grid; grid-template-columns: 210px 1fr; gap: 16px; min-height: 0; }
       .adm-rooms, .adm-devs { overflow: auto; min-height: 0; }
-      .adm-cap { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: rgba(255,255,255,.4); margin: 0 0 8px 2px; }
-      .adm-room { display: flex; align-items: center; gap: 6px; width: 100%; font: inherit; font-size: 12px; color: rgba(255,255,255,.75);
-        text-align: left; background: none; border: 1px solid transparent; border-radius: 9px; padding: 8px 10px; cursor: pointer; }
-      .adm-room span { margin-left: auto; font-size: 10px; color: rgba(255,255,255,.35); }
-      .adm-room:hover { background: rgba(255,255,255,.06); }
-      .adm-room.act { background: rgba(167,139,250,.18); border-color: rgba(167,139,250,.45); color: #fff; }
-      .adm-dev { border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 8px 10px; margin-bottom: 10px; background: rgba(255,255,255,.03); }
+      .adm-cap { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: rgba(var(--ds-fg-rgb),.4); margin: 0 0 8px 2px; }
+      .adm-room { display: flex; align-items: center; gap: 6px; width: 100%; font: inherit; font-size: 12px; color: rgba(var(--ds-fg-rgb),.75);
+        text-align: left; background: none; border: 1px solid transparent; border-radius: calc(9px * var(--ds-radius-k)); padding: 8px 10px; cursor: pointer; }
+      .adm-room span { margin-left: auto; font-size: 10px; color: rgba(var(--ds-fg-rgb),.35); }
+      .adm-room:hover { background: rgba(var(--ds-fg-rgb),.06); }
+      .adm-room.act { background: rgba(var(--ds-accent-rgb),.18); border-color: rgba(var(--ds-accent-rgb),.45); color: rgb(var(--ds-fg-rgb)); }
+      .adm-dev { border: 1px solid rgba(var(--ds-fg-rgb),.08); border-radius: calc(12px * var(--ds-radius-k)); padding: 8px 10px; margin-bottom: 10px; background: rgba(var(--ds-fg-rgb),.03); }
       .adm-dh { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
       .adm-dh span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .adm-bulk { font: inherit; font-size: 10px; color: rgba(255,255,255,.6); background: rgba(255,255,255,.05);
-        border: 1px solid rgba(255,255,255,.1); border-radius: 7px; padding: 3px 8px; cursor: pointer; }
-      .adm-row { display: flex; align-items: center; gap: 8px; padding: 5px 2px; border-top: 1px solid rgba(255,255,255,.05); font-size: 12px; }
+      .adm-bulk { font: inherit; font-size: 10px; color: rgba(var(--ds-fg-rgb),.6); background: rgba(var(--ds-fg-rgb),.05);
+        border: 1px solid rgba(var(--ds-fg-rgb),.1); border-radius: calc(7px * var(--ds-radius-k)); padding: 3px 8px; cursor: pointer; }
+      .adm-row { display: flex; align-items: center; gap: 8px; padding: 5px 2px; border-top: 1px solid rgba(var(--ds-fg-rgb),.05); font-size: 12px; }
       .adm-row.off .adm-ri, .adm-row.off .adm-rn, .adm-row.off .adm-rs { opacity: .4; }
-      .adm-row.dirty { background: rgba(251,191,36,.07); }
+      .adm-row.dirty { background: rgba(var(--ds-warn-rgb),.07); }
       .adm-ri { width: 20px; text-align: center; flex-shrink: 0; }
       .adm-rn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .adm-rn small { display: block; font-size: 9px; color: rgba(255,255,255,.3); overflow: hidden; text-overflow: ellipsis; }
-      .adm-rs { font-size: 11px; color: rgba(255,255,255,.55); max-width: 30%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .adm-tg { font: inherit; font-size: 11px; min-width: 76px; color: rgba(255,255,255,.55); background: rgba(255,255,255,.04);
-        border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 5px 8px; cursor: pointer; }
-      .adm-tg.on { color: #fff; background: rgba(74,222,128,.15); border-color: rgba(74,222,128,.5); }
-      .adm-tg.auto { color: rgba(255,255,255,.75); border-style: dashed; }
+      .adm-rn small { display: block; font-size: 9px; color: rgba(var(--ds-fg-rgb),.3); overflow: hidden; text-overflow: ellipsis; }
+      .adm-rs { font-size: 11px; color: rgba(var(--ds-fg-rgb),.55); max-width: 30%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .adm-tg { font: inherit; font-size: 11px; min-width: 76px; color: rgba(var(--ds-fg-rgb),.55); background: rgba(var(--ds-fg-rgb),.04);
+        border: 1px solid rgba(var(--ds-fg-rgb),.15); border-radius: calc(8px * var(--ds-radius-k)); padding: 5px 8px; cursor: pointer; }
+      .adm-tg.on { color: rgb(var(--ds-fg-rgb)); background: rgba(var(--ds-ok-rgb),.15); border-color: rgba(var(--ds-ok-rgb),.5); }
+      .adm-tg.auto { color: rgba(var(--ds-fg-rgb),.75); border-style: dashed; }
       /* A4: third column PLAN (icon position) */
       .adm-fl:has(.adm-plan) { grid-template-columns: 190px minmax(300px, 1fr) minmax(380px, 1.35fr); }
       .adm-plan { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: auto; }
       .adm-pt { display: flex; align-items: center; gap: 8px; }
       .adm-pt .adm-cap { margin: 0; }
       .adm-pt .vsw { margin-left: auto; }
-      .adm-view { font: inherit; font-size: 11px; color: rgba(255,255,255,.6); background: none; border: 0; padding: 5px 9px; border-radius: 8px; cursor: pointer; }
-      .adm-view.act { color: #fff; background: rgba(167,139,250,.3); }
-      .adm-pv { height: min(58vh, 560px); flex-shrink: 0; border-radius: 12px; background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.08); overflow: hidden; }
-      .adm-pv.picking { outline: 2px dashed #fbbf24; cursor: crosshair; }
+      .adm-view { font: inherit; font-size: 11px; color: rgba(var(--ds-fg-rgb),.6); background: none; border: 0; padding: 5px 9px; border-radius: calc(8px * var(--ds-radius-k)); cursor: pointer; }
+      .adm-view.act { color: rgb(var(--ds-fg-rgb)); background: rgba(var(--ds-accent-rgb),.3); }
+      .adm-pv { height: min(58vh, 560px); flex-shrink: 0; border-radius: calc(12px * var(--ds-radius-k)); background: rgba(var(--ds-shade-rgb),.25); border: 1px solid rgba(var(--ds-fg-rgb),.08); overflow: hidden; }
+      .adm-pv.picking { outline: 2px dashed rgb(var(--ds-warn-rgb)); cursor: crosshair; }
       .adm-pv .dev { cursor: grab; touch-action: none; }
-      .adm-note { font-size: 10px; color: rgba(255,255,255,.45); }
-      .adm-muted { font-size: 10px; color: rgba(255,255,255,.35); }
+      .adm-note { font-size: 10px; color: rgba(var(--ds-fg-rgb),.45); }
+      .adm-muted { font-size: 10px; color: rgba(var(--ds-fg-rgb),.35); }
       .adm-unp { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
       .adm-unp .adm-cap { width: 100%; margin: 0; }
-      .adm-chip { font: inherit; font-size: 11px; color: rgba(255,255,255,.8); background: rgba(255,255,255,.05);
-        border: 1px dashed rgba(255,255,255,.25); border-radius: 14px; padding: 4px 10px; cursor: pointer; }
-      .adm-chip.act { border-style: solid; border-color: #fbbf24; color: #fbbf24; }
+      .adm-chip { font: inherit; font-size: 11px; color: rgba(var(--ds-fg-rgb),.8); background: rgba(var(--ds-fg-rgb),.05);
+        border: 1px dashed rgba(var(--ds-fg-rgb),.25); border-radius: calc(14px * var(--ds-radius-k)); padding: 4px 10px; cursor: pointer; }
+      .adm-chip.act { border-style: solid; border-color: rgb(var(--ds-warn-rgb)); color: rgb(var(--ds-warn-rgb)); }
       .adm-sel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 11px; padding: 8px 10px;
-        border-radius: 10px; background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.3); }
-      .adm-sel input { width: 74px; font: inherit; font-size: 11px; color: #fff; background: rgba(0,0,0,.3);
-        border: 1px solid rgba(255,255,255,.2); border-radius: 6px; padding: 3px 5px; }
+        border-radius: calc(10px * var(--ds-radius-k)); background: rgba(var(--ds-warn-rgb),.08); border: 1px solid rgba(var(--ds-warn-rgb),.3); }
+      .adm-sel input { width: 74px; font: inherit; font-size: 11px; color: rgb(var(--ds-fg-rgb)); background: rgba(var(--ds-shade-rgb),.3);
+        border: 1px solid rgba(var(--ds-fg-rgb),.2); border-radius: calc(6px * var(--ds-radius-k)); padding: 3px 5px; }
       .adm-pick { cursor: pointer; }
-      .adm-pick:hover { color: #fbbf24; }
-      .adm-dev.sel { border-color: rgba(251,191,36,.55); }
+      .adm-pick:hover { color: rgb(var(--ds-warn-rgb)); }
+      .adm-dev.sel { border-color: rgba(var(--ds-warn-rgb),.55); }
       /* Icon dialog */
-      .adm-modal { position: absolute; inset: 0; z-index: 5; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; }
+      .adm-modal { position: absolute; inset: 0; z-index: 5; background: rgba(var(--ds-shade-rgb),.6); display: flex; align-items: center; justify-content: center; }
       .adm-mc { width: min(440px, 92%); max-height: 90%; overflow: auto; display: flex; flex-direction: column; gap: 8px;
-        background: #1a0b33; border: 1px solid rgba(167,139,250,.4); border-radius: 16px; padding: 16px; }
+        background: var(--ds-modal-bg); border: 1px solid rgba(var(--ds-accent-rgb),.4); border-radius: calc(16px * var(--ds-radius-k)); padding: 16px; }
       .adm-mh { font-size: 14px; margin-bottom: 4px; }
       .adm-emo { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
-      .adm-e { font-size: 18px; aspect-ratio: 1 / 1; background: rgba(255,255,255,.05); border: 1px solid transparent; border-radius: 8px; cursor: pointer; color: #fff; }
-      .adm-e.act { border-color: #fbbf24; background: rgba(251,191,36,.15); }
+      .adm-e { font-size: 18px; aspect-ratio: 1 / 1; background: rgba(var(--ds-fg-rgb),.05); border: 1px solid transparent; border-radius: calc(8px * var(--ds-radius-k)); cursor: pointer; color: rgb(var(--ds-fg-rgb)); }
+      .adm-e.act { border-color: rgb(var(--ds-warn-rgb)); background: rgba(var(--ds-warn-rgb),.15); }
       /* Admin "🛒 Shopping" tab (03.03) */
       .se-wrap { display: flex; gap: 14px; height: 100%; min-height: 0; }
       .se-left { width: 240px; flex-shrink: 0; display: flex; flex-direction: column; min-height: 0; }
       .se-cats { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
-      .se-cat { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 9px; cursor: pointer;
-        border: 1px solid transparent; background: rgba(255,255,255,.04); }
-      .se-cat.act { border-color: rgba(244,114,182,.6); background: rgba(219,39,119,.14); }
+      .se-cat { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: calc(9px * var(--ds-radius-k)); cursor: pointer;
+        border: 1px solid transparent; background: rgba(var(--ds-fg-rgb),.04); }
+      .se-cat.act { border-color: rgba(var(--ds-accent2-rgb),.6); background: rgba(var(--ds-accent2-strong-rgb),.14); }
       .se-ci { font-size: 18px; }
       .se-cn { flex: 1; min-width: 0; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .se-cat small { font-size: 10px; color: rgba(255,255,255,.45); }
+      .se-cat small { font-size: 10px; color: rgba(var(--ds-fg-rgb),.45); }
       .se-lbtn { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
       .se-right { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
       .se-head { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
-      .se-in { flex: 1; min-width: 0; height: 30px; box-sizing: border-box; padding: 0 8px; border-radius: 8px; font: inherit; font-size: 12px;
-        color: #fff; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15); outline: none; }
-      .se-in:focus { border-color: rgba(244,114,182,.7); }
+      .se-in { flex: 1; min-width: 0; height: 30px; box-sizing: border-box; padding: 0 8px; border-radius: calc(8px * var(--ds-radius-k)); font: inherit; font-size: 12px;
+        color: rgb(var(--ds-fg-rgb)); background: rgba(var(--ds-fg-rgb),.07); border: 1px solid rgba(var(--ds-fg-rgb),.15); outline: none; }
+      .se-in:focus { border-color: rgba(var(--ds-accent2-rgb),.7); }
       .se-cname { font-size: 14px; font-weight: 600; height: 34px; }
-      .se-ib { width: 32px; height: 30px; flex-shrink: 0; font-size: 18px; line-height: 1; padding: 0; border-radius: 8px; cursor: pointer;
-        background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: #fff; }
+      .se-ib { width: 32px; height: 30px; flex-shrink: 0; font-size: 18px; line-height: 1; padding: 0; border-radius: calc(8px * var(--ds-radius-k)); cursor: pointer;
+        background: rgba(var(--ds-fg-rgb),.06); border: 1px solid rgba(var(--ds-fg-rgb),.12); color: rgb(var(--ds-fg-rgb)); }
       .se-ib.se-big { width: 40px; height: 34px; font-size: 22px; }
-      .se-b { width: 30px; height: 30px; flex-shrink: 0; padding: 0; border-radius: 8px; cursor: pointer; font: inherit; font-size: 13px;
-        color: #fff; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+      .se-b { width: 30px; height: 30px; flex-shrink: 0; padding: 0; border-radius: calc(8px * var(--ds-radius-k)); cursor: pointer; font: inherit; font-size: 13px;
+        color: rgb(var(--ds-fg-rgb)); background: rgba(var(--ds-fg-rgb),.06); border: 1px solid rgba(var(--ds-fg-rgb),.12); }
       .se-b:disabled { opacity: .3; cursor: default; }
       .se-add { display: flex; gap: 6px; margin-bottom: 8px; }
       .se-items { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -4373,23 +4872,23 @@ class DeepSpaceDashboard extends HTMLElement {
       .se-hint { margin-top: 8px; font-size: 10px; }
       .se-mc { width: min(560px, 94%); }
       .se-emo { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); max-height: 260px; overflow-y: auto; }
-      .adm-file { align-self: flex-start; font-size: 11px; padding: 5px 10px; border-radius: 8px; cursor: pointer;
-        background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.2); }
+      .adm-file { align-self: flex-start; font-size: 11px; padding: 5px 10px; border-radius: calc(8px * var(--ds-radius-k)); cursor: pointer;
+        background: rgba(var(--ds-fg-rgb),.07); border: 1px solid rgba(var(--ds-fg-rgb),.2); }
       .adm-file input { display: none; }
       /* Device Discovery tab */
       .disc { max-width: 860px; }
       .disc-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
       .disc-bar .adm-note { flex: 1; font-size: 12px; }
       .disc-bar .adm-x:disabled { opacity: .4; cursor: default; }
-      .disc-info { font-size: 12px; color: rgba(255,255,255,.7); padding: 10px 12px; margin-bottom: 14px; border-radius: 10px;
-        background: rgba(167,139,250,.1); border: 1px solid rgba(167,139,250,.3); }
+      .disc-info { font-size: 12px; color: rgba(var(--ds-fg-rgb),.7); padding: 10px 12px; margin-bottom: 14px; border-radius: calc(10px * var(--ds-radius-k));
+        background: rgba(var(--ds-accent-rgb),.1); border: 1px solid rgba(var(--ds-accent-rgb),.3); }
       .disc-sec { margin-bottom: 16px; }
       .disc-row { display: flex; align-items: center; gap: 10px; padding: 7px 10px; margin-bottom: 6px; font-size: 12px;
-        border: 1px solid rgba(255,255,255,.08); border-radius: 10px; background: rgba(255,255,255,.03); }
+        border: 1px solid rgba(var(--ds-fg-rgb),.08); border-radius: calc(10px * var(--ds-radius-k)); background: rgba(var(--ds-fg-rgb),.03); }
       .disc-row .adm-rn small { white-space: normal; }
       .disc-old { text-decoration: line-through; opacity: .6; }
-      .disc-lnk { color: rgba(255,255,255,.4); text-decoration: none; font-size: 11px; }
-      .disc-lnk:hover { color: #a78bfa; }
+      .disc-lnk { color: rgba(var(--ds-fg-rgb),.4); text-decoration: none; font-size: 11px; }
+      .disc-lnk:hover { color: rgb(var(--ds-accent-rgb)); }
       .disc-ok:disabled { opacity: .4; }
       .adm-mf { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
       @media (max-width: 1100px) {
@@ -4402,12 +4901,12 @@ class DeepSpaceDashboard extends HTMLElement {
       .mm-wrap { max-width: 960px; margin: 0 auto; }
       .adm-lang { max-width: 960px; margin: 0 auto 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
       .adm-lang .adm-cap { margin: 0; }
-      .adm-lang .adm-pt { gap: 2px; background: rgba(255,255,255,.05); border-radius: 10px; padding: 2px; }
+      .adm-lang .adm-pt { gap: 2px; background: rgba(var(--ds-fg-rgb),.05); border-radius: calc(10px * var(--ds-radius-k)); padding: 2px; }
       .mm {
         aspect-ratio: 16 / 10; display: grid; gap: 6px; padding: 6px;
         grid-template-rows: 9% 1fr 9%; grid-template-columns: 18% 1fr;
         grid-template-areas: "tb tb" "sb mn" "bb bb";
-        border: 1px solid rgba(255,255,255,.15); border-radius: 14px; background: rgba(0,0,0,.25);
+        border: 1px solid rgba(var(--ds-fg-rgb),.15); border-radius: calc(14px * var(--ds-radius-k)); background: rgba(var(--ds-shade-rgb),.25);
       }
       .mm-tb { grid-area: tb; display: grid; grid-template-columns: 1fr 3fr 1.2fr; gap: 6px; }
       .mm-sb { grid-area: sb; display: grid; grid-template-rows: repeat(5, 1fr); gap: 6px; }
@@ -4416,10 +4915,10 @@ class DeepSpaceDashboard extends HTMLElement {
       .mm-bb > .mm-box:nth-last-child(-n+2) { aspect-ratio: 1 / 1; }
       .mm-box {
         display: flex; align-items: center; justify-content: center; text-align: center; min-width: 0; min-height: 0;
-        padding: 4px; border-radius: 9px; font-size: 11px; color: rgba(255,255,255,.85); overflow: hidden;
-        background: rgba(167,139,250,.14); border: 1px solid rgba(167,139,250,.4);
+        padding: 4px; border-radius: calc(9px * var(--ds-radius-k)); font-size: 11px; color: rgba(var(--ds-fg-rgb),.85); overflow: hidden;
+        background: rgba(var(--ds-accent-rgb),.14); border: 1px solid rgba(var(--ds-accent-rgb),.4);
       }
-      .mm-box.mm-ph { background: transparent; border: 1px dashed rgba(255,255,255,.28); color: rgba(255,255,255,.45); }
+      .mm-box.mm-ph { background: transparent; border: 1px dashed rgba(var(--ds-fg-rgb),.28); color: rgba(var(--ds-fg-rgb),.45); }
       .mm-leg { display: flex; gap: 10px; justify-content: center; margin-top: 12px; }
       .mm-leg .mm-box { padding: 4px 10px; font-size: 10px; }
       /* Card Layout tab (03.00): drawing with placeholders | card list */
@@ -4428,191 +4927,236 @@ class DeepSpaceDashboard extends HTMLElement {
       .cl-draw .mm-leg { margin-top: 0; }
       .cl-def { margin-left: auto; font-size: 11px; padding: 5px 10px; }
       .cl-slot { font: inherit; flex-direction: column; gap: 2px; position: relative; cursor: pointer; }
-      .cl-slot small { font-size: 9px; color: rgba(255,255,255,.45); }
-      .cl-slot.full small { color: rgba(255,255,255,.5); }
-      .cl-sn { font-size: 11px; color: #fff; }
-      .cl-slot.dirty { box-shadow: inset 0 0 0 1px #fbbf24; }
-      .cl-slot.target { border-color: #fbbf24; border-style: dashed; background: rgba(251,191,36,.08); }
+      .cl-slot small { font-size: 9px; color: rgba(var(--ds-fg-rgb),.45); }
+      .cl-slot.full small { color: rgba(var(--ds-fg-rgb),.5); }
+      .cl-sn { font-size: 11px; color: rgb(var(--ds-fg-rgb)); }
+      .cl-slot.dirty { box-shadow: inset 0 0 0 1px rgb(var(--ds-warn-rgb)); }
+      .cl-slot.target { border-color: rgb(var(--ds-warn-rgb)); border-style: dashed; background: rgba(var(--ds-warn-rgb),.08); }
       .cl-slot.nofit, .cl-slot:disabled { opacity: .35; cursor: not-allowed; }
-      .cl-slot.act { border-color: #fbbf24; border-style: solid; }
-      .cl-rm { position: absolute; top: 3px; right: 5px; font-size: 10px; color: rgba(255,255,255,.55); padding: 0 3px; border-radius: 5px; }
-      .cl-rm:hover { color: #fff; background: rgba(239,68,68,.5); }
+      .cl-slot.act { border-color: rgb(var(--ds-warn-rgb)); border-style: solid; }
+      .cl-rm { position: absolute; top: 3px; right: 5px; font-size: 10px; color: rgba(var(--ds-fg-rgb),.55); padding: 0 3px; border-radius: calc(5px * var(--ds-radius-k)); }
+      .cl-rm:hover { color: rgb(var(--ds-fg-rgb)); background: rgba(var(--ds-danger-strong-rgb),.5); }
       .cl-side { display: flex; flex-direction: column; min-height: 0; }
       .cl-list { display: flex; flex-direction: column; gap: 8px; overflow: auto; }
-      .cl-card { font: inherit; color: #fff; text-align: left; display: flex; gap: 10px; align-items: center; cursor: pointer;
-        padding: 8px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); }
-      .cl-card:hover { background: rgba(255,255,255,.08); }
-      .cl-card.act { border-color: #fbbf24; background: rgba(251,191,36,.1); }
-      .cl-th { width: 84px; height: 56px; flex-shrink: 0; border-radius: 9px; overflow: hidden;
-        background: linear-gradient(160deg, rgba(167,139,250,.25), rgba(0,0,0,.35)); border: 1px solid rgba(255,255,255,.1); }
+      .cl-card { font: inherit; color: rgb(var(--ds-fg-rgb)); text-align: left; display: flex; gap: 10px; align-items: center; cursor: pointer;
+        padding: 8px; border-radius: calc(12px * var(--ds-radius-k)); background: rgba(var(--ds-fg-rgb),.04); border: 1px solid rgba(var(--ds-fg-rgb),.1); }
+      .cl-card:hover { background: rgba(var(--ds-fg-rgb),.08); }
+      .cl-card.act { border-color: rgb(var(--ds-warn-rgb)); background: rgba(var(--ds-warn-rgb),.1); }
+      .cl-th { width: 84px; height: 56px; flex-shrink: 0; border-radius: calc(9px * var(--ds-radius-k)); overflow: hidden;
+        background: linear-gradient(160deg, rgba(var(--ds-accent-rgb),.25), rgba(var(--ds-shade-rgb),.35)); border: 1px solid rgba(var(--ds-fg-rgb),.1); }
       .cl-t0 { height: 100%; display: flex; align-items: center; justify-content: center; font-size: 26px; }
       .cl-tw { height: 100%; display: flex; align-items: center; justify-content: center; gap: 4px;
         background: linear-gradient(160deg, #1e3a8a, #312e81); }
       .cl-tw b { font-size: 17px; font-weight: 300; }
       .cl-tt { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 0 7px; }
-      .cl-tt div { display: flex; align-items: center; gap: 5px; font-size: 9px; color: rgba(255,255,255,.7); }
-      .cl-tt i { font-style: normal; font-size: 8px; font-weight: 700; padding: 0 4px; border-radius: 3px; background: #6b7280; color: #fff; }
+      .cl-tt div { display: flex; align-items: center; gap: 5px; font-size: 9px; color: rgba(var(--ds-fg-rgb),.7); }
+      .cl-tt i { font-style: normal; font-size: 8px; font-weight: 700; padding: 0 4px; border-radius: calc(3px * var(--ds-radius-k)); background: #6b7280; color: rgb(var(--ds-fg-rgb)); }
       .cl-tq { height: 100%; display: flex; align-items: center; padding: 0 8px; }
-      .cl-tq div { flex: 1; border: 1px solid; border-radius: 7px; padding: 4px 6px; display: flex; flex-direction: column; min-width: 0; }
-      .cl-tq small { font-size: 7px; color: rgba(255,255,255,.4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .cl-tq div { flex: 1; border: 1px solid; border-radius: calc(7px * var(--ds-radius-k)); padding: 4px 6px; display: flex; flex-direction: column; min-width: 0; }
+      .cl-tq small { font-size: 7px; color: rgba(var(--ds-fg-rgb),.4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .cl-tq b { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .cl-ci { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
       .cl-ci b { font-size: 12px; font-weight: 600; }
-      .cl-ci small { font-size: 10px; color: rgba(255,255,255,.4); }
-      .cl-ci small.on { color: #4ade80; }
+      .cl-ci small { font-size: 10px; color: rgba(var(--ds-fg-rgb),.4); }
+      .cl-ci small.on { color: rgb(var(--ds-ok-rgb)); }
       /* Card settings panel in the Card Layout tab (03.04) */
-      .cl-set { margin-bottom: 10px; padding: 10px; border-radius: 12px; background: rgba(251,191,36,.06); border: 1px solid rgba(251,191,36,.3);
+      .cl-set { margin-bottom: 10px; padding: 10px; border-radius: calc(12px * var(--ds-radius-k)); background: rgba(var(--ds-warn-rgb),.06); border: 1px solid rgba(var(--ds-warn-rgb),.3);
         display: flex; flex-direction: column; gap: 6px; overflow: auto; flex-shrink: 0; max-height: 55%; }
       .cl-set .adm-cap { margin: 0; }
       .cl-tcal div { min-width: 0; }
       .cl-tcal span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .cs-sec { font-size: 10px; color: rgba(255,255,255,.55); margin-top: 4px; }
+      .cs-sec { font-size: 10px; color: rgba(var(--ds-fg-rgb),.55); margin-top: 4px; }
       .cs-cb { display: flex; align-items: center; gap: 7px; font-size: 12px; cursor: pointer; min-width: 0; }
-      .cs-cb i { width: 4px; height: 14px; border-radius: 2px; flex-shrink: 0; }
+      .cs-cb i { width: 4px; height: 14px; border-radius: calc(2px * var(--ds-radius-k)); flex-shrink: 0; }
       .cs-cb span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .cs-cb small { font-size: 9px; color: rgba(255,255,255,.35); margin-left: auto; white-space: nowrap; }
+      .cs-cb small { font-size: 9px; color: rgba(var(--ds-fg-rgb),.35); margin-left: auto; white-space: nowrap; }
       .cs-days { display: flex; gap: 6px; }
       .cs-d { padding: 3px 10px; }
-      .cs-d.act { border-color: #fbbf24; background: rgba(251,191,36,.18); }
-      .cs-in { font: inherit; font-size: 12px; color: #fff; background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.15);
-        border-radius: 8px; padding: 6px 8px; width: 100%; box-sizing: border-box; }
+      .cs-d.act { border-color: rgb(var(--ds-warn-rgb)); background: rgba(var(--ds-warn-rgb),.18); }
+      .cs-in { font: inherit; font-size: 12px; color: rgb(var(--ds-fg-rgb)); background: rgba(var(--ds-shade-rgb),.3); border: 1px solid rgba(var(--ds-fg-rgb),.15);
+        border-radius: calc(8px * var(--ds-radius-k)); padding: 6px 8px; width: 100%; box-sizing: border-box; }
       .cs-add { align-self: flex-start; }
       .cs-add:disabled { opacity: .5; cursor: default; }
       .cs-msg { font-size: 11px; }
-      .cs-msg.ok { color: #4ade80; }
-      .cs-msg.bad { color: #f87171; }
+      .cs-msg.ok { color: rgb(var(--ds-ok-rgb)); }
+      .cs-msg.bad { color: rgb(var(--ds-danger-rgb)); }
       @media (max-width: 900px) { .cl { grid-template-columns: 1fr; } }
 
       /* Room header counter, empty state, sensor chips, unavailable device */
-      .sl-c { font-weight: 500; letter-spacing: .02em; text-transform: none; color: rgba(255,255,255,.28); order: 3; }
-      .empty { font-size: 10px; color: rgba(255,255,255,.3); padding: 4px 2px 8px; }
+      .sl-c { font-weight: 500; letter-spacing: .02em; text-transform: none; color: rgba(var(--ds-fg-rgb),.28); order: 3; }
+      .empty { font-size: 10px; color: rgba(var(--ds-fg-rgb),.3); padding: 4px 2px 8px; }
       .rc.unav, .sc.unav { opacity: .4; }
       .sg { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 5px; margin-top: 7px; }
       .sc {
         display: flex; align-items: center; gap: 6px; min-width: 0; cursor: pointer;
-        padding: 5px 8px; border-radius: 9px; background: rgba(255,255,255,.04);
-        border: 1px solid rgba(255,255,255,.06); transition: all .2s;
+        padding: 5px 8px; border-radius: calc(9px * var(--ds-radius-k)); background: rgba(var(--ds-fg-rgb),.04);
+        border: 1px solid rgba(var(--ds-fg-rgb),.06); transition: all .2s;
       }
-      .sc:hover { background: rgba(255,255,255,.09); }
+      .sc:hover { background: rgba(var(--ds-fg-rgb),.09); }
       .sc-i { font-size: 12px; flex-shrink: 0; }
-      .sc-n { font-size: 9px; color: rgba(255,255,255,.5); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .sc-n { font-size: 9px; color: rgba(var(--ds-fg-rgb),.5); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       /* ── Card view: Mushroom-style rooms (docs/MUSHROOM_REFERENCE.md) ── */
       .rooms { columns: 3 300px; column-gap: 12px; }
       .mr { break-inside: avoid; margin-bottom: 14px; }
-      .mr-t { font-size: clamp(16px, 1.9vw, 21px); font-weight: 400; color: #fff; letter-spacing: -.2px; }
-      .mr-s { font-size: 11px; color: rgba(255,255,255,.55); margin: 2px 0 6px; }
+      .mr-t { font-size: clamp(16px, 1.9vw, 21px); font-weight: 400; color: rgb(var(--ds-fg-rgb)); letter-spacing: -.2px; }
+      .mr-s { font-size: 11px; color: rgba(var(--ds-fg-rgb),.55); margin: 2px 0 6px; }
       .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
-      .chip { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 9px; border-radius: 12px;
-        background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.06);
-        font-size: 10px; font-weight: 600; color: rgba(255,255,255,.85); cursor: pointer; white-space: nowrap; }
-      .chip:hover { background: rgba(255,255,255,.14); }
-      .chip.menu span { font-weight: 500; color: rgba(255,255,255,.45); }
-      .chip.menu.act { background: rgba(167,139,250,.25); }
+      .chip { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 9px; border-radius: calc(12px * var(--ds-radius-k));
+        background: rgba(var(--ds-fg-rgb),.08); border: 1px solid rgba(var(--ds-fg-rgb),.06);
+        font-size: 10px; font-weight: 600; color: rgba(var(--ds-fg-rgb),.85); cursor: pointer; white-space: nowrap; }
+      .chip:hover { background: rgba(var(--ds-fg-rgb),.14); }
+      .chip.menu span { font-weight: 500; color: rgba(var(--ds-fg-rgb),.45); }
+      .chip.menu.act { background: rgba(var(--ds-accent-rgb),.25); }
       .mg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
       .mc, .mg > * { min-width: 0; }
       .mc.clim .mt { flex: 1 1 60px; }
-      .mc { position: relative; border-radius: 12px; padding: 8px; cursor: pointer; min-height: 48px;
-        background: rgba(20,10,40,.55); border: 1px solid rgba(255,255,255,.06); transition: background .2s;
+      .mc { position: relative; border-radius: calc(12px * var(--ds-radius-k)); padding: 8px; cursor: pointer; min-height: 48px;
+        background: rgba(var(--ds-tile-rgb),.55); border: 1px solid rgba(var(--ds-fg-rgb),.06); transition: background .2s;
         display: flex; flex-direction: column; justify-content: center; gap: 6px; }
-      .mc:hover { background: rgba(40,22,70,.65); }
+      .mc:hover { background: rgba(var(--ds-tile-hover-rgb),.65); }
       .mc.unav { opacity: .4; }
       .mc.clim { grid-column: 1 / -1; }
       /* Device card: several visible entities of one device (Admin Panel choice) */
-      .dcard { grid-column: 1 / -1; border-radius: 12px; padding: 8px; background: rgba(20,10,40,.35);
-        border: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-      .dc-h { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.6); padding: 0 2px;
+      .dcard { grid-column: 1 / -1; border-radius: calc(12px * var(--ds-radius-k)); padding: 8px; background: rgba(var(--ds-tile-rgb),.35);
+        border: 1px solid rgba(var(--ds-fg-rgb),.08); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+      .dc-h { font-size: 11px; font-weight: 700; color: rgba(var(--ds-fg-rgb),.6); padding: 0 2px;
         overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .dcard .sg.dc-s { grid-template-columns: 1fr; margin-top: 0; }
       .mc-r { display: flex; align-items: center; gap: 8px; min-width: 0; }
       .mi { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
-        font-size: 14px; background: rgba(255,255,255,.07); filter: grayscale(.85) brightness(.8); transition: all .2s; }
+        font-size: 14px; background: rgba(var(--ds-fg-rgb),.07); filter: grayscale(.85) brightness(.8); transition: all .2s; }
       /* --ac28 / --ac22 / --c30 = rgba colours for browsers without color-mix() (tablet WebView, Chrome 101);
          color-mix() is applied in the @supports block below. A plain fallback declaration does not work here:
          a declaration with var() is never dropped at parse time, it becomes invalid at computed time. */
       .mc.on .mi { background: var(--ac28); filter: none; }
       .mt { min-width: 0; flex: 1; }
-      .mn1 { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.92); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .ms1 { font-size: 9.5px; font-weight: 600; color: rgba(255,255,255,.5); margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .mbar { position: relative; height: 30px; border-radius: 9px; overflow: hidden; touch-action: none;
+      .mn1 { font-size: 11px; font-weight: 700; color: rgba(var(--ds-fg-rgb),.92); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .ms1 { font-size: 9.5px; font-weight: 600; color: rgba(var(--ds-fg-rgb),.5); margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .mbar { position: relative; height: 30px; border-radius: calc(9px * var(--ds-radius-k)); overflow: hidden; touch-action: none;
         background: var(--ac22); }
-      .mc:not(.on) .mbar { background: rgba(255,255,255,.06); }
+      .mc:not(.on) .mbar { background: rgba(var(--ds-fg-rgb),.06); }
       .mfill { position: absolute; inset: 0 auto 0 0; background: var(--ac); border-radius: 9px 0 0 9px; transition: width .15s; }
       .ct { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-      .cv { font-size: 18px; font-weight: 300; color: #fff; min-width: 46px; text-align: center; white-space: nowrap; }
-      .cbtn { font: inherit; font-size: 15px; color: #fff; background: rgba(255,255,255,.07); border: 0; border-radius: 8px;
+      .cv { font-size: 18px; font-weight: 300; color: rgb(var(--ds-fg-rgb)); min-width: 46px; text-align: center; white-space: nowrap; }
+      .cbtn { font: inherit; font-size: 15px; color: rgb(var(--ds-fg-rgb)); background: rgba(var(--ds-fg-rgb),.07); border: 0; border-radius: calc(8px * var(--ds-radius-k));
         min-width: 30px; height: 30px; cursor: pointer; }
       .cbtn:disabled { opacity: .3; cursor: default; }
       .cm { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
       .cm .cbtn { width: 100%; font-size: 13px; }
-      .cm .cbtn.sel { background: rgba(255,255,255,.18); }
-      .cm .cbtn.heat.sel { background: #f97316; }
+      .cm .cbtn.sel { background: rgba(var(--ds-fg-rgb),.18); }
+      .cm .cbtn.heat.sel { background: var(--ds-heat); }
 
       /* ── Main area header + view switcher ── */
       .mh { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
       .mh .ftit { margin-bottom: 0; }
-      .vsw { display: flex; gap: 3px; padding: 3px; border-radius: 11px; background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.08); flex-shrink: 0; }
-      .vsw button { font: inherit; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.5); background: none;
-        border: 0; border-radius: 8px; padding: 6px 12px; min-height: 32px; cursor: pointer; transition: all .2s; }
-      .vsw button:hover { color: rgba(255,255,255,.85); }
-      .vsw button.act { background: rgba(167,139,250,.25); color: #fff; box-shadow: inset 0 0 0 1px rgba(167,139,250,.5); }
+      .vsw { display: flex; gap: 3px; padding: 3px; border-radius: calc(11px * var(--ds-radius-k)); background: rgba(var(--ds-shade-rgb),.25); border: 1px solid rgba(var(--ds-fg-rgb),.08); flex-shrink: 0; }
+      .vsw button { font: inherit; font-size: 11px; font-weight: 600; color: rgba(var(--ds-fg-rgb),.5); background: none;
+        border: 0; border-radius: calc(8px * var(--ds-radius-k)); padding: 6px 12px; min-height: 32px; cursor: pointer; transition: all .2s; }
+      .vsw button:hover { color: rgba(var(--ds-fg-rgb),.85); }
+      .vsw button.act { background: rgba(var(--ds-accent-rgb),.25); color: rgb(var(--ds-fg-rgb)); box-shadow: inset 0 0 0 1px rgba(var(--ds-accent-rgb),.5); }
 
       /* ── Plan views: plan on the left, room panel on the right (Requirement 4) ── */
       .mn-plan { display: flex; flex-direction: column; overflow: hidden; }
       .pv { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr minmax(260px, 34%); gap: 10px; }
-      .pw { min-width: 0; min-height: 0; border-radius: 14px; background: rgba(0,0,0,.18);
-        border: 1px solid rgba(255,255,255,.06); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+      .pw { min-width: 0; min-height: 0; border-radius: calc(14px * var(--ds-radius-k)); background: rgba(var(--ds-shade-rgb),.18);
+        border: 1px solid rgba(var(--ds-fg-rgb),.06); display: flex; align-items: center; justify-content: center; overflow: hidden; }
       .plan { width: 100%; height: 100%; display: block; }
       .plan .room { cursor: pointer; }
       .plan .room rect { transition: fill .2s, stroke .2s; }
-      .plan .room:hover rect { fill: rgba(255,255,255,.09); }
-      .plan .rl { font-size: 13px; font-weight: 600; fill: rgba(255,255,255,.85); pointer-events: none; }
-      .plan .rs { font-size: 10px; fill: rgba(255,255,255,.4); pointer-events: none; }
+      .plan .room:hover rect { fill: rgba(var(--ds-fg-rgb),.09); }
+      .plan .rl { font-size: 13px; font-weight: 600; fill: rgba(var(--ds-fg-rgb),.85); pointer-events: none; }
+      .plan .rs { font-size: 10px; fill: rgba(var(--ds-fg-rgb),.4); pointer-events: none; }
       .plan.iso .room polygon { transition: fill .2s; }
       .plan.iso .room:not(.rlbl):hover polygon { filter: brightness(1.35); }
-      .plan .il { font-size: 11px; font-weight: 600; fill: rgba(255,255,255,.9); pointer-events: none; }
+      .plan .il { font-size: 11px; font-weight: 600; fill: rgba(var(--ds-fg-rgb),.9); pointer-events: none; }
       .plan .rlbl { cursor: pointer; }
       /* Vector floor plan (2D/3D) */
-      .plan.vec .wall { fill: #d9d2f0; }
-      .plan.vec .mass { fill: #0b0716; }
-      .plan.vec .win { stroke: #7dd3fc; stroke-width: 5; stroke-linecap: butt; opacity: .85; }
-      .plan.vec .door { stroke: rgba(255,255,255,.45); stroke-width: 2; stroke-dasharray: 5 4; }
-      .plan.vec .tread line { stroke: rgba(0,0,0,.35); stroke-width: 1; }
+      .plan.vec .wall { fill: var(--ds-plan-wall); }
+      .plan.vec .mass { fill: var(--ds-plan-mass); }
+      .plan.vec .win { stroke: var(--ds-plan-win); stroke-width: 5; stroke-linecap: butt; opacity: .85; }
+      .plan.vec .door { stroke: rgba(var(--ds-fg-rgb),.45); stroke-width: 2; stroke-dasharray: 5 4; }
+      .plan.vec .tread line { stroke: rgba(var(--ds-shade-rgb),.35); stroke-width: 1; }
       .plan.vec .furn, .plan.vec .tread, .plan.vec .f3, .plan.vec .w3, .plan.vec .noroom, .plan.vec .nolbl { pointer-events: none; }
       .plan.vec .room { cursor: pointer; }
       /* Image mode (2D plan image / 3D+ render): transparent room areas, 10% opaque when selected */
       .plan .bgimg { pointer-events: none; }
       .plan .bgimg.plan2d { filter: brightness(.78) saturate(.85); }
       .plan .hot { fill: transparent; stroke: transparent; stroke-width: 3; transition: fill .2s, stroke .2s; }
-      .plan .hot:hover { fill: rgba(255,255,255,.08); stroke: rgba(255,255,255,.35); }
+      .plan .hot:hover { fill: rgba(var(--ds-fg-rgb),.08); stroke: rgba(var(--ds-fg-rgb),.35); }
       .plan .hot.sel { fill: var(--c); fill-opacity: .1; stroke: var(--c); }
       .plan.plus .hot { stroke-width: 2.5; }
-      .plan.vec polygon.room:hover { fill: rgba(255,255,255,.08); }
+      .plan.vec polygon.room:hover { fill: rgba(var(--ds-fg-rgb),.08); }
       .plan .dev { cursor: pointer; }
-      .plan .dev:hover circle { stroke: #fff; }
-      .plan .dev.on circle { filter: drop-shadow(0 0 6px rgba(255,255,255,.35)); }
+      .plan .dev:hover circle { stroke: rgb(var(--ds-fg-rgb)); }
+      .plan .dev.on circle { filter: drop-shadow(0 0 6px rgba(var(--ds-fg-rgb),.35)); }
       .plan .dev.unav { opacity: .35; }
       /* A5: sensor pills + Bezier links in the selected room */
-      .plan .sens-l { fill: none; stroke: rgba(255,255,255,.55); stroke-linecap: round; pointer-events: none; }
+      .plan .sens-l { fill: none; stroke: rgba(var(--ds-fg-rgb),.55); stroke-linecap: round; pointer-events: none; }
       .plan .sens { cursor: pointer; }
-      .plan .sens rect { fill: rgba(10,6,24,.9); stroke: rgba(255,255,255,.35); stroke-width: 1; transition: stroke .2s; }
-      .plan .sens text { fill: #fff; font-weight: 600; pointer-events: none; }
-      .plan .sens:hover rect { stroke: #fff; }
+      .plan .sens rect { fill: rgba(var(--ds-plan-chip-rgb),.9); stroke: rgba(var(--ds-fg-rgb),.35); stroke-width: 1; transition: stroke .2s; }
+      .plan .sens text { fill: rgb(var(--ds-fg-rgb)); font-weight: 600; pointer-events: none; }
+      .plan .sens:hover rect { stroke: rgb(var(--ds-fg-rgb)); }
       .plan .sens.on rect { stroke: var(--c); fill: var(--c30); }
       @supports (background: color-mix(in srgb, red 50%, blue)) {
         .mc.on .mi { background: color-mix(in srgb, var(--ac) 28%, transparent); }
-        .mbar { background: color-mix(in srgb, var(--ac) 22%, rgba(255,255,255,.05)); }
-        .plan .sens.on rect { fill: color-mix(in srgb, var(--c) 30%, rgba(10,6,24,.9)); }
+        .mbar { background: color-mix(in srgb, var(--ac) 22%, rgba(var(--ds-fg-rgb),.05)); }
+        .plan .sens.on rect { fill: color-mix(in srgb, var(--c) 30%, rgba(var(--ds-plan-chip-rgb),.9)); }
       }
       .rp { min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 2px 2px 8px; }
       .rp::-webkit-scrollbar { display: none; }
       .rp .mr { margin-bottom: 4px; }
       .rp .mr-t { font-size: 17px; }
       .rp .sg { grid-template-columns: 1fr; }
-      .rp-id { font-size: 8px; color: rgba(255,255,255,.22); margin-top: 6px; }
-      .soon { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 16px; color: rgba(255,255,255,.6); }
-      .soon span { font-size: 11px; color: rgba(255,255,255,.35); }
+      .rp-id { font-size: 8px; color: rgba(var(--ds-fg-rgb),.22); margin-top: 6px; }
+      .soon { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 16px; color: rgba(var(--ds-fg-rgb),.6); }
+      .soon span { font-size: 11px; color: rgba(var(--ds-fg-rgb),.35); }
 
-      .sc-v { font-size: 10px; font-weight: 600; color: rgba(255,255,255,.85); flex-shrink: 0; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .sc-v { font-size: 10px; font-weight: 600; color: rgba(var(--ds-fg-rgb),.85); flex-shrink: 0; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+      /* ── Theme tab (work package 06) ── */
+      .th-wrap { max-width: 980px; margin: 0 auto; }
+      .th-wrap > .adm-cap { margin: 4px 0 10px; }
+      .th-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
+      .th-tile { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: calc(12px * var(--ds-radius-k));
+        background: rgba(var(--ds-fg-rgb),.04); border: 1px solid rgba(var(--ds-fg-rgb),.08); }
+      .th-tile.act { border-color: rgb(var(--ds-accent-rgb)); background: rgba(var(--ds-accent-rgb),.10); }
+      .th-img { position: relative; aspect-ratio: 16 / 10; overflow: hidden; cursor: zoom-in;
+        border-radius: calc(8px * var(--ds-radius-k)); background: var(--ds-bg); }
+      .th-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+      .th-sw { position: absolute; left: 8px; bottom: 8px; display: flex; gap: 4px; }
+      .th-sw i { width: 12px; height: 12px; border-radius: 50%; background: rgb(var(--ds-accent-rgb)); }
+      .th-sw i:nth-child(2) { background: rgb(var(--ds-accent2-rgb)); }
+      .th-sw i:nth-child(3) { background: rgb(var(--ds-warn-rgb)); }
+      .th-nm { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 13px; }
+      .th-tile small { font-size: 10px; color: rgba(var(--ds-fg-rgb),.45); }
+      .th-bs { display: flex; gap: 6px; }
+      .th-b { flex: 1; font: inherit; font-size: 11px; padding: 6px 8px; cursor: pointer; color: rgb(var(--ds-fg-rgb));
+        border-radius: calc(8px * var(--ds-radius-k)); border: 1px solid rgba(var(--ds-fg-rgb),.15); background: rgba(var(--ds-fg-rgb),.06); }
+      .th-b:hover { background: rgba(var(--ds-fg-rgb),.12); }
+      .th-b.th-go { background: rgba(var(--ds-accent-rgb),.35); border-color: rgb(var(--ds-accent-rgb)); }
+      .th-b.act { cursor: default; color: rgb(var(--ds-ok-rgb)); border-color: rgba(var(--ds-ok-rgb),.5); background: rgba(var(--ds-ok-rgb),.12); }
+      .th-b:disabled:not(.act) { opacity: .5; cursor: default; }
+      .th-rm { background: none; border: 0; cursor: pointer; font-size: 13px; opacity: .6; }
+      .th-rm:hover { opacity: 1; }
+      .th-msg { font-size: 11px; color: rgb(var(--ds-ok-rgb)); }
+      .th-msg.bad { color: rgb(var(--ds-danger-rgb)); }
+      .th-hint { margin-top: 4px; }
+      .th-pal { display: flex; height: 14px; overflow: hidden; border-radius: calc(5px * var(--ds-radius-k));
+        border: 1px solid rgba(var(--ds-fg-rgb),.12); }
+      .th-pal i { flex: 1; }
+      .th-lb-pal { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; }
+      .th-lb-pal span { display: inline-flex; align-items: center; gap: 6px; }
+      .th-lb-pal i { width: 16px; height: 16px; border-radius: calc(4px * var(--ds-radius-k)); border: 1px solid rgba(var(--ds-fg-rgb),.2); }
+      .th-lb-pal code { font-family: ui-monospace, Consolas, monospace; color: rgba(var(--ds-fg-rgb),.6); }
+      .th-lb { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center;
+        background: rgba(var(--ds-shade-rgb),.8); backdrop-filter: blur(var(--ds-glass-blur)); -webkit-backdrop-filter: blur(var(--ds-glass-blur)); }
+      .th-lb-box { width: 80vw; height: 80vh; display: flex; flex-direction: column; gap: 10px; padding: 12px;
+        background: var(--ds-popup-bg); border: 1px solid rgba(var(--ds-fg-rgb),.12); border-radius: calc(16px * var(--ds-radius-k)); }
+      .th-lb-hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 15px; }
+      .th-lb-hd span { display: flex; gap: 6px; }
+      .th-lb-hd .th-b { flex: none; padding: 6px 12px; }
+      .th-lb-img { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+      .th-lb-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
     `;
 
     // ── Write to the DOM ────────────────────────────────────────────────
@@ -4630,6 +5174,7 @@ class DeepSpaceDashboard extends HTMLElement {
 
     this.shadowRoot.innerHTML = `
       <style>${css}</style>
+      <style id="ds-theme">${this._themeCss()}</style>
       <div class="app">
 
         <!-- TOPBAR: clock + floor navigation + weather pill + people avatars -->
@@ -4660,7 +5205,7 @@ class DeepSpaceDashboard extends HTMLElement {
               <div class="pw">${planHtml}</div>
               ${this._roomPanelHtml(af)}
             </div>`
-            : (roomsHtml || `<div style="color:rgba(255,255,255,.3);padding:20px">${this._t('room.selectFloor')}</div>`)}
+            : (roomsHtml || `<div style="color:rgba(var(--ds-fg-rgb),.3);padding:20px">${this._t('room.selectFloor')}</div>`)}
         </div>
 
         <!-- BOTTOMBAR: card slots B1–B5, kiosk button, admin gear -->
@@ -5271,7 +5816,7 @@ class DeepSpaceDashboard extends HTMLElement {
       }).join('')}</div>`;
     }).join('');
     const now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes();
-    const lineBg = `background-image:linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px);background-size:100% calc(100% / ${h1 - h0})`;
+    const lineBg = `background-image:linear-gradient(rgba(var(--ds-fg-rgb),.07) 1px, transparent 1px);background-size:100% calc(100% / ${h1 - h0})`;
     const body = cols.map((d, i) => {
       const blocks = lanes(parts[i]).map(x => {
         const c = x.e.who?.color || this._calColor(x.e.eid);
@@ -5599,6 +6144,7 @@ class DeepSpaceDashboard extends HTMLElement {
     this._adminCardsDraft = {};
     this._adminPick = null;
     this._adminMsg = '';
+    this._themeLst = null; this._themePrev = null; this._themeMsg = null;
     try { sessionStorage.removeItem('ds-admin'); } catch (e) { /* storage unavailable */ }
     this.shadowRoot.getElementById('ds-admin')?.remove();
     this._renderPending = false;
@@ -5911,16 +6457,17 @@ class DeepSpaceDashboard extends HTMLElement {
       // Inside the dashboard box: the panel always covers its area (see _placeAdmin)
       (this.shadowRoot.querySelector('.app') || this.shadowRoot).appendChild(el);
     }
-    // Tabs: 0 = main screen layout, then the HA floors (FLOOR names, HA order)
+    // Tabs: 0 = main screen layout, 1 = theme, then the HA floors (FLOOR names, HA order)
     const floors = this._haModel() || [];
+    const themeTab = 1;
     // After the floors: Card Layout, then Device Discovery (with the number of new / changed / removed devices)
-    const layoutTab = floors.length + 1;
-    const shopTab = floors.length + 2;
-    const discTab = floors.length + 3;
-    const aboutTab = floors.length + 4;
+    const layoutTab = floors.length + 2;
+    const shopTab = floors.length + 3;
+    const discTab = floors.length + 4;
+    const aboutTab = floors.length + 5;
     const disc = this._discDiff();
     const discN = disc.added.length + disc.changed.length + disc.removed.length;
-    const tabs = [this._t('admin.tabMain'), ...floors.map(f => f.name), this._t('admin.tabCards'), this._t('admin.tabShop'),
+    const tabs = [this._t('admin.tabMain'), this._t('admin.tabTheme'), ...floors.map(f => f.name), this._t('admin.tabCards'), this._t('admin.tabShop'),
       `${this._t('admin.tabDiscovery')}${discN ? ` (${discN})` : ''}`, this._t('admin.tabAbout')];
     if (this._adminTab >= tabs.length) this._adminTab = 0;
     const body = this._adminTab === 0 ? this._adminMainHtml()
@@ -5928,7 +6475,8 @@ class DeepSpaceDashboard extends HTMLElement {
       : this._adminTab === shopTab ? this._shopEdHtml()
       : this._adminTab === discTab ? this._discHtml(disc)
       : this._adminTab === aboutTab ? this._aboutHtml()
-      : this._adminFloorHtml(floors[this._adminTab - 1]);
+      : this._adminTab === themeTab ? this._themeTabHtml()
+      : this._adminFloorHtml(floors[this._adminTab - 2]);
     const dirty = this._adminDirty();
     // Keep the list scroll positions across redraws
     const scroll = ['.adm-rooms', '.adm-devs', '.adm-b', '.cl-list', '.se-cats', '.se-items'].map(s => el.querySelector(s)?.scrollTop || 0);
@@ -6006,7 +6554,8 @@ class DeepSpaceDashboard extends HTMLElement {
       el.querySelectorAll('.disc-ok').forEach(b => b.addEventListener('click', () => this._discApprove([b.dataset.id])));
     } else if (this._adminTab === layoutTab) this._bindLayoutTab(el, redraw);
     else if (this._adminTab === shopTab) this._bindShopEd(el, redraw);
-    else if (this._adminTab > 0) this._bindAdminPlan(el, floors[this._adminTab - 1], redraw);
+    else if (this._adminTab === themeTab) this._bindThemeTab(el);
+    else if (this._adminTab > 1) this._bindAdminPlan(el, floors[this._adminTab - 2], redraw);
   }
 
   /** PLAN column and icon dialog events */
@@ -6872,25 +7421,25 @@ class DeepSpaceDashboard extends HTMLElement {
           const delay = d.delay > 0 ? `<span style="color:#f87171;font-size:8px">+${d.delay}'</span>` : '';
           const rt    = d.is_realtime
             ? '<span style="color:#4ade80;font-size:8px">●</span>'
-            : '<span style="color:rgba(255,255,255,.25);font-size:8px">○</span>';
+            : '<span style="color:rgba(var(--ds-fg-rgb),.25);font-size:8px">○</span>';
           const col = this._lineColor(d.transportation_type);
-          return `<div style="display:flex;align-items:center;gap:5px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.05)">
-            <div style="font-size:10px;font-weight:600;color:#fff;width:32px;flex-shrink:0">${d.departure_time}</div>
+          return `<div style="display:flex;align-items:center;gap:5px;padding:3px 0;border-bottom:1px solid rgba(var(--ds-fg-rgb),.05)">
+            <div style="font-size:10px;font-weight:600;color:rgb(var(--ds-fg-rgb));width:32px;flex-shrink:0">${d.departure_time}</div>
             <div style="background:${col};border-radius:4px;padding:1px 5px;font-size:9px;font-weight:700;color:#fff;flex-shrink:0">${d.line}</div>
-            <div style="font-size:9px;color:rgba(255,255,255,.65);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d.destination}</div>
+            <div style="font-size:9px;color:rgba(var(--ds-fg-rgb),.65);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d.destination}</div>
             <div style="display:flex;align-items:center;gap:2px;flex-shrink:0">${delay}${rt}</div>
-            <div style="font-size:9px;color:rgba(255,255,255,.4);width:18px;text-align:right;flex-shrink:0">${d.platform || ''}</div>
+            <div style="font-size:9px;color:rgba(var(--ds-fg-rgb),.4);width:18px;text-align:right;flex-shrink:0">${d.platform || ''}</div>
           </div>`;
         }).join('')
-      : `<div style="font-size:10px;color:rgba(255,255,255,.35);padding:6px 0">${this._t('transit.none1h')}</div>`;
+      : `<div style="font-size:10px;color:rgba(var(--ds-fg-rgb),.35);padding:6px 0">${this._t('transit.none1h')}</div>`;
 
     return `<div class="lc" id="transport-card" style="cursor:pointer">
       <div class="lbl" style="display:flex;justify-content:space-between">
         <span>🚇 ${station}</span>
-        <span style="color:rgba(255,255,255,.25);font-size:7px">${this._t('transit.next1h')}</span>
+        <span style="color:rgba(var(--ds-fg-rgb),.25);font-size:7px">${this._t('transit.next1h')}</span>
       </div>
       ${rows}
-      <div style="margin-top:5px;font-size:8px;color:rgba(255,255,255,.3);text-align:center">${this._t('transit.all')}</div>
+      <div style="margin-top:5px;font-size:8px;color:rgba(var(--ds-fg-rgb),.3);text-align:center">${this._t('transit.all')}</div>
     </div>`;
   }
 
@@ -6907,52 +7456,52 @@ class DeepSpaceDashboard extends HTMLElement {
       const past  = d.minutes_until_departure < 0;
       const delay = d.delay > 0
         ? `<span style="background:#ef4444;border-radius:3px;padding:0 3px;font-size:8px;color:#fff">+${d.delay}'</span>` : '';
-      const rt  = d.is_realtime ? '<span style="color:#4ade80">●</span>' : '<span style="color:rgba(255,255,255,.25)">○</span>';
+      const rt  = d.is_realtime ? '<span style="color:rgb(var(--ds-ok-rgb))">●</span>' : '<span style="color:rgba(var(--ds-fg-rgb),.25)">○</span>';
       const col = this._lineColor(d.transportation_type);
       const minTxt = past
         ? this._t('transit.minAgo', { n: Math.abs(d.minutes_until_departure) })
         : this._t('transit.min', { n: d.minutes_until_departure });
       const notices = d.notices?.length
-        ? `<div style="font-size:8px;color:#fbbf24;margin-top:1px">${d.notices.join(', ')}</div>` : '';
-      return `<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);opacity:${past ? '.45' : '1'}">
+        ? `<div style="font-size:8px;color:rgb(var(--ds-warn-rgb));margin-top:1px">${d.notices.join(', ')}</div>` : '';
+      return `<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(var(--ds-fg-rgb),.06);opacity:${past ? '.45' : '1'}">
         <div style="width:38px;flex-shrink:0">
-          <div style="font-size:12px;font-weight:600;color:#fff">${d.departure_time}</div>
-          <div style="font-size:9px;color:rgba(255,255,255,.4)">${minTxt}</div>
+          <div style="font-size:12px;font-weight:600;color:rgb(var(--ds-fg-rgb))">${d.departure_time}</div>
+          <div style="font-size:9px;color:rgba(var(--ds-fg-rgb),.4)">${minTxt}</div>
         </div>
         <div style="background:${col};border-radius:5px;padding:2px 7px;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;min-width:32px;text-align:center">${d.line}</div>
         <div style="flex:1;min-width:0">
-          <div style="font-size:11px;color:rgba(255,255,255,.9);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d.destination}</div>
+          <div style="font-size:11px;color:rgba(var(--ds-fg-rgb),.9);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d.destination}</div>
           ${notices}
         </div>
         <div style="display:flex;align-items:center;gap:4px;flex-shrink:0">${delay}${rt}</div>
-        <div style="font-size:10px;color:rgba(255,255,255,.5);width:20px;text-align:center;flex-shrink:0">${d.platform || ''}</div>
+        <div style="font-size:10px;color:rgba(var(--ds-fg-rgb),.5);width:20px;text-align:center;flex-shrink:0">${d.platform || ''}</div>
       </div>`;
-    }).join('') || `<div style="color:rgba(255,255,255,.4);padding:12px 0;text-align:center">${this._t('transit.noneRange')}</div>`;
+    }).join('') || `<div style="color:rgba(var(--ds-fg-rgb),.4);padding:12px 0;text-align:center">${this._t('transit.noneRange')}</div>`;
 
     return `<div id="tr-overlay" style="position:fixed;inset:0;z-index:9999;
-      background:rgba(0,0,0,.8);backdrop-filter:blur(16px);
+      background:rgba(var(--ds-shade-rgb),.8);backdrop-filter:blur(var(--ds-glass-blur));
       display:flex;align-items:center;justify-content:center">
       <div style="width:520px;max-width:92vw;max-height:85vh;overflow-y:auto;
-        background:linear-gradient(145deg,#0d0221,#2d0d5c 40%,#1a0638);
-        border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:20px;
+        background:var(--ds-popup-bg);
+        border:1px solid rgba(var(--ds-fg-rgb),.12);border-radius:calc(20px * var(--ds-radius-k));padding:20px;
         scrollbar-width:none;position:relative">
         <style>#tr-overlay ::-webkit-scrollbar{display:none}</style>
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
           <div>
-            <div style="font-size:16px;font-weight:600;color:#fff">🚇 ${station}</div>
-            <div style="font-size:10px;color:rgba(255,255,255,.4);margin-top:2px">${this._t('transit.range')}</div>
+            <div style="font-size:16px;font-weight:600;color:rgb(var(--ds-fg-rgb))">🚇 ${station}</div>
+            <div style="font-size:10px;color:rgba(var(--ds-fg-rgb),.4);margin-top:2px">${this._t('transit.range')}</div>
           </div>
           <div id="tr-close" style="width:28px;height:28px;border-radius:50%;
-            background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
+            background:rgba(var(--ds-fg-rgb),.1);border:1px solid rgba(var(--ds-fg-rgb),.15);
             cursor:pointer;display:flex;align-items:center;justify-content:center;
-            font-size:13px;color:rgba(255,255,255,.8)">✕</div>
+            font-size:13px;color:rgba(var(--ds-fg-rgb),.8)">✕</div>
         </div>
         <div style="display:flex;gap:10px;margin-bottom:10px">
-          <span style="font-size:9px;color:rgba(255,255,255,.4)"><span style="color:#4ade80">●</span> ${this._t('transit.realtime')}</span>
-          <span style="font-size:9px;color:rgba(255,255,255,.4)"><span style="color:rgba(255,255,255,.25)">○</span> ${this._t('transit.scheduled')}</span>
+          <span style="font-size:9px;color:rgba(var(--ds-fg-rgb),.4)"><span style="color:rgb(var(--ds-ok-rgb))">●</span> ${this._t('transit.realtime')}</span>
+          <span style="font-size:9px;color:rgba(var(--ds-fg-rgb),.4)"><span style="color:rgba(var(--ds-fg-rgb),.25)">○</span> ${this._t('transit.scheduled')}</span>
         </div>
         <div style="display:flex;font-size:8px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
-          color:rgba(255,255,255,.3);padding-bottom:4px;border-bottom:1px solid rgba(255,255,255,.08)">
+          color:rgba(var(--ds-fg-rgb),.3);padding-bottom:4px;border-bottom:1px solid rgba(var(--ds-fg-rgb),.08)">
           <span style="width:38px">${this._t('transit.colTime')}</span>
           <span style="width:50px;margin-left:8px">${this._t('transit.colLine')}</span>
           <span style="flex:1;margin-left:8px">${this._t('transit.colDest')}</span>
@@ -7202,58 +7751,58 @@ class DeepSpaceDashboard extends HTMLElement {
     const sub = [this._t('en.updated', { t: at }),
       price != null ? this._enMoney(1) + ' / kWh' : ''].filter(Boolean).join(' · ');
 
-    return `<div id="en-overlay" lang="${this._lang()}" style="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.8);
-      backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center">
+    return `<div id="en-overlay" lang="${this._lang()}" style="position:fixed;inset:0;z-index:9999;background:rgba(var(--ds-shade-rgb),.8);
+      backdrop-filter:blur(var(--ds-glass-blur));-webkit-backdrop-filter:blur(var(--ds-glass-blur));display:flex;align-items:center;justify-content:center">
       <div class="en-box">
         <style>
           #en-overlay ::-webkit-scrollbar{display:none}
           #en-overlay .en-box{width:580px;max-width:94vw;max-height:88vh;overflow-y:auto;box-sizing:border-box;
-            background:linear-gradient(145deg,#0d0221,#2d0d5c 40%,#1a0638);border:1px solid rgba(255,255,255,.12);
-            border-radius:20px;padding:16px 18px;scrollbar-width:none;color:#fff;font-size:12px}
+            background:var(--ds-popup-bg);border:1px solid rgba(var(--ds-fg-rgb),.12);
+            border-radius:calc(20px * var(--ds-radius-k));padding:16px 18px;scrollbar-width:none;color:rgb(var(--ds-fg-rgb));font-size:12px}
           #en-overlay .en-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
           #en-overlay .en-hd b{font-size:16px;font-weight:600}
-          #en-overlay .en-hd small{display:block;font-size:10px;color:rgba(255,255,255,.4);margin-top:2px}
-          #en-overlay #en-close{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.1);
-            border:1px solid rgba(255,255,255,.15);cursor:pointer;display:flex;align-items:center;justify-content:center;
-            font-size:13px;color:rgba(255,255,255,.8);flex-shrink:0}
+          #en-overlay .en-hd small{display:block;font-size:10px;color:rgba(var(--ds-fg-rgb),.4);margin-top:2px}
+          #en-overlay #en-close{width:28px;height:28px;border-radius:50%;background:rgba(var(--ds-fg-rgb),.1);
+            border:1px solid rgba(var(--ds-fg-rgb),.15);cursor:pointer;display:flex;align-items:center;justify-content:center;
+            font-size:13px;color:rgba(var(--ds-fg-rgb),.8);flex-shrink:0}
           #en-overlay .en-tiles{display:flex;gap:8px;margin-bottom:12px}
-          #en-overlay .en-tile{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
-            border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
-          #en-overlay .en-tile.en-hi{background:rgba(96,165,250,.1);border-color:rgba(96,165,250,.35)}
+          #en-overlay .en-tile{flex:1;background:rgba(var(--ds-fg-rgb),.05);border:1px solid rgba(var(--ds-fg-rgb),.1);
+            border-radius:calc(12px * var(--ds-radius-k));padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+          #en-overlay .en-tile.en-hi{background:rgba(var(--ds-info-rgb),.1);border-color:rgba(var(--ds-info-rgb),.35)}
           #en-overlay .en-tile small,#en-overlay .en-sec{font-size:9px;font-weight:600;letter-spacing:.06em;
-            text-transform:uppercase;color:rgba(255,255,255,.4)}
+            text-transform:uppercase;color:rgba(var(--ds-fg-rgb),.4)}
           #en-overlay .en-tile b{font-size:17px;font-weight:600}
-          #en-overlay .en-tile.en-hi b{color:#60a5fa}
-          #en-overlay .en-tile span{font-size:11px;color:rgba(255,255,255,.55)}
+          #en-overlay .en-tile.en-hi b{color:rgb(var(--ds-info-rgb))}
+          #en-overlay .en-tile span{font-size:11px;color:rgba(var(--ds-fg-rgb),.55)}
           #en-overlay .en-sec{display:flex;justify-content:space-between;margin:4px 0 6px;
-            padding-bottom:4px;border-bottom:1px solid rgba(255,255,255,.08)}
-          #en-overlay .en-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+            padding-bottom:4px;border-bottom:1px solid rgba(var(--ds-fg-rgb),.08)}
+          #en-overlay .en-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(var(--ds-fg-rgb),.05)}
           #en-overlay .en-nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-          #en-overlay .en-nm i{font-style:normal;font-size:10px;color:#fbbf24;margin-left:6px}
-          #en-overlay .en-bar{width:90px;height:6px;border-radius:3px;background:rgba(255,255,255,.08);flex-shrink:0;overflow:hidden}
-          #en-overlay .en-bar span{display:block;height:100%;border-radius:3px;background:#60a5fa}
-          #en-overlay .en-other .en-bar span{background:rgba(255,255,255,.3)}
-          #en-overlay .en-other .en-nm{color:rgba(255,255,255,.55)}
+          #en-overlay .en-nm i{font-style:normal;font-size:10px;color:rgb(var(--ds-warn-rgb));margin-left:6px}
+          #en-overlay .en-bar{width:90px;height:6px;border-radius:calc(3px * var(--ds-radius-k));background:rgba(var(--ds-fg-rgb),.08);flex-shrink:0;overflow:hidden}
+          #en-overlay .en-bar span{display:block;height:100%;border-radius:calc(3px * var(--ds-radius-k));background:rgb(var(--ds-info-rgb))}
+          #en-overlay .en-other .en-bar span{background:rgba(var(--ds-fg-rgb),.3)}
+          #en-overlay .en-other .en-nm{color:rgba(var(--ds-fg-rgb),.55)}
           #en-overlay .en-v{width:62px;text-align:right;flex-shrink:0;font-weight:600}
-          #en-overlay .en-m{width:62px;text-align:right;flex-shrink:0;color:rgba(255,255,255,.45);font-size:11px}
-          #en-overlay .en-none{color:rgba(255,255,255,.4);padding:12px 0;text-align:center}
+          #en-overlay .en-m{width:62px;text-align:right;flex-shrink:0;color:rgba(var(--ds-fg-rgb),.45);font-size:11px}
+          #en-overlay .en-none{color:rgba(var(--ds-fg-rgb),.4);padding:12px 0;text-align:center}
           #en-overlay .en-week{display:flex;gap:6px;height:96px;margin-top:4px}
           #en-overlay .en-day{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
-          #en-overlay .en-day em{font-style:normal;font-size:9px;color:rgba(255,255,255,.55);height:11px}
+          #en-overlay .en-day em{font-style:normal;font-size:9px;color:rgba(var(--ds-fg-rgb),.55);height:11px}
           #en-overlay .en-day>span{flex:1;width:100%;max-width:34px;display:flex;align-items:flex-end}
-          #en-overlay .en-day>span span{display:block;width:100%;border-radius:4px 4px 2px 2px;background:rgba(96,165,250,.45)}
-          #en-overlay .en-day.en-hi>span span{background:#60a5fa}
-          #en-overlay .en-day small{font-size:9px;color:rgba(255,255,255,.45)}
+          #en-overlay .en-day>span span{display:block;width:100%;border-radius:4px 4px 2px 2px;background:rgba(var(--ds-info-rgb),.45)}
+          #en-overlay .en-day.en-hi>span span{background:rgb(var(--ds-info-rgb))}
+          #en-overlay .en-day small{font-size:9px;color:rgba(var(--ds-fg-rgb),.45)}
           #en-overlay #en-flow{margin:-4px 0 8px}
           #en-overlay #en-flow svg{display:block;width:100%;height:auto}
-          #en-overlay .en-ln{fill:none;stroke:rgba(255,255,255,.1)}
+          #en-overlay .en-ln{fill:none;stroke:rgba(var(--ds-fg-rgb),.1)}
           #en-overlay .en-fl{fill:none;stroke-dasharray:1 9;stroke-linecap:round;animation:en-flow linear infinite}
           #en-overlay .en-fl.en-rev{animation-direction:reverse}
-          #en-overlay .en-nd{fill:rgba(13,2,33,.85);stroke-width:1.5}
-          #en-overlay .en-tx{fill:rgba(255,255,255,.75);font-size:9px}
-          #en-overlay .en-tx b,#en-overlay .en-tb{fill:#fff;font-weight:600}
+          #en-overlay .en-nd{fill:rgba(var(--ds-bg0-rgb),.85);stroke-width:1.5}
+          #en-overlay .en-tx{fill:rgba(var(--ds-fg-rgb),.75);font-size:9px}
+          #en-overlay .en-tx b,#en-overlay .en-tb{fill:rgb(var(--ds-fg-rgb));font-weight:600}
           @keyframes en-flow{to{stroke-dashoffset:-20}}
-          #en-overlay .en-day.en-hi small{color:#60a5fa;font-weight:600}
+          #en-overlay .en-day.en-hi small{color:rgb(var(--ds-info-rgb));font-weight:600}
         </style>
         <div class="en-hd">
           <div><b>⚡ ${this._t('card.energy')}</b><small>${sub}</small></div>

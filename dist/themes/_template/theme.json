@@ -1,0 +1,31 @@
+{
+  "id": "my-theme",
+  "name": {
+    "en": "My theme",
+    "tr": "Temam",
+    "de": "Mein Design",
+    "es": "Mi tema"
+  },
+  "author": "your-github-name",
+  "version": "1.0.0",
+  "palette": [
+    {
+      "name": "Night",
+      "hex": "#0b1020"
+    },
+    {
+      "name": "Deep blue",
+      "hex": "#1b2a4a"
+    },
+    {
+      "name": "Sky",
+      "hex": "#38bdf8"
+    }
+  ],
+  "tokens": {
+    "--ds-bg": "linear-gradient(145deg, #0b1020 0%, #1b2a4a 100%)",
+    "--ds-accent-rgb": "56,189,248",
+    "--ds-radius-k": "1"
+  },
+  "css": ""
+}

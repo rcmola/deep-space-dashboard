@@ -1,0 +1,123 @@
+{
+  "themes": [
+    {
+      "id": "open-sky",
+      "name": {
+        "en": "Open Sky",
+        "tr": "Açık Gökyüzü",
+        "de": "Offener Himmel",
+        "es": "Cielo abierto"
+      },
+      "author": "rcmola",
+      "version": "1.0.0",
+      "palette": [
+        {
+          "name": "Atmosphere",
+          "hex": "#13396a"
+        },
+        {
+          "name": "Sky",
+          "hex": "#4b8fd6"
+        },
+        {
+          "name": "Cloud",
+          "hex": "#ffffff"
+        },
+        {
+          "name": "Charcoal",
+          "hex": "#1b1b1b"
+        },
+        {
+          "name": "Orb pink",
+          "hex": "#e5aad8"
+        },
+        {
+          "name": "Lime",
+          "hex": "#b2d08d"
+        },
+        {
+          "name": "Orange",
+          "hex": "#f25502"
+        }
+      ]
+    },
+    {
+      "id": "fresh-lime",
+      "name": {
+        "en": "Fresh Lime",
+        "tr": "Taze Yeşil",
+        "de": "Frisches Grün",
+        "es": "Verde fresco"
+      },
+      "author": "rcmola",
+      "version": "1.0.0",
+      "palette": [
+        {
+          "name": "Forest",
+          "hex": "#163300"
+        },
+        {
+          "name": "Bright lime",
+          "hex": "#9fe870"
+        },
+        {
+          "name": "Light mint",
+          "hex": "#e2f6d5"
+        },
+        {
+          "name": "Sage wash",
+          "hex": "#ecefeb"
+        },
+        {
+          "name": "White",
+          "hex": "#ffffff"
+        },
+        {
+          "name": "Charcoal",
+          "hex": "#454745"
+        }
+      ]
+    },
+    {
+      "id": "warm-aurora",
+      "name": {
+        "en": "Warm Aurora",
+        "tr": "Sıcak Aurora",
+        "de": "Warme Aurora",
+        "es": "Aurora cálida"
+      },
+      "author": "rcmola",
+      "version": "1.0.0",
+      "palette": [
+        {
+          "name": "Cream",
+          "hex": "#f7f4ed"
+        },
+        {
+          "name": "Ink",
+          "hex": "#1c1c1c"
+        },
+        {
+          "name": "Blue",
+          "hex": "#3d6dff"
+        },
+        {
+          "name": "Violet",
+          "hex": "#8b5cf6"
+        },
+        {
+          "name": "Pink",
+          "hex": "#ff3d8b"
+        },
+        {
+          "name": "Coral",
+          "hex": "#ff5a36"
+        },
+        {
+          "name": "Orange",
+          "hex": "#ff9a3c"
+        }
+      ]
+    }
+  ]
+}

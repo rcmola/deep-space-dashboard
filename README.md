@@ -84,6 +84,9 @@ Admin users open it with ⚙ at the bottom right. Changes are saved in the card 
 | Per room: show or hide each entity, pick icons, and drag devices onto the 2D/3D plan. | Drag weather, transport, calendar, shopping, energy … into the sidebar and bottom bar slots. |
 
 - **Main settings:** UI language, the floor and view the dashboard opens with (e.g. after a tablet restart).
+- **🎨 Theme:** pick the look of the dashboard. Every theme shows a thumbnail, its colour palette, a large
+  preview and *Install theme*. Bundled themes: Default, Open Sky, Fresh Lime, Warm Aurora; themes added to this
+  repository's [`dist/themes/`](dist/themes/) appear there too and can be installed with one tap.
 - **Shopping catalog:** edit categories, products and icons of the quick-add catalog.
 - **Device Discovery:** see new, renamed, moved and removed devices since the last check, and approve them.
 - **About:** version, license, source code and contributors.
@@ -128,7 +131,7 @@ New versions then show up in **Settings → Updates** like any other Home Assist
    If it does not, add it under Settings → Dashboards → ⋮ → Resources.
 
 ### Manual
-1. Copy `dist/deep-space-dashboard.js` and `dist/deep-space-shopping.js` to `/config/www/deep-space/`.
+1. Copy `dist/deep-space-dashboard.js`, `dist/deep-space-shopping.js` and the folder `dist/themes/` to `/config/www/deep-space/`.
 2. Add the resource `/local/deep-space/deep-space-dashboard.js?v=1` (*JavaScript module*).
    Raise `?v=` after every update so browsers load the new file.
 
@@ -173,6 +176,8 @@ place devices on the floor plans and more.
 | `default_view` | `card` | View used when nothing else is chosen: `card`, `2d`, `3d`, `3dplus`. |
 | `floor_colors` | – | `{ <floor_id>: '#hex' }` accent colour per floor. |
 | `exclude_domains` / `exclude_entities` | – | Entities to leave out of the room cards. |
+| `themes_url` | `themes/` next to the card file | Folder of the bundled themes. |
+| `themes_remote_url` | this repository's `dist/themes/` | Folder of the extra themes listed in the Theme tab; `''` turns the list off. |
 
 The data sources are standard HA integrations: any `weather.*` entity, HA calendars (`calendar.*`, e.g. Google
 or a remote iCal), the built-in shopping list (`todo.*`), HA Energy, a public transport sensor with a
@@ -196,9 +201,14 @@ Open [`sim/index.html`](sim/index.html) in a browser: it runs the real card with
 See [`sim/README.md`](sim/README.md) and [CONTRIBUTING.md](CONTRIBUTING.md). The screenshots above are
 made with `sim/tools/screenshots.mjs`.
 
+**Themes** are plain data (`theme.json` with CSS custom property values, optional CSS, a palette and preview
+images); see [`dist/themes/README.md`](dist/themes/README.md) to make one and send it as a pull request.
+
 ## Privacy
-The card talks only to your Home Assistant. Exception: the weather card loads sky photos from
-`images.unsplash.com`. The card sends no telemetry and makes no requests to GitHub.
+The card talks only to your Home Assistant. Exceptions: the weather card loads sky photos from
+`images.unsplash.com`, and the Admin Panel's Theme tab reads the list, previews and images of the extra themes
+from this repository on `raw.githubusercontent.com` (turn it off with `themes_remote_url: ''`).
+The card sends no telemetry.
 
 ## Credits and license
 - Original concept and design: [rcmola](https://github.com/rcmola)

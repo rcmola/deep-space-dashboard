@@ -48,3 +48,10 @@ device, area and person names. Keep it (and `sim/local-overrides.js`) out of pul
 ## Reporting bugs
 Use the issue templates. Include your HA version, browser/device, the card config (remove personal data)
 and errors from the browser console.
+
+## Themes
+
+A theme is a folder in `dist/themes/` with `theme.json`, `thumb.webp` (480×300) and `preview.webp` (1280×800),
+listed in `dist/themes/index.json`. Start from `dist/themes/_template/`, follow `dist/themes/README.md`, make
+the images from the demo home of the simulation, run `python sim/tools/build_themes_bundle.py` and open a
+pull request. Use your own theme name: no brand names or logos of other products.

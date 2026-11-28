@@ -1,0 +1,72 @@
+{
+  "id": "fresh-lime",
+  "name": {
+    "en": "Fresh Lime",
+    "tr": "Taze Yeşil",
+    "de": "Frisches Grün",
+    "es": "Verde fresco"
+  },
+  "author": "rcmola",
+  "version": "1.0.0",
+  "palette": [
+    {
+      "name": "Forest",
+      "hex": "#163300"
+    },
+    {
+      "name": "Bright lime",
+      "hex": "#9fe870"
+    },
+    {
+      "name": "Light mint",
+      "hex": "#e2f6d5"
+    },
+    {
+      "name": "Sage wash",
+      "hex": "#ecefeb"
+    },
+    {
+      "name": "White",
+      "hex": "#ffffff"
+    },
+    {
+      "name": "Charcoal",
+      "hex": "#454745"
+    }
+  ],
+  "tokens": {
+    "--ds-font": "'Inter', Helvetica, Arial, sans-serif",
+    "--ds-radius-k": "1.8",
+    "--ds-glass-blur": "10px",
+    "--ds-blob-blur": "90px",
+    "--ds-bg": "linear-gradient(180deg, #f4f6f3 0%, #ecefeb 100%)",
+    "--ds-blob1-rgb": "159,232,112",
+    "--ds-blob2-rgb": "159,232,112",
+    "--ds-popup-bg": "#ffffff",
+    "--ds-panel-bg": "#ffffff",
+    "--ds-modal-bg": "#ffffff",
+    "--ds-bg0-rgb": "255,255,255",
+    "--ds-ink": "#ffffff",
+    "--ds-tile-rgb": "255,255,255",
+    "--ds-tile-hover-rgb": "246,248,245",
+    "--ds-fg-rgb": "22,51,0",
+    "--ds-shade-rgb": "22,51,0",
+    "--ds-accent-rgb": "22,51,0",
+    "--ds-accent-soft": "#163300",
+    "--ds-accent2-rgb": "101,207,33",
+    "--ds-accent2-strong-rgb": "159,232,112",
+    "--ds-accent2-soft": "#2f5c0f",
+    "--ds-warn-rgb": "196,128,0",
+    "--ds-danger-rgb": "200,48,48",
+    "--ds-danger-strong-rgb": "200,48,48",
+    "--ds-ok-rgb": "47,140,60",
+    "--ds-ok-strong-rgb": "101,207,33",
+    "--ds-info-rgb": "38,110,150",
+    "--ds-heat": "#e8590c",
+    "--ds-plan-wall": "#163300",
+    "--ds-plan-mass": "#dfe5dc",
+    "--ds-plan-win": "#65cf21",
+    "--ds-plan-chip-rgb": "255,255,255"
+  },
+  "css": ".tb { background: transparent; border-bottom-color: rgba(22,51,0,.08); } .sb { background: rgba(22,51,0,.05); border-right-color: rgba(22,51,0,.08); } .bb { background: rgba(22,51,0,.06); border-top-color: rgba(22,51,0,.08); } .mc { background: #ffffff; border-color: rgba(22,51,0,.08); } .mc:hover { background: #f6f8f5; } .dcard { background: rgba(22,51,0,.05); } .fp, .vsw, .vsw button, .adm-view, .adm-x, .th-b, .chip { border-radius: 9999px; } .fpa, .vsw button.act, .adm-view.act, .th-b.th-go, .adm-save:not(:disabled) { background: #9fe870; color: #163300; border-color: #9fe870; box-shadow: none; } .adm-tab.act { border-bottom-color: #163300; } .ftit { font-family: 'Barlow Condensed', 'Inter', sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0; } .wx-card { --ds-fg-rgb: 255,255,255; }"
+}
