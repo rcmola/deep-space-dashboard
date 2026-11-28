@@ -235,7 +235,10 @@
   });
   $('miClose').addEventListener('click', () => $('moreInfo').close());
 
-  // ── Start ──
+  // ── Start ── (?user=admin|kiosk and ?device=tablet|desktop pick the start values, e.g. for the live demo)
+  const qs = new URLSearchParams(location.search);
+  if (USERS[qs.get('user')]) $('user').value = qs.get('user');
+  if (DEVICES[qs.get('device')]) $('device').value = qs.get('device');
   mock.setUser(USERS[$('user').value]);
   applyDevice();
   customElements.whenDefined('deep-space-dashboard').then(mount);

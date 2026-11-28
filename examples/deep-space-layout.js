@@ -17,11 +17,10 @@
  *     furniture:[{ kind, x, y, w, d, rot?, color? } | { kind, cx, cy, r, color? }, ...]
  *                 kind: table, chair, sofa, armchair, bed, desk, rug, cabinet, wardrobe, counter, sink,
  *                       stove, fridge, toilet, bath, stairs, tv, plant, lamp, sidetable
- *     devices:  { '<entity_id>': { x, y }, ... }    device icon position (otherwise automatic in its room)
  *     plan_image: { src, w, h }                     optional 2D background image (w,h in units; src relative to asset_base)
  *     render3d / render: { src, w, h, areas: {...} } optional 3D / 3D+ render images (areas in render pixels)
  *   }
- * Device positions can also be set by drag and drop in the Admin Panel (saved in the card config).
+ * Device icons are placed by drag and drop in the Admin Panel (floor tab); positions are saved in the card config.
  */
 window.DS_LAYOUT = {
   version: 3,

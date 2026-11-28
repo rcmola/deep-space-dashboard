@@ -180,6 +180,17 @@ add("script.device_scan", "off", {}, platform="script", name="Device scan")
 add("input_datetime.device_scan_last", (NOW - dt.timedelta(hours=9)).strftime("%Y-%m-%d %H:%M:%S"),
     {"has_date": True, "has_time": True}, platform="input_datetime", name="Device scan last")
 
+# Device icon positions on the 2D plan (metres), as the Admin Panel saves them (admin.devices.<device_id>.pos)
+POSITIONS = {
+    "Living Room Ceiling": (3.0, 1.9), "Floor Lamp": (5.4, 4.3), "Reading Lamp": (4.9, 1.2),
+    "Living Room Thermostat": (0.6, 2.6), "Living Room TV": (2.7, 0.7),
+    "Kitchen Spots": (7.3, 1.7), "Kitchen Counter": (8.6, 1.1), "Kitchen Thermostat": (9.5, 4.4), "Fridge": (9.0, 3.7),
+    "Hallway Light": (4.0, 6.5), "Front Door": (4.7, 7.6), "Robot Vacuum": (6.8, 7.3),
+    "Bedroom Ceiling": (2.5, 2.9), "Bedside Lamp": (3.7, 0.9), "Bedroom Thermostat": (0.5, 2.5),
+    "Kids Room Light": (7.3, 3.0), "Kids Room Thermostat": (9.5, 3.6),
+    "Bathroom Mirror": (3.6, 6.8), "Bathroom Thermostat": (2.2, 5.7), "Washing Machine": (5.1, 5.8),
+}
+
 CONFIG = {
     "type": "custom:deep-space-dashboard",
     "weather_entity": "weather.home",
@@ -195,6 +206,14 @@ CONFIG = {
         {"entity": "sensor.wall_panel_battery", "name": "Panel", "color": "green"},
         {"entity": "sensor.alex_phone_battery", "name": "Phone", "color": "purple"},
     ],
+    # Admin Panel settings of the demo: every card placed (sidebar S1–S5, bottom bar B1–B5)
+    "admin": {
+        "version": 1,
+        "devices": {dev_id(n): {"pos": {"2d": list(p)}} for n, p in POSITIONS.items()},
+        "layout": {"S1": "weather", "S2": "transport", "S3": "calendar", "S4": "shopping",
+                   "B1": "quick.sensor.wall_panel_battery", "B2": "internet", "B3": "energy",
+                   "B4": "lights", "B5": "security"},
+    },
 }
 
 

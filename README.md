@@ -1,24 +1,106 @@
+<div align="center">
+
 # 🚀 Deep Space Dashboard
 
-A full-screen, space-themed Home Assistant dashboard in a single custom Lovelace card
-(`custom:deep-space-dashboard`). Made for wall tablets and desktops: floors, rooms and devices come
-straight from your Home Assistant registry, and most settings are made in a built-in **Admin Panel**
-instead of YAML.
+**Your whole home on one beautiful screen.**
+A full-screen, space-themed Home Assistant dashboard for wall tablets and desktops,
+built as a single custom Lovelace card.
 
-> Original concept and design by **rcmola**. Open source under the MIT License — contributions welcome.
+[![Live demo](https://img.shields.io/badge/▶_Live_demo-try_it_in_your_browser-a78bfa?style=for-the-badge)](https://rcmola.github.io/deep-space-dashboard/sim/?user=admin)
+[![HACS](https://img.shields.io/badge/HACS-custom_repository-41BDF5?style=for-the-badge)](#installation)
+[![License: MIT](https://img.shields.io/badge/license-MIT-22c55e?style=for-the-badge)](LICENSE)
 
-## Features
-- **Floors → rooms → devices** from the HA floor/area/device registry, in HA order. No hand-written room lists.
-- **Four views:** Card (room cards with controls), **2D** floor plan, **3D** isometric plan and **3D+** (your own render images).
-- **Admin Panel** (admin users only, ⚙ at the bottom right): language, start floor/view, entity visibility,
-  device icons and positions (drag and drop on the plan), card layout, shopping list catalog, Device Discovery.
-- **Sidebar and bottom bar cards** you place yourself: weather (with sky effects by sun position),
-  public transport departures, calendar (list and day grid), shopping list, electricity (HA Energy),
-  internet (FRITZ!Box), all lights, quick-bar sensors.
-- **Kiosk mode** handled in the card: hides the HA header and sidebar for chosen users or on tablets.
-- **UI languages:** English, Türkçe, Deutsch, Español (auto = the HA user's language).
-- **PC simulation** (`sim/`) to develop and test the card in a browser with a demo home — no HA needed.
-- Works on older wall-tablet WebViews (Chrome 101+).
+![Deep Space Dashboard — card view on a wall tablet](docs/images/card-view.webp)
+
+</div>
+
+## Everything a family needs, in one place
+Deep Space Dashboard brings together what a household looks at every day: the rooms and their lights and
+heating, the weather, the next bus or train, the family calendar, the shopping list, the internet connection
+and the electricity bill. One glance at the wall tablet in the hallway, and everyone knows what is going on.
+
+- **Built on Home Assistant, not next to it.** Floors, rooms and devices come straight from your HA
+  floor/area/device registry, in HA's own order. Add a lamp in HA and it shows up on the dashboard — no YAML
+  lists to maintain, no entity ids to copy around.
+- **Flexible by design.** Pick which cards go where, which devices are shown, which view opens on start,
+  where every device sits on the floor plan — all in the built-in **Admin Panel**, without editing code.
+- **Made for wall tablets.** Kiosk mode is built in, touch targets are large, and it runs on older tablet
+  WebViews (Chrome 101+).
+- **Speaks your language:** English, Türkçe, Deutsch and Español, switchable in the Admin Panel.
+
+> **▶ [Try the live demo](https://rcmola.github.io/deep-space-dashboard/sim/?user=admin)** — the real card running in
+> your browser with a made-up demo home. Switch floors and views, toggle lights, open the popups and the
+> Admin Panel (⚙ bottom right). Use the toolbar to switch between tablet and desktop, kiosk and admin user.
+> Nothing is sent anywhere.
+
+---
+
+## Four ways to see your home
+
+| 2D floor plan | 3D isometric plan |
+| :---: | :---: |
+| ![2D floor plan with rooms and live room status](docs/images/plan-2d.webp) | ![3D isometric floor plan with device icons](docs/images/plan-3d.webp) |
+| Rooms light up with their status; tap a room to control it. | Walls, furniture and live device icons in an isometric 3D view. |
+
+- **Card** — every room as a card with lights (brightness sliders), thermostats, TVs, vacuums, sensors and
+  room chips (temperature, humidity, open windows and doors).
+- **2D** — a vector floor plan (or your own floor plan image) with clickable rooms and device icons.
+- **3D** — the same plan as an isometric 3D view, drawn from the vector plan.
+- **3D+** — your own 3D renders of the home, with clickable rooms and device icons on top.
+
+![Upper floor in 3D](docs/images/plan-3d-upper.webp)
+
+---
+
+## Cards for daily family life
+Place them in the sidebar (5 slots) or the bottom bar (5 slots); a tap opens the details.
+
+| Weather | Public transport |
+| :---: | :---: |
+| ![Weather popup with 24-hour and 7-day forecast](docs/images/weather.webp) | ![Public transport departures](docs/images/transport.webp) |
+| Current conditions with a live sky that follows the sun, 24-hour and 7-day forecast. | Next departures with line colours, delays, real-time markers and platforms. |
+
+| Family calendar | Shopping list |
+| :---: | :---: |
+| ![Calendar with day grid and person badges](docs/images/calendar.webp) | ![Shopping list with categories and quick add](docs/images/shopping.webp) |
+| All HA calendars in a list or a day grid; events get the badge of the family member they belong to. | HA's shopping list with quantities, a categorised product catalog and one-tap quick add. |
+
+| Electricity | Internet |
+| :---: | :---: |
+| ![Electricity usage and costs from HA Energy](docs/images/energy.webp) | ![Internet speed and FRITZ!Box details](docs/images/internet.webp) |
+| Today, yesterday and this month in kWh and money, per source, last 7 days — straight from HA Energy. | Live download/upload, connection status, uptime and router details (FRITZ!Box). |
+
+Plus: **all lights** (one tap turns everything off), **security** status, the **people** at home in the top bar,
+and any HA sensor as a **quick-bar** card (battery levels, temperatures, …).
+
+---
+
+## The Admin Panel: set it up without code
+Admin users open it with ⚙ at the bottom right. Changes are saved in the card config, for every screen.
+
+| Place devices on your floor plan | Arrange the cards |
+| :---: | :---: |
+| ![Admin Panel: devices per room and the floor plan for drag and drop](docs/images/admin-floorplan.webp) | ![Admin Panel: card layout with sidebar and bottom bar slots](docs/images/admin-card-layout.webp) |
+| Per room: show or hide each entity, pick icons, and drag devices onto the 2D/3D plan. | Drag weather, transport, calendar, shopping, energy … into the sidebar and bottom bar slots. |
+
+- **Main settings:** UI language, the floor and view the dashboard opens with (e.g. after a tablet restart).
+- **Shopping catalog:** edit categories, products and icons of the quick-add catalog.
+- **Device Discovery:** see new, renamed, moved and removed devices since the last check, and approve them.
+- **About:** version, license, source code and contributors.
+
+![Admin Panel: main settings](docs/images/admin-main.webp)
+
+---
+
+## Multilingual
+The whole interface — labels, dates, numbers, weather conditions — follows the chosen language.
+*Auto* uses the language of the signed-in HA user.
+
+| Türkçe | Deutsch | Español |
+| :---: | :---: | :---: |
+| ![Turkish UI](docs/images/lang-tr.webp) | ![German UI](docs/images/lang-de.webp) | ![Spanish UI](docs/images/lang-es.webp) |
+
+---
 
 ## Requirements
 - A recent Home Assistant with floors and areas (2024.4 or newer).
@@ -56,8 +138,8 @@ views:
           - { entity: sensor.wall_panel_battery, name: Panel, color: green }
 ```
 
-Then open the **Admin Panel** (⚙, bottom right, admin users only) to arrange cards, pick the language,
-place devices on the floor plans and more. Admin Panel settings are saved in the card config (`admin:`).
+Then open the **Admin Panel** (⚙, bottom right, admin users only) to arrange the cards, pick the language,
+place devices on the floor plans and more.
 
 ## Configuration options
 | Option | Default | Description |
@@ -79,6 +161,10 @@ place devices on the floor plans and more. Admin Panel settings are saved in the
 | `floor_colors` | – | `{ <floor_id>: '#hex' }` accent colour per floor. |
 | `exclude_domains` / `exclude_entities` | – | Entities to leave out of the room cards. |
 
+The data sources are standard HA integrations: any `weather.*` entity, HA calendars (`calendar.*`, e.g. Google
+or a remote iCal), the built-in shopping list (`todo.*`), HA Energy, a public transport sensor with a
+`departures` attribute and the FRITZ!Box integration. Cards whose data is missing simply stay empty.
+
 ## Floor plans (2D / 3D / 3D+)
 Without a layout file, rooms are placed on an automatic grid. For real floor plans, copy
 [`examples/deep-space-layout.js`](examples/deep-space-layout.js) to `/config/www/deep-space/`, replace the
@@ -93,11 +179,12 @@ current time to `discovery_last_scan` (for example with `input_datetime.set_date
 
 ## Development
 Open [`sim/index.html`](sim/index.html) in a browser: it runs the real card with a made-up demo home
-(`sim/hass-snapshot.js`, built by `sim/tools/make_demo_snapshot.py`). See [`sim/README.md`](sim/README.md)
-and [CONTRIBUTING.md](CONTRIBUTING.md).
+(`sim/hass-snapshot.js`, built by `sim/tools/make_demo_snapshot.py`) — the same page as the live demo.
+See [`sim/README.md`](sim/README.md) and [CONTRIBUTING.md](CONTRIBUTING.md). The screenshots above are
+made with `sim/tools/screenshots.mjs`.
 
 ## Privacy
-The card talks only to your Home Assistant. Exceptions: the weather card loads sky photos from
+The card talks only to your Home Assistant. Exception: the weather card loads sky photos from
 `images.unsplash.com`. The card sends no telemetry and makes no requests to GitHub.
 
 ## Credits and license
