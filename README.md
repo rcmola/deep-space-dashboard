@@ -7,7 +7,7 @@ A full-screen, space-themed Home Assistant dashboard for wall tablets and deskto
 built as a single custom Lovelace card.
 
 [![Live demo](https://img.shields.io/badge/▶_Live_demo-try_it_in_your_browser-a78bfa?style=for-the-badge)](https://rcmola.github.io/deep-space-dashboard/sim/?user=admin)
-[![HACS](https://img.shields.io/badge/HACS-custom_repository-41BDF5?style=for-the-badge)](#installation)
+[![HACS](https://img.shields.io/badge/HACS-custom_repository-41BDF5?style=for-the-badge)](#how-to-install)
 [![License: MIT](https://img.shields.io/badge/license-MIT-22c55e?style=for-the-badge)](LICENSE)
 
 ![Deep Space Dashboard — card view on a wall tablet](docs/images/card-view.webp)
@@ -102,11 +102,24 @@ The whole interface — labels, dates, numbers, weather conditions — follows t
 
 ---
 
+## How to install?
+**New to Home Assistant add-ons? Follow the illustrated step-by-step guide → [docs/INSTALL.md](docs/INSTALL.md)**
+(about 15 minutes, no coding, updates arrive automatically afterwards).
+
+In short:
+
+| ① Add to HACS | ② Download | ③ New dashboard | ④ Paste the card |
+| :---: | :---: | :---: | :---: |
+| [![](docs/images/install/01-hacs-custom-repository.svg)](docs/INSTALL.md#step-1--tell-hacs-where-the-dashboard-is) | [![](docs/images/install/02-hacs-download.svg)](docs/INSTALL.md#step-2--download-it) | [![](docs/images/install/04-new-dashboard.svg)](docs/INSTALL.md#step-4--make-a-new-dashboard) | [![](docs/images/install/05-raw-config.svg)](docs/INSTALL.md#step-5--put-the-card-on-it) |
+
+New versions then show up in **Settings → Updates** like any other Home Assistant update.
+
 ## Requirements
 - A recent Home Assistant with floors and areas (2024.4 or newer).
+- [HACS](https://hacs.xyz/docs/use/download/download/) for the easy installation and automatic updates.
 - Your devices assigned to areas, and the areas to floors (Settings → Areas, labels & zones).
 
-## Installation
+## Installation (reference)
 
 ### HACS (custom repository)
 1. HACS → ⋮ → **Custom repositories** → add `https://github.com/rcmola/deep-space-dashboard`, type **Dashboard**.
