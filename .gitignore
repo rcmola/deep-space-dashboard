@@ -1,0 +1,18 @@
+# Private data of your own home — never commit
+sim/local-overrides.js
+sim/hass-snapshot.private.js
+states.json
+registry.json
+entities.json
+devices.json
+inputs.json
+
+# Build output
+sim/dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/

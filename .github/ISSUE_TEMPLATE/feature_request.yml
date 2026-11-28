@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest an idea or a new card
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Describe the feature and the problem it solves.
+    validations:
+      required: true
+  - type: textarea
+    id: entities
+    attributes:
+      label: Home Assistant integrations / entities involved
+      description: e.g. "weather.*", "todo.*", an integration name
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to work on this myself

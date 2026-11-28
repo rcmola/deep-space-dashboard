@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Space · PC Simulation</title>
+<!--
+  Deep Space Dashboard — PC simulation
+  ────────────────────────────────────
+  Runs the REAL card file (../dist/deep-space-dashboard.js) with a data
+  snapshot (hass-snapshot.js) and a mock hass object (mock-hass.js). Every change to
+  the card can be seen here without sending it to HA.
+
+  Usage: open this file in a browser (double-click, no server needed).
+  Refreshing the data: sim/README.md
+-->
+<style>
+  :root {
+    --bg: #07020f; --panel: #120824; --line: rgba(255,255,255,.10);
+    --text: rgba(255,255,255,.88); --muted: rgba(255,255,255,.50); --accent: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+
+  /* ── Top toolbar (the simulation's own controls) ── */
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+    padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .bar h1 { font-size: 14px; font-weight: 600; margin: 0; }
+  .bar .meta { color: var(--muted); font-size: 12px; }
+  .bar label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+  .bar select, .bar button { background: #1d1033; color: var(--text); border: 1px solid var(--line);
+    border-radius: 8px; padding: 5px 9px; font: inherit; cursor: pointer; }
+  .bar button:hover, .bar select:hover { border-color: var(--accent); }
+  .spacer { flex: 1; }
+
+  /* ── Stage: the device frame is scaled and centred ── */
+  .main { display: grid; grid-template-columns: 1fr auto; min-height: 0; }
+  .stage { position: relative; overflow: hidden; display: grid; place-items: center; min-width: 0; }
+  .frame-wrap { position: absolute; left: 50%; top: 50%; transform-origin: center center; }
+  /* transform makes position:fixed children (card and popups) position relative to the frame */
+  .frame { position: relative; overflow: hidden; border-radius: 18px; background: #000;
+    box-shadow: 0 0 0 10px #1a1a22, 0 0 0 11px #2c2c38, 0 30px 80px rgba(0,0,0,.6);
+    transform: translateZ(0); }
+  .frame.desktop { border-radius: 6px; box-shadow: 0 0 0 1px #2c2c38, 0 30px 80px rgba(0,0,0,.6); }
+
+  /* Fake sidebar standing in for HA's left menu on desktop */
+  .ha-sidebar { position: absolute; inset: 0 auto 0 0; width: 256px; background: #111318;
+    border-right: 1px solid #23262e; padding: 14px 12px; display: none; }
+  .frame.desktop .ha-sidebar { display: block; }
+  .ha-sidebar .brand { font-weight: 600; color: #e5e7eb; margin-bottom: 18px; }
+  .ha-sidebar .item { padding: 9px 10px; border-radius: 8px; color: #9ca3af; margin-bottom: 2px; }
+  .ha-sidebar .item.active { background: rgba(3,169,244,.15); color: #e5e7eb; }
+
+  /* ── Event log ── */
+  .log { width: 340px; border-left: 1px solid var(--line); background: var(--panel);
+    display: flex; flex-direction: column; min-height: 0; }
+  .log.hidden { display: none; }
+  .log header { padding: 8px 12px; border-bottom: 1px solid var(--line); color: var(--muted);
+    display: flex; justify-content: space-between; }
+  .log ol { list-style: none; margin: 0; padding: 8px 12px; overflow: auto; flex: 1;
+    font: 11.5px/1.5 ui-monospace, Consolas, monospace; }
+  .log li { padding: 2px 0; border-bottom: 1px solid rgba(255,255,255,.04); word-break: break-word; }
+  .log li time { color: var(--muted); margin-right: 6px; }
+
+  /* ── more-info dialog ── */
+  dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line);
+    border-radius: 14px; max-width: 520px; width: 92vw; padding: 0; }
+  dialog::backdrop { background: rgba(0,0,0,.6); }
+  dialog header { padding: 12px 16px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; }
+  dialog pre { margin: 0; padding: 12px 16px; max-height: 60vh; overflow: auto; font-size: 12px; }
+  dialog button { background: none; border: 0; color: var(--text); font-size: 16px; cursor: pointer; }
+</style>
+
+<script>
+  // In the tablet frame the card should behave as on a touch device
+  // (the card decides kiosk/sidebar with the `(pointer: coarse)` query).
+  window.__dsSim = { touch: true };
+  (function () {
+    const orig = window.matchMedia.bind(window);
+    window.matchMedia = function (q) {
+      if (/pointer:\s*coarse/.test(q)) {
+        return { matches: !!window.__dsSim.touch, media: q, onchange: null,
+          addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent() { return false; } };
+      }
+      return orig(q);
+    };
+  })();
+</script>
+<script>window.DS_ASSET_BASE = '../examples/';  // floor plan images of the layout (in HA: asset_base)</script>
+<script src="hass-snapshot.js"></script>
+<!-- Optional home-specific data (private setups only; without it the demo data is used) -->
+<script src="local-overrides.js"></script>
+<script src="mock-hass.js"></script>
+<script src="mock-internet.js"></script>
+<script src="../examples/deep-space-layout.js"></script>
+<script src="../dist/deep-space-dashboard.js"></script>
+</head>
+<body>
+  <div class="bar">
+    <h1>🛰️ Deep Space · PC Simulation</h1>
+    <span class="meta" id="snapInfo"></span>
+    <span class="spacer"></span>
+    <label>Device
+      <select id="device">
+        <option value="tablet">Tablet 10" (960×600 CSS · 1920×1200 @2x)</option>
+        <option value="desktop">Desktop (1920×1080)</option>
+      </select>
+    </label>
+    <label>User
+      <select id="user">
+        <option value="kiosk">Kiosk user</option>
+        <option value="admin">Admin</option>
+      </select>
+    </label>
+    <button id="reset" title="Reset all states to the snapshot">↺ Reset</button>
+    <button id="toggleLog">Log</button>
+  </div>
+
+  <div class="main">
+    <div class="stage" id="stage">
+      <div class="frame-wrap" id="wrap">
+        <div class="frame" id="frame">
+          <div class="ha-sidebar">
+            <div class="brand">Home Assistant</div>
+            <div class="item active">🚀 Main</div>
+            <div class="item">🗺️ Map</div>
+            <div class="item">📒 Logbook</div>
+            <div class="item">📈 History</div>
+            <div class="item">⚙️ Settings</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="log hidden" id="log">
+      <header><span>Service calls and events</span><button id="clearLog" style="background:none;border:0;color:inherit;cursor:pointer">clear</button></header>
+      <ol id="logList"></ol>
+    </aside>
+  </div>
+
+  <dialog id="moreInfo">
+    <header><strong id="miTitle"></strong><button id="miClose" aria-label="Close">✕</button></header>
+    <pre id="miBody"></pre>
+  </dialog>
+
+<script>
+(function () {
+  'use strict';
+  const SNAP = window.DS_SNAPSHOT;
+  const LOCAL = window.DS_SIM_LOCAL || {};
+  const DEVICES = {
+    tablet:  { w: 960,  h: 600,  touch: true,  cls: '' },   // 10" wall tablet: 1920×1200 px, density 320 → DPR 2
+    desktop: { w: 1920, h: 1080, touch: false, cls: 'desktop' },
+  };
+  // Sim users; the kiosk user must be listed in the card option `kiosk_users`
+  const USERS = Object.assign({
+    admin: { id: 'sim-admin', name: 'Admin', is_admin: true },
+    kiosk: { id: 'sim-kiosk', name: 'Wall Panel', is_admin: false },
+  }, LOCAL.users || {});
+
+  const $ = id => document.getElementById(id);
+  const frame = $('frame'), wrap = $('wrap'), stage = $('stage');
+  for (const o of $('user').options) o.textContent = `${USERS[o.value].name} (${o.value})`;
+
+  // ── Log ──
+  function log(text) {
+    const li = document.createElement('li');
+    const t = document.createElement('time');
+    t.textContent = new Date().toLocaleTimeString();
+    li.append(t, document.createTextNode(text));
+    $('logList').prepend(li);
+  }
+
+  if (!SNAP) { document.body.textContent = 'hass-snapshot.js not found.'; return; }
+  $('snapInfo').textContent = `Data: ${new Date(SNAP.taken_at).toLocaleString()} · ${Object.keys(SNAP.states).length} entities · ${Object.keys(SNAP.floors).length} floors · ${Object.keys(SNAP.areas).length} areas`;
+
+  // Home-specific card options (D11) from local-overrides.js; transport/weather are found automatically
+  Object.assign(SNAP.config, LOCAL.config || {});
+
+  // ── Card + mock hass ──
+  let card = null;
+  const mock = new MockHass(SNAP, {
+    onChange: hass => { if (card) card.hass = hass; },
+    onLog: log,
+    onConfig: cfg => { if (card) card.setConfig(cfg); },   // Admin Panel save → refresh the card like HA does
+  });
+  window.__dsSim.mock = mock;   // for headless tests
+  window.dsSimInternet?.(mock, window.__dsSim);   // 03.07: ?net=live → live FRITZ!Box rates
+
+  function mount() {
+    card = document.createElement('deep-space-dashboard');
+    card.setConfig(JSON.parse(JSON.stringify(SNAP.config)));
+    frame.appendChild(card);
+    card.hass = mock.build();
+    log('✓ Card loaded');
+  }
+
+  // ── Device frame and scaling ──
+  function applyDevice() {
+    const d = DEVICES[$('device').value];
+    window.__dsSim.touch = d.touch;
+    frame.className = 'frame ' + d.cls;
+    frame.style.width = d.w + 'px';
+    frame.style.height = d.h + 'px';
+    fit();
+    if (card) card.hass = mock.build();   // let the card recompute its layout
+  }
+  function fit() {
+    const d = DEVICES[$('device').value];
+    const r = stage.getBoundingClientRect();
+    const s = Math.min((r.width - 48) / d.w, (r.height - 48) / d.h, 1);
+    wrap.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  new ResizeObserver(fit).observe(stage);
+
+  $('device').addEventListener('change', applyDevice);
+  $('user').addEventListener('change', e => { mock.setUser(USERS[e.target.value]); log(`👤 User: ${USERS[e.target.value].name}`); });
+  $('reset').addEventListener('click', () => mock.reset());
+  $('toggleLog').addEventListener('click', () => { $('log').classList.toggle('hidden'); setTimeout(fit, 0); });
+  $('clearLog').addEventListener('click', () => { $('logList').innerHTML = ''; });
+
+  // ── more-info ──
+  // Like in real HA the card fires a DOM event ('hass-more-info'); we show this dialog instead of HA's.
+  window.addEventListener('hass-more-info', e => {
+    const eid = e.detail && e.detail.entityId;
+    log(`ⓘ more-info: ${eid}`);
+    window.dispatchEvent(new CustomEvent('sim-more-info', { detail: SNAP.states[eid] ? mock.build().states[eid] : { entity_id: eid } }));
+  });
+  window.addEventListener('sim-more-info', e => {
+    const st = e.detail;
+    $('miTitle').textContent = (st.attributes && st.attributes.friendly_name) || st.entity_id;
+    $('miBody').textContent = JSON.stringify(st, null, 2);
+    $('moreInfo').showModal();
+  });
+  $('miClose').addEventListener('click', () => $('moreInfo').close());
+
+  // ── Start ──
+  mock.setUser(USERS[$('user').value]);
+  applyDevice();
+  customElements.whenDefined('deep-space-dashboard').then(mount);
+})();
+</script>
+</body>
+</html>

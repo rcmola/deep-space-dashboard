@@ -1,0 +1,42 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting! Please remove personal data (names, addresses, URLs, tokens) from what you paste.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Card version
+      description: Admin Panel → About, or bottom right of the Admin Panel (e.g. 1.9.0)
+    validations:
+      required: true
+  - type: input
+    id: ha
+    attributes:
+      label: Home Assistant version
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      description: e.g. 10" Android tablet, HA Companion app / Chrome 120 on Windows
+  - type: textarea
+    id: config
+    attributes:
+      label: Card config (without the admin block)
+      render: yaml
+  - type: textarea
+    id: console
+    attributes:
+      label: Errors in the browser console
+      render: text

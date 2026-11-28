@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: JavaScript syntax
+        run: for f in dist/*.js examples/*.js sim/*.js; do node --check "$f"; done
+      - name: Python syntax
+        run: python -m py_compile sim/tools/*.py
+      - name: Demo snapshot builds
+        run: python sim/tools/make_demo_snapshot.py --out /tmp/demo.js
+      - name: Standalone sim builds
+        run: python sim/tools/build_standalone.py /tmp/sim.html
+      - name: Version is consistent
+        run: |
+          v=$(grep -oP "const DS_VERSION = '\K[0-9.]+" dist/deep-space-dashboard.js)
+          grep -q "## v$v " WHATS_NEW.md || { echo "WHATS_NEW.md has no entry for v$v"; exit 1; }
