@@ -27,6 +27,8 @@ and the electricity bill. One glance at the wall tablet in the hallway, and ever
 - **Made for wall tablets.** Kiosk mode is built in, touch targets are large, and it runs on older tablet
   WebViews (Chrome 101+).
 - **Speaks your language:** English, Türkçe, Deutsch and Español, switchable in the Admin Panel.
+- **Make it yours with themes:** four looks built in, from deep space to a light, airy sky — and anyone can
+  add more. See [Themes](#themes).
 
 > **▶ [Try the live demo](https://rcmola.github.io/deep-space-dashboard/sim/?user=admin)** — the real card running in
 > your browser with a made-up demo home. Switch floors and views, toggle lights, open the popups and the
@@ -84,14 +86,43 @@ Admin users open it with ⚙ at the bottom right. Changes are saved in the card 
 | Per room: show or hide each entity, pick icons, and drag devices onto the 2D/3D plan. | Drag weather, transport, calendar, shopping, energy … into the sidebar and bottom bar slots. |
 
 - **Main settings:** UI language, the floor and view the dashboard opens with (e.g. after a tablet restart).
-- **🎨 Theme:** pick the look of the dashboard. Every theme shows a thumbnail, its colour palette, a large
-  preview and *Install theme*. Bundled themes: Default, Open Sky, Fresh Lime, Warm Aurora; themes added to this
-  repository's [`dist/themes/`](dist/themes/) appear there too and can be installed with one tap.
+- **🎨 Theme:** pick the look of the dashboard with a preview and one tap (see [Themes](#themes)).
 - **Shopping catalog:** edit categories, products and icons of the quick-add catalog.
 - **Device Discovery:** see new, renamed, moved and removed devices since the last check, and approve them.
 - **About:** version, license, source code and contributors.
 
 ![Admin Panel: main settings](docs/images/admin-main.webp)
+
+---
+
+## Themes
+The whole look of the dashboard — background, colours, cards, buttons, corners, fonts — is a **theme**.
+Pick one in the Admin Panel → **🎨 Theme**: every theme shows a thumbnail and its colour palette, **Preview**
+opens a large picture with the colour names and hex values, and **Install theme** applies it on every screen
+at once. Your devices, rooms and settings stay exactly as they are.
+
+| Default | Open Sky |
+| :---: | :---: |
+| ![Default theme: deep space purple, glass cards](dist/themes/default/preview.webp) | ![Open Sky theme: bright sky blue with glass tiles](dist/themes/open-sky/preview.webp) |
+| The original deep space look: dark purple, soft glass. | A bright open sky with clouds, glass tiles and white controls. |
+| **Fresh Lime** | **Warm Aurora** |
+| ![Fresh Lime theme: light, white and pale sage with lime highlights](dist/themes/fresh-lime/preview.webp) | ![Warm Aurora theme: warm cream with a colourful aurora](dist/themes/warm-aurora/preview.webp) |
+| Light and friendly: white and pale sage, forest green text, lime capsules. | Warm cream with a soft aurora glow, cream cards and black buttons. |
+
+| The Theme tab | Large preview with the palette |
+| :---: | :---: |
+| ![Admin Panel: Theme tab with thumbnails, palettes, Preview and Install](docs/images/admin-theme.webp) | ![Theme preview with colour names and hex values](docs/images/admin-theme-preview.webp) |
+
+**More themes from the community.** The Theme tab also lists the themes in this repository's
+[`dist/themes/`](dist/themes/) folder, so a theme merged here shows up in every installation. Installing one
+copies it into your dashboard configuration: it keeps working without internet, and a newer version is
+offered as *Update*. Don't want the list? Set `themes_remote_url: ''`.
+
+**Make your own.** A theme is plain data, not code: a folder with a `theme.json` (values for the card's
+`--ds-*` CSS custom properties, optional extra CSS and a colour palette), a thumbnail, a preview and optional
+images such as a background. Start from [`dist/themes/_template/`](dist/themes/_template/), follow
+[`dist/themes/README.md`](dist/themes/README.md) (all tokens are listed there), try it in the
+[simulation](sim/index.html) and send a pull request — see [CONTRIBUTING.md](CONTRIBUTING.md#themes).
 
 ---
 
