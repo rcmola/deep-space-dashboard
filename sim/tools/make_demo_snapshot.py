@@ -209,6 +209,7 @@ CONFIG = {
     # Admin Panel settings of the demo: every card placed (sidebar S1–S5, bottom bar B1–B5)
     "admin": {
         "version": 1,
+        "theme": "open-sky",  # the demo and the README screenshots use the Open Sky theme
         "devices": {dev_id(n): {"pos": {"2d": list(p)}} for n, p in POSITIONS.items()},
         "layout": {"S1": "weather", "S2": "transport", "S3": "calendar", "S4": "shopping",
                    "B1": "quick.sensor.wall_panel_battery", "B2": "internet", "B3": "energy",

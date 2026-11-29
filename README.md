@@ -6,7 +6,7 @@
 A full-screen, space-themed Home Assistant dashboard for wall tablets and desktops,
 built as a single custom Lovelace card.
 
-[![Live demo](https://img.shields.io/badge/▶_Live_demo-try_it_in_your_browser-a78bfa?style=for-the-badge)](https://rcmola.github.io/deep-space-dashboard/sim/?user=admin)
+[![Live demo](https://img.shields.io/badge/▶_Live_demo-try_it_in_your_browser-4b8fd6?style=for-the-badge)](https://rcmola.github.io/deep-space-dashboard/sim/?user=admin)
 [![HACS](https://img.shields.io/badge/HACS-custom_repository-41BDF5?style=for-the-badge)](#how-to-install)
 [![License: MIT](https://img.shields.io/badge/license-MIT-22c55e?style=for-the-badge)](LICENSE)
 
@@ -101,13 +101,13 @@ Pick one in the Admin Panel → **🎨 Theme**: every theme shows a thumbnail an
 opens a large picture with the colour names and hex values, and **Install theme** applies it on every screen
 at once. Your devices, rooms and settings stay exactly as they are.
 
-| Default | Open Sky |
+| Open Sky | Fresh Lime |
 | :---: | :---: |
-| ![Default theme: deep space purple, glass cards](dist/themes/default/preview.webp) | ![Open Sky theme: bright sky blue with glass tiles](dist/themes/open-sky/preview.webp) |
-| The original deep space look: dark purple, soft glass. | A bright open sky with clouds, glass tiles and white controls. |
-| **Fresh Lime** | **Warm Aurora** |
-| ![Fresh Lime theme: light, white and pale sage with lime highlights](dist/themes/fresh-lime/preview.webp) | ![Warm Aurora theme: warm cream with a colourful aurora](dist/themes/warm-aurora/preview.webp) |
-| Light and friendly: white and pale sage, forest green text, lime capsules. | Warm cream with a soft aurora glow, cream cards and black buttons. |
+| ![Open Sky theme: bright sky blue with glass tiles](dist/themes/open-sky/preview.webp) | ![Fresh Lime theme: light, white and pale sage with lime highlights](dist/themes/fresh-lime/preview.webp) |
+| A bright open sky with clouds, glass tiles and white controls. | Light and friendly: white and pale sage, forest green text, lime capsules. |
+| **Warm Aurora** | **Default** |
+| ![Warm Aurora theme: warm cream with a colourful aurora](dist/themes/warm-aurora/preview.webp) | ![Default theme: deep space purple, glass cards](dist/themes/default/preview.webp) |
+| Warm cream with a soft aurora glow, cream cards and black buttons. | The original deep space look: dark purple, soft glass. |
 
 | The Theme tab | Large preview with the palette |
 | :---: | :---: |
