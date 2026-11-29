@@ -6,7 +6,8 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
-const [edge, url, out] = process.argv.slice(2);
+const [edge, url, out, themeArg] = process.argv.slice(2);
+const theme = themeArg || process.env.THEME || 'open-sky';
 mkdirSync(out, { recursive: true });
 const port = 9333;
 const proc = spawn(edge, ['--headless=new', `--remote-debugging-port=${port}`, '--no-first-run', '--disable-gpu',
@@ -52,8 +53,11 @@ await js(`
     C._adminOpen && C._closeAdmin(); C.hass = window.__dsSim.mock.build(); };
   window.view = v => { closeAll(); clk('[data-view="' + v + '"]'); };
   C.hass = window.__dsSim.mock.build();
+  // README screenshots use the Open Sky theme (THEME env / 5th argument overrides it)
+  const c0 = JSON.parse(JSON.stringify(C._config)); c0.admin = Object.assign({}, c0.admin, { theme: ${JSON.stringify(theme)} });
+  C.setConfig(c0); C.hass = window.__dsSim.mock.build();
 `);
-await sleep(1500);
+await sleep(2500);
 
 async function shot(name, setup, wait = 1200) {
   await js(setup);
@@ -74,8 +78,10 @@ await shot('shopping', `closeAll(); await new Promise(r=>setTimeout(r,300)); clk
 await shot('internet', `closeAll(); await new Promise(r=>setTimeout(r,300)); clk('.net-card')`);
 await shot('energy', `closeAll(); await new Promise(r=>setTimeout(r,300)); clk('.en-card')`, 2000);
 await shot('admin-main', `closeAll(); await new Promise(r=>setTimeout(r,300)); C._openAdmin()`, 1500);
-await shot('admin-floorplan', `SR.querySelector('#ds-admin .adm-tab[data-tab="1"]').click()`, 1500);
-await shot('admin-card-layout', `const t=[...SR.querySelectorAll('#ds-admin .adm-tab')]; t[t.length-4].click()`, 1500);
+await shot('admin-floorplan', `SR.querySelector('#ds-admin .adm-tab[data-tab="2"]').click()`, 1500);
+await shot('admin-theme', `SR.querySelector('#ds-admin .adm-tab[data-tab="1"]').click()`, 2500);
+await shot('admin-theme-preview', `SR.querySelector('#ds-admin [data-tprev="open-sky"].th-b').click()`, 2000);
+await shot('admin-card-layout', `closeAll(); await new Promise(r=>setTimeout(r,300)); C._openAdmin(); await new Promise(r=>setTimeout(r,500)); const t=[...SR.querySelectorAll('#ds-admin .adm-tab')]; t[t.length-4].click()`, 1500);
 await shot('admin-about', `const t=[...SR.querySelectorAll('#ds-admin .adm-tab')]; t[t.length-1].click()`, 1200);
 for (const [lang, name] of [['de', 'lang-de'], ['tr', 'lang-tr'], ['es', 'lang-es']]) {
   await shot(name, `closeAll(); const c = JSON.parse(JSON.stringify(C._config)); c.admin = Object.assign({}, c.admin, { language: '${lang}' });
