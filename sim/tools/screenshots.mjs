@@ -71,6 +71,8 @@ await shot('card-view', `view('card')`);
 await shot('plan-2d', `view('2d')`);
 await shot('plan-3d', `view('3d')`);
 await shot('plan-3d-upper', `view('3d'); clk('[data-floor="1"]')`);
+await shot('plan-zoom', `view('3d'); clk('[data-floor="0"]'); await new Promise(r=>setTimeout(r,500));
+  SR.querySelector('.plan .room[data-area="living_room"]:not(.rlbl)').dispatchEvent(new MouseEvent('click', { bubbles: true }))`, 1500);
 await shot('weather', `view('card'); clk('[data-floor="0"]'); await new Promise(r=>setTimeout(r,400)); clk('#wx-sb')`, 1800);
 await shot('transport', `closeAll(); await new Promise(r=>setTimeout(r,300)); clk('#transport-card')`);
 await shot('calendar', `closeAll(); await new Promise(r=>setTimeout(r,300)); clk('.cal-card')`, 1800);

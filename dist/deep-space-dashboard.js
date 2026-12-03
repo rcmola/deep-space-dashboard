@@ -38,7 +38,7 @@ const DS_LANG_NAMES = { en: 'English', tr: 'Türkçe', de: 'Deutsch', es: 'Espa�
 const DS_START_VIEWS = ['card', '2d', '3d', '3dplus'];
 
 /** Card version (semver, see WHATS_NEW.md). Raise it with every release. */
-const DS_VERSION = '1.10.0';
+const DS_VERSION = '1.11.0';
 
 /**
  * Folder URL of this card file (with a trailing /), e.g. /local/deep-space/ or /hacsfiles/deep-space-dashboard/.
@@ -233,6 +233,7 @@ const DS_I18N = {
     'plan.autoLayout': 'auto layout',
     'plan.3dplusTitle': '◈ 3D+ render view',
     'plan.3dplusEmpty': 'No 3D+ render image for this floor yet.',
+    'plan.back': 'Back',
     'plan.3dTitle': '◇ 3D view',
     // People, bottom bar
     'person.home': 'Home',
@@ -593,6 +594,7 @@ const DS_I18N = {
     'plan.autoLayout': 'otomatik yerleşim',
     'plan.3dplusTitle': '◈ 3D+ render görünümü',
     'plan.3dplusEmpty': 'Bu kat için henüz 3D+ render görseli yok.',
+    'plan.back': 'Geri',
     'plan.3dTitle': '◇ 3D görünüm',
     // People, bottom bar
     'person.home': 'Evde',
@@ -953,6 +955,7 @@ const DS_I18N = {
     'plan.autoLayout': 'automatisches Layout',
     'plan.3dplusTitle': '◈ 3D+-Renderansicht',
     'plan.3dplusEmpty': 'Für dieses Stockwerk gibt es noch kein 3D+-Renderbild.',
+    'plan.back': 'Zurück',
     'plan.3dTitle': '◇ 3D-Ansicht',
     // People, bottom bar
     'person.home': 'Zuhause',
@@ -1313,6 +1316,7 @@ const DS_I18N = {
     'plan.autoLayout': 'disposición automática',
     'plan.3dplusTitle': '◈ Vista render 3D+',
     'plan.3dplusEmpty': 'Aún no hay imagen render 3D+ para esta planta.',
+    'plan.back': 'Atrás',
     'plan.3dTitle': '◇ Vista 3D',
     // People, bottom bar
     'person.home': 'En casa',
@@ -2527,6 +2531,7 @@ class DeepSpaceDashboard extends HTMLElement {
     this._activeView = 'card';   // 'card' | '2d' | '3d'
     this._selectedArea = null;   // selected room ID in 3D/2D
     this._isoZoom = 1.0;         // 3D plan zoom factor
+    this._zoomArea = null;       // plan views: room the plan is zoomed into (03.08)
     this._kioskVisible = true;   // kiosk mode: are the HA bars hidden?
     this._kioskUserToggled = false;
     // The kiosk button choice is remembered in this tab: if HA re-creates the card
@@ -3725,6 +3730,68 @@ class DeepSpaceDashboard extends HTMLElement {
       ${this._mushRoomHtml(area, floor.color)}
       <div class="rp-id">area_id: ${dsEsc(area.id)}</div>
     </div>`;
+  }
+
+  // ── Room zoom on the plan views (03.08) ──
+  // Zoom = the plan SVG's viewBox fitted to the room, so the image, labels and device icons scale together.
+
+  /** Current viewBox of the plan SVG as [x, y, w, h], or null */
+  _planViewBox() {
+    const svg = this.shadowRoot?.querySelector('.pw .plan');
+    const vb = svg?.viewBox?.baseVal;
+    return vb && vb.width ? [vb.x, vb.y, vb.width, vb.height] : null;
+  }
+
+  /** viewBox [x, y, w, h] that frames the room `areaId` with a small margin (user units), or null */
+  _roomViewBox(svg, areaId) {
+    const els = [...svg.querySelectorAll('.room[data-area]:not(.rlbl)')].filter(e => e.dataset.area === areaId);
+    const m = svg.getScreenCTM();
+    if (!els.length || !m) return null;
+    const inv = m.inverse();
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const el of els) {
+      const r = el.getBoundingClientRect();
+      if (!r.width && !r.height) continue;
+      for (const [cx, cy] of [[r.left, r.top], [r.right, r.bottom]]) {
+        const q = new DOMPoint(cx, cy).matrixTransform(inv);
+        x0 = Math.min(x0, q.x); y0 = Math.min(y0, q.y); x1 = Math.max(x1, q.x); y1 = Math.max(y1, q.y);
+      }
+    }
+    if (!isFinite(x0) || x1 <= x0 || y1 <= y0) return null;
+    const pad = Math.max(x1 - x0, y1 - y0) * 0.06;
+    return [x0 - pad, y0 - pad, x1 - x0 + 2 * pad, y1 - y0 + 2 * pad];
+  }
+
+  /**
+   * After a render: zoom the plan into `_zoomArea` (animated from `from` when given, else at once).
+   * The plan's own (floor) viewBox is kept in data-vb0 for the way back.
+   */
+  _applyPlanZoom(from) {
+    const svg = this.shadowRoot.querySelector('.pw .plan');
+    if (!svg) return;
+    if (!svg.dataset.vb0) svg.dataset.vb0 = svg.getAttribute('viewBox');
+    if (!this._zoomArea) return;
+    const to = this._roomViewBox(svg, this._zoomArea);
+    if (!to) {   // room not on this plan (or not laid out yet): try once more after layout
+      if (!from) requestAnimationFrame(() => { const t = svg.isConnected && this._roomViewBox(svg, this._zoomArea); if (t) this._setPlanViewBox(svg, t); });
+      return;
+    }
+    if (from) this._animatePlanViewBox(svg, from, to);
+    else this._setPlanViewBox(svg, to);
+  }
+
+  _setPlanViewBox(svg, vb) { svg.setAttribute('viewBox', vb.map(v => v.toFixed(1)).join(' ')); }
+
+  /** Eased viewBox transition (~300 ms); stops if the SVG is replaced by a re-render */
+  _animatePlanViewBox(svg, from, to) {
+    const t0 = performance.now(), D = 300;
+    const step = now => {
+      if (!svg.isConnected) return;
+      const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+      this._setPlanViewBox(svg, from.map((v, i) => v + (to[i] - v) * e));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   }
 
   /** View switcher: Card / 2D / 3D / 3D+ */
@@ -5061,6 +5128,11 @@ class DeepSpaceDashboard extends HTMLElement {
       .pw { min-width: 0; min-height: 0; border-radius: calc(14px * var(--ds-radius-k)); background: rgba(var(--ds-shade-rgb),.18);
         border: 1px solid rgba(var(--ds-fg-rgb),.06); display: flex; align-items: center; justify-content: center; overflow: hidden; }
       .plan { width: 100%; height: 100%; display: block; }
+      .pw { position: relative; }
+      .pz-back { position: absolute; top: 10px; left: 10px; z-index: 2; padding: 6px 14px; font: inherit; font-size: 13px; font-weight: 600;
+        color: rgba(var(--ds-fg-rgb),.9); background: rgba(var(--ds-shade-rgb),.55); border: 1px solid rgba(var(--ds-fg-rgb),.18);
+        border-radius: calc(10px * var(--ds-radius-k)); cursor: pointer; backdrop-filter: blur(6px); }
+      .pz-back:hover { background: rgba(var(--ds-shade-rgb),.75); }
       .plan .room { cursor: pointer; }
       .plan .room rect { transition: fill .2s, stroke .2s; }
       .plan .room:hover rect { fill: rgba(var(--ds-fg-rgb),.09); }
@@ -5202,7 +5274,7 @@ class DeepSpaceDashboard extends HTMLElement {
             ${haModel ? this._viewSwitcherHtml() : ''}
           </div>
           ${planView ? `<div class="pv">
-              <div class="pw">${planHtml}</div>
+              <div class="pw">${planHtml}${this._zoomArea ? `<button class="pz-back">‹ ${this._t('plan.back')}</button>` : ''}</div>
               ${this._roomPanelHtml(af)}
             </div>`
             : (roomsHtml || `<div style="color:rgba(var(--ds-fg-rgb),.3);padding:20px">${this._t('room.selectFloor')}</div>`)}
@@ -5236,6 +5308,7 @@ class DeepSpaceDashboard extends HTMLElement {
       el.addEventListener('click', () => {
         this._activeFloor = parseInt(el.dataset.floor);
         this._selectedArea = null;
+        this._zoomArea = null;
         this._render();
       })
     );
@@ -5304,15 +5377,30 @@ class DeepSpaceDashboard extends HTMLElement {
     this.shadowRoot.querySelectorAll('.vsw button').forEach(el =>
       el.addEventListener('click', () => {
         this._activeView = el.dataset.view;
+        this._zoomArea = null;
         try { localStorage.setItem('ds-view', this._activeView); } catch (e) { /* storage unavailable */ }
         this._render();
       })
     );
 
     // Plan: tap a room → its devices in the right panel; tap an icon → device details
+    // Tapping a room also zooms the plan into it (03.08); the Back button zooms out to the floor
     this.shadowRoot.querySelectorAll('.plan .room').forEach(el =>
-      el.addEventListener('click', () => { this._selectedArea = el.dataset.area; this._render(); })
+      el.addEventListener('click', () => {
+        const from = this._planViewBox();
+        this._selectedArea = el.dataset.area;
+        this._zoomArea = el.dataset.area;
+        this._render();
+        this._applyPlanZoom(from);
+      })
     );
+    this.shadowRoot.querySelector('.pz-back')?.addEventListener('click', () => {
+      const svg = this.shadowRoot.querySelector('.pw .plan');
+      const from = this._planViewBox();
+      this._zoomArea = null;
+      this.shadowRoot.querySelector('.pz-back')?.remove();
+      if (svg && from) this._animatePlanViewBox(svg, from, svg.dataset.vb0.split(' ').map(Number));
+    });
     this.shadowRoot.querySelectorAll('.plan .dev').forEach(el =>
       el.addEventListener('click', ev => {
         ev.stopPropagation();
@@ -5325,6 +5413,7 @@ class DeepSpaceDashboard extends HTMLElement {
     this.shadowRoot.querySelectorAll('.plan .sens').forEach(el =>
       el.addEventListener('click', ev => { ev.stopPropagation(); this._moreInfo(el.dataset.entity); })
     );
+    this._applyPlanZoom();   // keep the room zoom across re-renders (entity updates)
 
     // Device cards and sensor chips:
     //   data-action="toggle"    → toggle (light, plug …)
@@ -5362,16 +5451,26 @@ class DeepSpaceDashboard extends HTMLElement {
     if (this._wxOpen) this._wxMountPopup(sky);   // re-render wiped the popup: put it back
     this.shadowRoot.getElementById('wx-sb')?.addEventListener('click', openWxPopup);
 
-    // Public transport popup
+    // Public transport popup (closes itself after a timeout; any touch/scroll inside restarts it)
     this.shadowRoot.getElementById('transport-card')?.addEventListener('click', () => {
       const ex = this.shadowRoot.getElementById('tr-overlay');
+      clearTimeout(this._trTimer);
       if (ex) { ex.remove(); return; }
       const tmp = document.createElement('div');
       tmp.innerHTML = this._transportPopupHtml();
       const ov = tmp.firstElementChild;
+      if (!ov) return;
       this.shadowRoot.appendChild(ov);
-      ov.addEventListener('click', e => { if (e.target === ov) ov.remove(); });
-      ov.querySelector('#tr-close')?.addEventListener('click', () => ov.remove());
+      const close = () => { clearTimeout(this._trTimer); ov.remove(); };
+      const arm = () => {
+        clearTimeout(this._trTimer);
+        this._trTimer = setTimeout(close, this._trPopupMs || 60000);
+      };
+      arm();
+      ['pointerdown', 'wheel', 'touchstart'].forEach(ev => ov.addEventListener(ev, arm, { passive: true }));
+      ov.firstElementChild?.addEventListener('scroll', arm, { passive: true });
+      ov.addEventListener('click', e => { if (e.target === ov) close(); });
+      ov.querySelector('#tr-close')?.addEventListener('click', close);
     });
     this.shadowRoot.getElementById('wx-pill')?.addEventListener('click', openWxPopup);
 
@@ -6905,6 +7004,7 @@ class DeepSpaceDashboard extends HTMLElement {
   disconnectedCallback() {
     if (this._ticker) clearInterval(this._ticker);
     this._shopUnsubscribe();
+    clearTimeout(this._trTimer);
     clearInterval(this._enTimer);
     clearTimeout(this._enPopTimer);
     clearInterval(this._calTimer); this._calTimer = null;

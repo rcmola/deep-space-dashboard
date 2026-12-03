@@ -7,6 +7,21 @@ MINOR = new feature, PATCH = fix.
 
 ---
 
+## v1.11.0 · 2026-12-03
+
+### Added
+- **Room zoom on the plan views:** tapping a room in the 2D, 3D or 3D+ view zooms the plan into that room;
+  the image, labels and device icons scale together. A **‹ Back** button in the top-left corner zooms out to
+  the whole floor. Changing the floor or the view resets the zoom.
+
+  ![3D plan zoomed into the living room, with the Back button in the top-left corner](docs/images/plan-zoom.webp)
+
+## v1.10.1 · 2026-12-03
+
+### Changed
+- **Public transport popup closes itself** after 1 minute. Any touch or scroll inside the popup restarts the
+  minute; ✕, a tap outside or another tap on the card still close it at once.
+
 ## v1.10.0 · 2026-11-28 · Themes
 
 ### Added
