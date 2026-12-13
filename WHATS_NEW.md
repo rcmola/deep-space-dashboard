@@ -7,6 +7,54 @@ MINOR = new feature, PATCH = fix.
 
 ---
 
+## v1.15.0 · 2026-12-13
+
+### Added
+- **Admin Panel → floor tabs: upload your own floor images.** A new 🖼 *Images* bar above the plan shows the
+  TopView and 3D picture of the floor with *Upload / Replace* and *Default*. The picture is stored in Home Assistant
+  (the built-in image upload, `/api/image/upload`), not in the repository, so anyone using the dashboard can add the
+  floor plans of their own home. JPEG, PNG and WebP are accepted; the browser converts the picture to PNG/JPEG
+  (what HA accepts) and limits it to 4096 px and 10 MB. Saved with *Save* in the card's
+  `admin.floors.<floor_id>.top` / `.iso` (`src`, `w`, `h`, `id`). After uploading, draw the room boundaries in
+  *Rooms* mode and place the devices; existing boundaries and positions of that view are kept.
+
+### Fixed
+- **Admin Panel → Discard** now also drops unsaved room boundary changes.
+
+## v1.14.0 · 2026-12-12
+
+### Added
+- **Colour button on colour light cards** (work package 07, request 1). Lights that can show any colour
+  (`supported_color_modes` with `hs`, `rgb`, `rgbw`, `rgbww` or `xy`) get a palette button next to the name on their card,
+  ringed in the current colour; lights with white tones only do not. A tap opens the **colour popup**: 12 preset colours,
+  a hue bar (drag, applied on release), 5 white tones from warm to cold (if the light supports colour temperature) and a
+  searchable effect list (if the light has effects). Every tap applies at once (`light.turn_on` with `hs_color`,
+  `color_temp_kelvin` or `effect`); the popup closes itself after 60 s without a touch. Also in the room panel of
+  TopView / 3D. The palette is an SVG, so it shows on old Android WebViews too. Strings `lc.*` (en/tr/de/es).
+
+## v1.13.0 · 2026-12-10
+
+### Added
+- **Room boundary editor** in the Admin Panel (work package 03.11). Floor tab → PLAN → **Room boundary** (next to
+  **Devices**): the selected room's outline on the picture, with corner handles to drag, **+** on each edge to add a corner,
+  **Delete corner** (at least 3 stay), **Draw rectangle** (new outline in the middle of the picture) and **Reset** (back to the
+  layout file). Saved per picture as `admin.rooms.<area_id>.poly.<view>` (image pixels); the dashboard, room zoom and
+  auto place use it. Works on views with an image (TopView / 3D); the vector plan is edited in the layout file.
+  Strings `admin.modeDevices`, `admin.modeRooms`, `admin.room*` (en/tr/de/es).
+
+## v1.12.0 · 2026-12-10
+
+### Changed
+- **Three views: Card / TopView / 3D.** The 2D / 3D / 3D+ switcher is replaced: TopView shows your top-down floor
+  image (or the vector plan), 3D your isometric image (or the vector plan in isometric 3D). Saved choices and
+  `default_view` values `2d`, `3d`, `3dplus` keep working (mapped to `top` / `iso`).
+- **Layout file:** per floor `top` and `iso` images (`{ src, w, h, areas }`, room areas in image pixels).
+  The older `plan_image`, `render3d` and `render` entries are still read.
+
+### Upgrade note
+- If you use your own images, device icons placed on the old 3D / 3D+ images keep their positions only when the same
+  images are listed as `render3d` / `render`; for new `top` / `iso` images place them again (Admin Panel → Auto place).
+
 ## v1.11.0 · 2026-12-03
 
 ### Added

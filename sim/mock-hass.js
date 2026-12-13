@@ -18,6 +18,7 @@
  *   todo.shopping_list (03.03)               → item list in memory; connection.subscribeMessage
  *                                              (todo/item/subscribe), WS todo/item/list and
  *                                              todo.add_item / update_item / remove_item / remove_completed_items
+ *   hass.fetchWithAuth (04)                → /api/image/upload (floor images, kept as blob URLs)
  *   hass.callApi (03.04)                     → calendars/<id> (made-up "Family" calendar), Remote Calendar
  *                                              config flow; WS config/entity_registry/list
  *
@@ -111,6 +112,7 @@
         },
         callWS: msg => self._ws(msg),
         callApi: (method, path, body) => self._api(method, path, body),
+        fetchWithAuth: (path, init) => self._fetch(path, init || {}),
         fire: (type, detail) => self._fire(type, detail),
       };
     }
@@ -152,6 +154,26 @@
         this._states[eid] = { entity_id: eid, state: 'off',
           attributes: { friendly_name: c.name, message: next?.summary || '' }, last_changed: now, last_updated: now };
       }
+    }
+
+    /**
+     * hass.fetchWithAuth (04): POST /api/image/upload → the picture stays in the browser as a blob URL and
+     * /api/image/serve/<id>/original is mapped to it through window.DS_ASSETS (the card looks there first).
+     */
+    async _fetch(path, init) {
+      if (path === '/api/image/upload' && init.method === 'POST' && init.body instanceof FormData) {
+        if (!this._user.is_admin) { this._log('  ⚠ /api/image/upload refused (not admin)'); return new Response('', { status: 401 }); }
+        const file = init.body.get('file');
+        const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+        window.DS_ASSETS = window.DS_ASSETS || {};
+        window.DS_ASSETS[`/api/image/serve/${id}/original`] = URL.createObjectURL(file);
+        this._log(`⇪ /api/image/upload ${file.name} (${file.type}, ${Math.round(file.size / 1024)} KB) → ${id}`);
+        await new Promise(r => setTimeout(r, 150));
+        return new Response(JSON.stringify({ id, name: file.name, content_type: file.type, filesize: file.size,
+          uploaded_at: new Date().toISOString() }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      this._log(`ℹ fetchWithAuth not answered in the simulation: ${init.method || 'GET'} ${String(path).slice(0, 80)}`);
+      return new Response('', { status: 404 });
     }
 
     /** hass.callApi: calendars/<id>, config_entries/flow (remote_calendar) */
@@ -328,8 +350,14 @@
               attrs.brightness = target === 'on'
                 ? (data.brightness ?? (data.brightness_pct != null ? Math.round(data.brightness_pct * 2.55) : (st.attributes.brightness || 204)))
                 : null;
-              if (data.rgb_color) attrs.rgb_color = data.rgb_color;
-              if (data.color_temp_kelvin) attrs.color_temp_kelvin = data.color_temp_kelvin;
+              if (data.rgb_color) Object.assign(attrs, { rgb_color: data.rgb_color, color_mode: 'rgb', effect: null });
+              if (data.hs_color) {
+                // hs → rgb like HA does (full value), so the card shows the new colour
+                const [h, s] = data.hs_color, f = n => { const k = (n + h / 60) % 6; return Math.round(255 * (1 - s / 100 * Math.max(0, Math.min(k, 4 - k, 1)))); };
+                Object.assign(attrs, { hs_color: data.hs_color, rgb_color: [f(5), f(3), f(1)], color_mode: 'hs', effect: null });
+              }
+              if (data.color_temp_kelvin) Object.assign(attrs, { color_temp_kelvin: data.color_temp_kelvin, color_mode: 'color_temp', effect: null });
+              if (data.effect) attrs.effect = data.effect;
             }
             this._set(eid, { state: target, attributes: attrs });
           }

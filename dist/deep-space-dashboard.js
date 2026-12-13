@@ -34,11 +34,16 @@
  */
 const DS_LANGS = { en: 'en-GB', tr: 'tr-TR', de: 'de-DE', es: 'es-ES' };
 const DS_LANG_NAMES = { en: 'English', tr: 'Türkçe', de: 'Deutsch', es: 'Español' };
-/** Views the dashboard can open with (Admin Panel → start view, admin.start.view) */
-const DS_START_VIEWS = ['card', '2d', '3d', '3dplus'];
+/** Views of the dashboard (03.09): Card, TopView (top-down image) and 3D (isometric render) */
+const DS_START_VIEWS = ['card', 'top', 'iso'];
+
+/** View id of an older release ('2d' / '3d' → TopView, '3dplus' → 3D) mapped to the current one; unknown → null */
+function dsViewId(v) {
+  return { card: 'card', top: 'top', iso: 'iso', '2d': 'top', '3d': 'top', '3dplus': 'iso' }[v] || null;
+}
 
 /** Card version (semver, see WHATS_NEW.md). Raise it with every release. */
-const DS_VERSION = '1.11.0';
+const DS_VERSION = '1.15.0';
 
 /**
  * Folder URL of this card file (with a trailing /), e.g. /local/deep-space/ or /hacsfiles/deep-space-dashboard/.
@@ -186,6 +191,13 @@ const DS_I18N = {
     'state.on': 'On',
     'state.off': 'Off',
     'state.onBrightness': 'On · {pct}%',
+    'lc.open': 'Change colour',
+    'lc.colors': 'Colours',
+    'lc.hue': 'Hue',
+    'lc.whites': 'White tones',
+    'lc.effects': 'Effects',
+    'lc.search': 'Search effects…',
+    'lc.noMatch': 'No matching effect',
     'state.open': 'Open',
     'state.closed': 'Closed',
     'state.opening': 'Opening',
@@ -231,10 +243,10 @@ const DS_I18N = {
     'plan.on': '{on}/{total} on',
     'plan.noDevices': 'no devices',
     'plan.autoLayout': 'auto layout',
-    'plan.3dplusTitle': '◈ 3D+ render view',
-    'plan.3dplusEmpty': 'No 3D+ render image for this floor yet.',
     'plan.back': 'Back',
-    'plan.3dTitle': '◇ 3D view',
+    'view.card': 'Card',
+    'view.top': 'TopView',
+    'view.iso': '3D',
     // People, bottom bar
     'person.home': 'Home',
     'person.away': 'Away',
@@ -271,6 +283,24 @@ const DS_I18N = {
     'admin.allPlaced': 'All placed',
     'admin.clickPlan': 'Now click a spot on the plan.',
     'admin.unplace': 'Remove from view',
+    'admin.modeDevices': 'Devices',
+    'admin.modeRooms': 'Room boundary',
+    'admin.roomHint': 'Drag the corners; tap + on an edge to add a corner; tap a corner, then Delete corner.',
+    'admin.roomDelPt': 'Delete corner',
+    'admin.roomCreate': 'Draw rectangle',
+    'admin.img.images': 'Images',
+    'admin.img.upload': '⇪ Upload',
+    'admin.img.replace': '⇪ Replace',
+    'admin.img.imgReset': '↺ Default',
+    'admin.img.imgResetTip': 'Back to the image of the layout file (or none)',
+    'admin.img.imgNone': 'No image',
+    'admin.img.uploading': 'Uploading…',
+    'admin.img.uploaded': 'Image uploaded: press Save to keep it',
+    'admin.img.uploadFailed': '⚠ Upload failed: {err}',
+    'admin.img.imgHint': 'JPEG, PNG or WebP (stored in Home Assistant). Then draw the room boundaries in Rooms mode and place the devices.',
+    'admin.roomReset': 'Reset',
+    'admin.roomImgOnly': 'Room boundaries can be edited on the image views (TopView / 3D with an image).',
+    'admin.roomNone': 'This room has no boundary on this picture yet: Draw rectangle.',
     'admin.autoPlaced': v => `${v.n} ${v.n === 1 ? 'device' : 'devices'} placed automatically`,
     'admin.presetIcons': 'Preset icons',
     'admin.defaultIcon': 'Default (by entity type)',
@@ -547,6 +577,13 @@ const DS_I18N = {
     'state.on': 'Açık',
     'state.off': 'Kapalı',
     'state.onBrightness': 'Açık · {pct}%',
+    'lc.open': 'Rengi değiştir',
+    'lc.colors': 'Renkler',
+    'lc.hue': 'Renk tonu',
+    'lc.whites': 'Beyaz tonları',
+    'lc.effects': 'Efektler',
+    'lc.search': 'Efekt ara…',
+    'lc.noMatch': 'Eşleşen efekt yok',
     'state.open': 'Açık',
     'state.closed': 'Kapalı',
     'state.opening': 'Açılıyor',
@@ -592,10 +629,10 @@ const DS_I18N = {
     'plan.on': '{on}/{total} açık',
     'plan.noDevices': 'cihaz yok',
     'plan.autoLayout': 'otomatik yerleşim',
-    'plan.3dplusTitle': '◈ 3D+ render görünümü',
-    'plan.3dplusEmpty': 'Bu kat için henüz 3D+ render görseli yok.',
     'plan.back': 'Geri',
-    'plan.3dTitle': '◇ 3D görünüm',
+    'view.card': 'Card',
+    'view.top': 'TopView',
+    'view.iso': '3D',
     // People, bottom bar
     'person.home': 'Evde',
     'person.away': 'Dışarıda',
@@ -632,6 +669,24 @@ const DS_I18N = {
     'admin.allPlaced': 'Hepsi yerleştirildi',
     'admin.clickPlan': 'Şimdi plan üzerinde bir yere tıkla.',
     'admin.unplace': 'Görünümden kaldır',
+    'admin.modeDevices': 'Cihazlar',
+    'admin.modeRooms': 'Oda sınırı',
+    'admin.roomHint': 'Köşeleri sürükleyin; kenardaki + ile köşe ekleyin; bir köşeye dokunup Köşeyi sil.',
+    'admin.roomDelPt': 'Köşeyi sil',
+    'admin.roomCreate': 'Dikdörtgen çiz',
+    'admin.img.images': 'Görseller',
+    'admin.img.upload': '⇪ Yükle',
+    'admin.img.replace': '⇪ Değiştir',
+    'admin.img.imgReset': '↺ Varsayılan',
+    'admin.img.imgResetTip': 'Yerleşim dosyasındaki görsele dön (yoksa görselsiz)',
+    'admin.img.imgNone': 'Görsel yok',
+    'admin.img.uploading': 'Yükleniyor…',
+    'admin.img.uploaded': 'Görsel yüklendi: kalıcı olması için Kaydet',
+    'admin.img.uploadFailed': '⚠ Yüklenemedi: {err}',
+    'admin.img.imgHint': 'JPEG, PNG veya WebP (Home Assistant\'ta saklanır). Sonra Odalar modunda oda sınırlarını çiz ve cihazları yerleştir.',
+    'admin.roomReset': 'Sıfırla',
+    'admin.roomImgOnly': 'Oda sınırları görselli görünümlerde düzenlenir (görseli olan TopView / 3D).',
+    'admin.roomNone': 'Bu odanın bu görselde henüz sınırı yok: Dikdörtgen çiz.',
     'admin.autoPlaced': '{n} cihaz otomatik yerleştirildi',
     'admin.presetIcons': 'Hazır ikonlar',
     'admin.defaultIcon': 'Varsayılan (varlık türüne göre)',
@@ -908,6 +963,13 @@ const DS_I18N = {
     'state.on': 'An',
     'state.off': 'Aus',
     'state.onBrightness': 'An · {pct}%',
+    'lc.open': 'Farbe ändern',
+    'lc.colors': 'Farben',
+    'lc.hue': 'Farbton',
+    'lc.whites': 'Weißtöne',
+    'lc.effects': 'Effekte',
+    'lc.search': 'Effekte suchen…',
+    'lc.noMatch': 'Kein passender Effekt',
     'state.open': 'Offen',
     'state.closed': 'Geschlossen',
     'state.opening': 'Öffnet',
@@ -953,10 +1015,10 @@ const DS_I18N = {
     'plan.on': '{on}/{total} an',
     'plan.noDevices': 'keine Geräte',
     'plan.autoLayout': 'automatisches Layout',
-    'plan.3dplusTitle': '◈ 3D+-Renderansicht',
-    'plan.3dplusEmpty': 'Für dieses Stockwerk gibt es noch kein 3D+-Renderbild.',
     'plan.back': 'Zurück',
-    'plan.3dTitle': '◇ 3D-Ansicht',
+    'view.card': 'Card',
+    'view.top': 'TopView',
+    'view.iso': '3D',
     // People, bottom bar
     'person.home': 'Zuhause',
     'person.away': 'Unterwegs',
@@ -993,6 +1055,24 @@ const DS_I18N = {
     'admin.allPlaced': 'Alle platziert',
     'admin.clickPlan': 'Jetzt auf eine Stelle im Plan klicken.',
     'admin.unplace': 'Aus Ansicht entfernen',
+    'admin.modeDevices': 'Geräte',
+    'admin.modeRooms': 'Raumgrenze',
+    'admin.roomHint': 'Ecken ziehen; + auf einer Kante fügt eine Ecke hinzu; Ecke antippen, dann Ecke löschen.',
+    'admin.roomDelPt': 'Ecke löschen',
+    'admin.roomCreate': 'Rechteck zeichnen',
+    'admin.img.images': 'Bilder',
+    'admin.img.upload': '⇪ Hochladen',
+    'admin.img.replace': '⇪ Ersetzen',
+    'admin.img.imgReset': '↺ Standard',
+    'admin.img.imgResetTip': 'Zurück zum Bild der Layout-Datei (oder keins)',
+    'admin.img.imgNone': 'Kein Bild',
+    'admin.img.uploading': 'Wird hochgeladen…',
+    'admin.img.uploaded': 'Bild hochgeladen: zum Behalten Speichern drücken',
+    'admin.img.uploadFailed': '⚠ Hochladen fehlgeschlagen: {err}',
+    'admin.img.imgHint': 'JPEG, PNG oder WebP (in Home Assistant gespeichert). Danach im Modus Räume die Raumgrenzen zeichnen und die Geräte platzieren.',
+    'admin.roomReset': 'Zurücksetzen',
+    'admin.roomImgOnly': 'Raumgrenzen lassen sich in den Bildansichten bearbeiten (TopView / 3D mit Bild).',
+    'admin.roomNone': 'Dieser Raum hat auf diesem Bild noch keine Grenze: Rechteck zeichnen.',
     'admin.autoPlaced': v => `${v.n} ${v.n === 1 ? 'Gerät' : 'Geräte'} automatisch platziert`,
     'admin.presetIcons': 'Vorgefertigte Symbole',
     'admin.defaultIcon': 'Standard (nach Entitätstyp)',
@@ -1269,6 +1349,13 @@ const DS_I18N = {
     'state.on': 'Encendido',
     'state.off': 'Apagado',
     'state.onBrightness': 'Encendido · {pct}%',
+    'lc.open': 'Cambiar color',
+    'lc.colors': 'Colores',
+    'lc.hue': 'Tono',
+    'lc.whites': 'Tonos de blanco',
+    'lc.effects': 'Efectos',
+    'lc.search': 'Buscar efectos…',
+    'lc.noMatch': 'Ningún efecto coincide',
     'state.open': 'Abierto',
     'state.closed': 'Cerrado',
     'state.opening': 'Abriendo',
@@ -1314,10 +1401,10 @@ const DS_I18N = {
     'plan.on': '{on}/{total} encendidos',
     'plan.noDevices': 'sin dispositivos',
     'plan.autoLayout': 'disposición automática',
-    'plan.3dplusTitle': '◈ Vista render 3D+',
-    'plan.3dplusEmpty': 'Aún no hay imagen render 3D+ para esta planta.',
     'plan.back': 'Atrás',
-    'plan.3dTitle': '◇ Vista 3D',
+    'view.card': 'Card',
+    'view.top': 'TopView',
+    'view.iso': '3D',
     // People, bottom bar
     'person.home': 'En casa',
     'person.away': 'Fuera',
@@ -1354,6 +1441,24 @@ const DS_I18N = {
     'admin.allPlaced': 'Todos colocados',
     'admin.clickPlan': 'Ahora haz clic en un punto del plano.',
     'admin.unplace': 'Quitar de la vista',
+    'admin.modeDevices': 'Dispositivos',
+    'admin.modeRooms': 'Límite de la habitación',
+    'admin.roomHint': 'Arrastra las esquinas; toca + en un borde para añadir una esquina; toca una esquina y luego Borrar esquina.',
+    'admin.roomDelPt': 'Borrar esquina',
+    'admin.roomCreate': 'Dibujar rectángulo',
+    'admin.img.images': 'Imágenes',
+    'admin.img.upload': '⇪ Subir',
+    'admin.img.replace': '⇪ Cambiar',
+    'admin.img.imgReset': '↺ Predeterminada',
+    'admin.img.imgResetTip': 'Volver a la imagen del archivo de diseño (o ninguna)',
+    'admin.img.imgNone': 'Sin imagen',
+    'admin.img.uploading': 'Subiendo…',
+    'admin.img.uploaded': 'Imagen subida: pulsa Guardar para conservarla',
+    'admin.img.uploadFailed': '⚠ Error al subir: {err}',
+    'admin.img.imgHint': 'JPEG, PNG o WebP (se guarda en Home Assistant). Después dibuja los límites de las habitaciones en el modo Habitaciones y coloca los dispositivos.',
+    'admin.roomReset': 'Restablecer',
+    'admin.roomImgOnly': 'Los límites se editan en las vistas con imagen (TopView / 3D con imagen).',
+    'admin.roomNone': 'Esta habitación aún no tiene límite en esta imagen: Dibujar rectángulo.',
     'admin.autoPlaced': v => `${v.n} ${v.n === 1 ? 'dispositivo colocado' : 'dispositivos colocados'} automáticamente`,
     'admin.presetIcons': 'Iconos predefinidos',
     'admin.defaultIcon': 'Predeterminado (según el tipo de entidad)',
@@ -2268,6 +2373,32 @@ const DS_ICON_CHOICES = [
 /** Admin Panel gear icon (mdi:cog) */
 const DS_GEAR_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64z"/></svg>';
 
+/** Colour button on light cards (mdi:palette); SVG, not emoji, so it shows on old Android WebViews too (T4) */
+const DS_PALETTE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 12a1.5 1.5 0 0 1-1.5-1.5A1.5 1.5 0 0 1 17.5 9a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5m-3-4A1.5 1.5 0 0 1 13 6.5 1.5 1.5 0 0 1 14.5 5 1.5 1.5 0 0 1 16 6.5 1.5 1.5 0 0 1 14.5 8m-5 0A1.5 1.5 0 0 1 8 6.5 1.5 1.5 0 0 1 9.5 5 1.5 1.5 0 0 1 11 6.5 1.5 1.5 0 0 1 9.5 8m-3 4A1.5 1.5 0 0 1 5 10.5 1.5 1.5 0 0 1 6.5 9 1.5 1.5 0 0 1 8 10.5 1.5 1.5 0 0 1 6.5 12M12 3a9 9 0 0 0-9 9 9 9 0 0 0 9 9 1.5 1.5 0 0 0 1.5-1.5c0-.39-.15-.74-.39-1-.23-.27-.38-.62-.38-1a1.5 1.5 0 0 1 1.5-1.5H16a5 5 0 0 0 5-5c0-4.42-4.03-8-9-8z"/></svg>';
+
+/** Light colour modes that can show any colour (light.turn_on hs_color) */
+const DS_COLOR_MODES = ['hs', 'rgb', 'rgbw', 'rgbww', 'xy'];
+/** Preset colours of the colour popup: [hue, saturation] */
+const DS_LC_PRESETS = [[0, 100], [25, 100], [45, 100], [60, 100], [100, 100], [150, 100],
+  [180, 100], [205, 100], [235, 100], [270, 100], [300, 100], [330, 100]];
+/** Colour popup closes by itself after this long without interaction (ms) */
+const DS_LC_POPUP_MS = 60 * 1000;
+
+/** Hue/saturation (0–360, 0–100) → '#rrggbb' at full value (like HA's hs_color → rgb_color) */
+function dsHsHex(h, s) {
+  const f = n => { const k = (n + h / 60) % 6; return Math.round(255 * (1 - s / 100 * Math.max(0, Math.min(k, 4 - k, 1)))); };
+  return '#' + [f(5), f(3), f(1)].map(c => c.toString(16).padStart(2, '0')).join('');
+}
+
+/** Colour temperature (K) → approximate '#rrggbb' for the white tone swatches */
+function dsKelvinHex(k) {
+  const t = k / 100;
+  const r = t <= 66 ? 255 : 329.7 * Math.pow(t - 60, -0.1332);
+  const g = t <= 66 ? 99.47 * Math.log(t) - 161.12 : 288.12 * Math.pow(t - 60, -0.0755);
+  const b = t >= 66 ? 255 : t <= 19 ? 0 : 138.52 * Math.log(t - 10) - 305.04;
+  return '#' + [r, g, b].map(c => Math.max(0, Math.min(255, Math.round(c))).toString(16).padStart(2, '0')).join('');
+}
+
 /** Entity icon: domain + device_class */
 function dsEntityIcon(domain, dc) {
   const SENSOR = { temperature: '🌡️', humidity: '💧', battery: '🔋', power: '⚡', energy: '⚡', voltage: '⚡',
@@ -2528,7 +2659,7 @@ class DeepSpaceDashboard extends HTMLElement {
   constructor() {
     super();
     this._activeFloor = 0;       // selected floor index
-    this._activeView = 'card';   // 'card' | '2d' | '3d'
+    this._activeView = 'card';   // 'card' | 'top' | 'iso' (03.09)
     this._selectedArea = null;   // selected room ID in 3D/2D
     this._isoZoom = 1.0;         // 3D plan zoom factor
     this._zoomArea = null;       // plan views: room the plan is zoomed into (03.08)
@@ -2584,7 +2715,7 @@ class DeepSpaceDashboard extends HTMLElement {
       this._startFloorId = start.floor || null;   // resolved to an index once the HA floors are known (_render)
       let saved = null;
       try { saved = localStorage.getItem('ds-view'); } catch (e) { /* storage unavailable */ }
-      this._activeView = (DS_START_VIEWS.includes(start.view) && start.view) || saved || config.default_view || 'card';
+      this._activeView = dsViewId(start.view) || dsViewId(saved) || dsViewId(config.default_view) || 'card';
       this._selectedArea = null;
     }
     this._render();
@@ -3342,8 +3473,9 @@ class DeepSpaceDashboard extends HTMLElement {
    * The simulation / single-file build provides window.DS_ASSETS (embedded) or window.DS_ASSET_BASE; in HA /local/deep-space/.
    */
   _asset(path) {
+    if (window.DS_ASSETS?.[path]) return window.DS_ASSETS[path];
     if (!path || /^(https?:|data:|\/)/.test(path)) return path;
-    return window.DS_ASSETS?.[path] || ((this._config?.asset_base || window.DS_ASSET_BASE || '/local/deep-space/') + path);
+    return ((this._config?.asset_base || window.DS_ASSET_BASE || '/local/deep-space/') + path);
   }
 
   /**
@@ -3371,10 +3503,22 @@ class DeepSpaceDashboard extends HTMLElement {
       ${rooms}${labels}${devs}</svg>`;
   }
 
-  /** 3D+: the user's isometric render image (Requirement 1) */
-  _plan3DPlusHtml(floor) {
-    return this._renderImageHtml(floor, window.DS_LAYOUT?.floors?.[floor.id]?.render,
-      this._t('plan.3dplusTitle'), this._t('plan.3dplusEmpty'), '3dplus');
+  /**
+   * Room area polygons of a room on a picture (list of polygons, image pixels) or null:
+   * unsaved Admin draft → saved `admin.rooms.<area>.poly.<view>` → layout file `areas`.
+   */
+  _roomPolys(areaId, view, rd) {
+    const d = this._adminOpen ? this._adminRoomDraft?.[areaId] : null;
+    if (d && view in d) return d[view] || this._layoutPolys(areaId, rd);
+    const saved = this._config?.admin?.rooms?.[areaId]?.poly?.[view];
+    return Array.isArray(saved) && saved.length ? saved : this._layoutPolys(areaId, rd);
+  }
+
+  /** Room area of the layout file as a list of polygons, or null */
+  _layoutPolys(areaId, rd) {
+    const g = rd?.areas?.[areaId];
+    if (!Array.isArray(g) || !g.length) return null;
+    return Array.isArray(g[0][0]) ? g : [g];
   }
 
   /**
@@ -3387,8 +3531,8 @@ class DeepSpaceDashboard extends HTMLElement {
     const c = floor.color, sel = this._selectedAreaOf(floor);
     const byId = Object.fromEntries(floor.areas.map(a => [a.id, a]));
     const area = poly => Math.abs(poly.reduce((s, p, i) => { const q = poly[(i + 1) % poly.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
-    const rooms = Object.entries(rd.areas || {}).filter(([id]) => byId[id]).map(([id, g]) => {
-      const polys = Array.isArray(g[0][0]) ? g : [g];
+    // Room areas: Admin Panel boundary (03.11) → layout file
+    const rooms = floor.areas.map(a => [a.id, this._roomPolys(a.id, view, rd)]).filter(([, polys]) => polys).map(([id, polys]) => {
       const main = polys.reduce((a, b) => (area(b) > area(a) ? b : a));   // label + icons on the largest part
       return { area: byId[id], polys, poly: main };
     });
@@ -3412,7 +3556,8 @@ class DeepSpaceDashboard extends HTMLElement {
 
   // ── Device icons on the images (Requirement 10, A4) ──
   // One icon per device; only devices positioned in the Admin Panel are drawn.
-  // Position per view: '2d' = plan units (also used by the 3D vector/grid view), '3d' / '3dplus' = render pixels.
+  // Position per picture (see _planSources): 'top' / 'iso' = image pixels; '2d' = plan units (vector plan, also its
+  // isometric drawing); '3d' / '3dplus' = pixels of the older render3d / render images.
 
   /**
    * Device groups in a room (visible entities).
@@ -3665,9 +3810,7 @@ class DeepSpaceDashboard extends HTMLElement {
    * Each room: floor + two back walls (open-front "cutaway" view). Drawing order by x+y (back to front).
    */
   _plan3DHtml(floor) {
-    // Use the user's 3D render image if there is one; otherwise the vector/automatic isometric drawing
-    const r3 = window.DS_LAYOUT?.floors?.[floor.id]?.render3d;
-    if (r3) return this._renderImageHtml(floor, r3, this._t('plan.3dTitle'), '', '3d');
+    // Vector/automatic isometric drawing (floors without images, e.g. the public demo home)
     const vp = this._vecPlan(floor);
     if (vp) return this._plan3DVecHtml(floor, vp);
     const U = 30, H = 1.1;                       // 1 grid unit = 30 px; wall height 1.1 units
@@ -3794,9 +3937,152 @@ class DeepSpaceDashboard extends HTMLElement {
     requestAnimationFrame(step);
   }
 
-  /** View switcher: Card / 2D / 3D / 3D+ */
+  /** View buttons: Card / TopView / 3D (03.09) */
+  _viewList() {
+    return [['card', '▦ ' + this._t('view.card')], ['top', '▭ ' + this._t('view.top')], ['iso', '◈ ' + this._t('view.iso')]];
+  }
+
+  /**
+   * Picture of each plan view of a floor (03.10). `rd` = { src, w, h, areas } image, or null for the vector drawing;
+   * `key` = device icon position key of that picture (admin.devices.<key>.pos.<key>).
+   * TopView: layout `top` image → older `render3d` → vector 2D plan.
+   * 3D: layout `iso` image (unless it is the TopView image) → older `render` → the TopView image → vector isometric drawing.
+   */
+  _planSources(floor) {
+    const L = window.DS_LAYOUT?.floors?.[floor.id] || {};
+    let top = L.top ? { rd: L.top, key: 'top' } : L.render3d ? { rd: L.render3d, key: '3d' } : { rd: null, key: '2d' };
+    // The same picture for both views (e.g. one image of the ground floor) shares the TopView icon positions
+    let iso = L.iso && L.iso.src !== top.rd?.src ? { rd: L.iso, key: 'iso' } : L.render ? { rd: L.render, key: '3dplus' }
+      : top.rd ? top : { rd: null, key: '2d' };
+    // Images uploaded in the Admin Panel (admin.floors.<floor>.top / .iso) replace the picture but keep the
+    // icon position key and the room areas of the picture they replace (the admin re-draws them if needed)
+    const shared = iso === top;
+    const mk = (img, base) => ({ src: img.src, w: img.w, h: img.h, areas: base?.areas || {} });
+    const upTop = this._floorImage(floor.id, 'top'), upIso = this._floorImage(floor.id, 'iso');
+    if (upTop) top = { rd: mk(upTop, top.rd), key: top.rd ? top.key : 'top' };
+    if (upIso) iso = { rd: mk(upIso, shared ? null : iso.rd), key: !shared && iso.rd ? iso.key : 'iso' };
+    else if (shared || !iso.rd) iso = top.rd ? top : iso;
+    return { top, iso };
+  }
+
+  /** Uploaded image of a floor view ('top' / 'iso'): unsaved Admin draft → admin.floors → null (layout file) */
+  _floorImage(floorId, view) {
+    const d = this._adminOpen ? this._adminImgDraft?.[floorId] : null;
+    const img = d && view in d ? d[view] : this._config?.admin?.floors?.[floorId]?.[view];
+    return img?.src && img.w > 0 && img.h > 0 ? img : null;
+  }
+
+  /** Saved image entry of a floor view (for the draft comparison) */
+  _floorImageSaved(floorId, view) {
+    return this._config?.admin?.floors?.[floorId]?.[view] || null;
+  }
+
+  /**
+   * Admin Panel: uploads a floor image to Home Assistant (image_upload, /api/image/upload) and puts it in the draft.
+   * The picture is re-encoded in the browser (WebP → PNG/JPEG, which HA accepts) and limited to 4096 px / 10 MB.
+   */
+  async _adminUploadImage(floorId, view, file) {
+    if (!file || this._hass?.user?.is_admin !== true) return;
+    this._adminMsg = this._t('admin.img.uploading');
+    this._mountAdmin();
+    try {
+      const url = URL.createObjectURL(file);
+      const im = await new Promise((ok, bad) => {
+        const i = new Image(); i.onload = () => ok(i); i.onerror = () => bad(new Error('not an image')); i.src = url;
+      }).finally(() => URL.revokeObjectURL(url));
+      const k = Math.min(1, 4096 / Math.max(im.naturalWidth, im.naturalHeight));
+      const w = Math.round(im.naturalWidth * k), h = Math.round(im.naturalHeight * k);
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(im, 0, 0, w, h);
+      const enc = (type, q) => new Promise(ok => cv.toBlob(ok, type, q));
+      // JPEG stays JPEG; anything else becomes PNG (keeps transparency), JPEG if the PNG is too big
+      let blob = file.type === 'image/jpeg' ? await enc('image/jpeg', 0.9) : await enc('image/png');
+      if (!blob || blob.size > 9.5 * 1024 * 1024) blob = await enc('image/jpeg', 0.85);
+      if (!blob || blob.size > 10 * 1024 * 1024) throw new Error('> 10 MB');
+      const ext = blob.type === 'image/png' ? 'png' : 'jpg';
+      const fd = new FormData();
+      fd.append('file', blob, `deep-space-${floorId}-${view}.${ext}`);
+      const res = await this._hass.fetchWithAuth('/api/image/upload', { method: 'POST', body: fd });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const item = await res.json();
+      if (!item?.id) throw new Error('no id');
+      this._adminImgDraft = this._adminImgDraft || {};
+      this._adminImgDraft[floorId] = Object.assign({}, this._adminImgDraft[floorId],
+        { [view]: { src: `/api/image/serve/${item.id}/original`, w, h, id: item.id } });
+      this._adminRemember();
+      this._adminMsg = this._t('admin.img.uploaded');
+    } catch (e) {
+      this._adminMsg = this._t('admin.img.uploadFailed', { err: e?.message || e });
+      console.warn('DeepSpace: could not upload the floor image', e);
+    }
+    if (this._adminOpen) this._mountAdmin();
+  }
+
+  /** Admin Panel: "Images" bar of a floor tab: TopView and 3D picture with Upload / Replace / Default */
+  _adminImgBarHtml(floor) {
+    const { top, iso } = this._planSources(floor);
+    const L = window.DS_LAYOUT?.floors?.[floor.id] || {};
+    const slot = (view, label, rd) => {
+      const d = this._adminImgDraft?.[floor.id];
+      const dirty = !!d && view in d;
+      const custom = !!this._floorImage(floor.id, view);
+      // The view's own picture; 3D without its own picture shows the TopView one (dimmed)
+      const own = view === 'top' ? !!rd : !!rd && rd !== top.rd;
+      const thumb = rd ? `<img src="${dsEsc(this._asset(rd.src))}" alt="" class="${own ? '' : 'dim'}">` : `<span>${this._t('admin.img.imgNone')}</span>`;
+      const hasLayout = view === 'top' ? !!(L.top || L.render3d) : !!(L.iso || L.render);
+      return `<div class="adm-img ${dirty ? 'dirty' : ''}">
+        <span class="adm-cap">${label}</span>
+        <div class="adm-ith">${thumb}</div>
+        <button class="adm-bulk" data-imgup="${view}">${this._t(own ? 'admin.img.replace' : 'admin.img.upload')}</button>
+        ${custom || (dirty && hasLayout) ? `<button class="adm-bulk" data-imgreset="${view}" title="${this._t('admin.img.imgResetTip')}">${this._t('admin.img.imgReset')}</button>` : ''}
+      </div>`;
+    };
+    return `<div class="adm-imgs">
+      <span class="adm-cap">🖼 ${this._t('admin.img.images')}</span>
+      ${slot('top', '▭ ' + this._t('view.top'), top.rd)}
+      ${slot('iso', '◈ ' + this._t('view.iso'), iso.rd)}
+      <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" id="adm-imgfile" hidden>
+      <span class="adm-note">${this._t('admin.img.imgHint')}</span>
+    </div>`;
+  }
+
+  /** Binds the Images bar: Upload opens the file picker, Default removes the uploaded picture (draft) */
+  _bindAdminImgBar(el, floor, redraw) {
+    const input = el.querySelector('#adm-imgfile');
+    el.querySelectorAll('[data-imgup]').forEach(b => b.addEventListener('click', () => {
+      if (!input) return;
+      input.dataset.view = b.dataset.imgup;
+      input.value = '';
+      input.click();
+    }));
+    input?.addEventListener('change', () => this._adminUploadImage(floor.id, input.dataset.view, input.files?.[0]));
+    el.querySelectorAll('[data-imgreset]').forEach(b => b.addEventListener('click', () => {
+      const view = b.dataset.imgreset;
+      const d = this._adminImgDraft = this._adminImgDraft || {};
+      d[floor.id] = Object.assign({}, d[floor.id]);
+      // Back to the saved state clears the draft entry; otherwise null = remove the saved upload
+      if (this._floorImageSaved(floor.id, view)) d[floor.id][view] = null; else delete d[floor.id][view];
+      if (!Object.keys(d[floor.id]).length) delete d[floor.id];
+      redraw();
+    }));
+  }
+
+  /** TopView: the floor's top-down image, otherwise the 2D vector plan */
+  _planTopHtml(floor) {
+    const { top } = this._planSources(floor);
+    return top.rd ? this._renderImageHtml(floor, top.rd, this._t('view.top'), '', top.key) : this._plan2DHtml(floor);
+  }
+
+  /** 3D: the floor's isometric image (or its top-down image), otherwise the isometric vector drawing */
+  _planIsoHtml(floor) {
+    const { iso } = this._planSources(floor);
+    return iso.rd ? this._renderImageHtml(floor, iso.rd, this._t('view.iso'), '', iso.key) : this._plan3DHtml(floor);
+  }
+
+  /** View switcher: Card / TopView / 3D */
   _viewSwitcherHtml() {
-    const V = [['card', '▦ Card'], ['2d', '▭ 2D'], ['3d', '◇ 3D'], ['3dplus', '◈ 3D+']];
+    const V = this._viewList();
     return `<div class="vsw">${V.map(([id, label]) =>
       `<button data-view="${id}" class="${this._activeView === id ? 'act' : ''}">${label}</button>`).join('')}</div>`;
   }
@@ -3810,6 +4096,150 @@ class DeepSpaceDashboard extends HTMLElement {
     const modes = a.supported_color_modes;
     if (Array.isArray(modes)) return modes.some(m => m !== 'onoff');
     return a.brightness != null;
+  }
+
+  /** Light that can show any colour (not only white tones): gets the colour button on its card */
+  _isColorLight(eid) {
+    if (!eid.startsWith('light.')) return false;
+    const modes = this._hass.states[eid]?.attributes?.supported_color_modes;
+    return Array.isArray(modes) && modes.some(m => DS_COLOR_MODES.includes(m));
+  }
+
+  // ── Colour popup of a light (work package 07, request 1) ──
+  // Opened by the palette button on a colour light's card: preset colours, a hue bar, white tones
+  // (if the light supports colour temperature) and a searchable effect list (if it has effects).
+  // A tap applies at once. Like the internet popup it survives re-renders (only its marks are refreshed,
+  // so the search text keeps its focus) and closes itself after DS_LC_POPUP_MS without interaction.
+
+  /** Opens the colour popup of a light */
+  _lcOpen(eid) {
+    this._lcClose();
+    const st = this._hass.states[eid];
+    if (!st) return;
+    const a = st.attributes || {};
+    const modes = a.supported_color_modes || [];
+    const name = this._entName(eid);
+    // White tones: 5 steps from warm (min K) to cold (max K)
+    let whites = '';
+    if (modes.includes('color_temp')) {
+      const lo = a.min_color_temp_kelvin || 2000, hi = a.max_color_temp_kelvin || 6500;
+      whites = `<div class="np-lbl">${this._t('lc.whites')}</div><div class="lc-row">${[0, 1, 2, 3, 4].map(i => {
+        const k = Math.round((lo + (hi - lo) * i / 4) / 100) * 100;
+        return `<button class="lc-sw lc-k" data-k="${k}" title="${k} K" style="background:${dsKelvinHex(k)}"></button>`;
+      }).join('')}</div>`;
+    }
+    const fx = Array.isArray(a.effect_list) && a.effect_list.length
+      ? `<div class="np-lbl">${this._t('lc.effects')}</div>
+        <input class="lc-q" type="search" placeholder="${dsEsc(this._t('lc.search'))}" autocomplete="off">
+        <div class="lc-fx"></div>` : '';
+    const tmp = document.createElement('div');
+    tmp.innerHTML = `<div id="lc-overlay" class="np-ov" lang="${this._lang()}"><div class="np-box lc-box">
+        <div class="np-top">
+          <div class="lc-hd"><span class="lc-cur"></span><div><div class="np-title">${dsEsc(name)}</div><div class="np-sub lc-st"></div></div></div>
+          <div class="np-x" id="lc-close">✕</div>
+        </div>
+        <div class="np-lbl">${this._t('lc.colors')}</div>
+        <div class="lc-row lc-pre">${DS_LC_PRESETS.map(([h, s]) =>
+          `<button class="lc-sw lc-hs" data-h="${h}" data-s="${s}" style="background:${dsHsHex(h, s)}"></button>`).join('')}</div>
+        <div class="np-lbl">${this._t('lc.hue')}</div>
+        <div class="lc-hue"><span class="lc-knob"></span></div>
+        ${whites}${fx}
+      </div></div>`;
+    const ov = tmp.firstElementChild;
+    this.shadowRoot.appendChild(ov);
+    this._lcEl = ov;
+    this._lcEid = eid;
+
+    const call = data => this._hass.callService('light', 'turn_on', Object.assign({ entity_id: eid }, data));
+    const arm = () => {
+      clearTimeout(this._lcTimer);
+      this._lcTimer = setTimeout(() => this._lcClose(), DS_LC_POPUP_MS);
+    };
+    arm();
+    ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(ev => ov.addEventListener(ev, arm, { passive: true }));
+    ov.addEventListener('click', e => { if (e.target === ov || e.target.id === 'lc-close') this._lcClose(); });
+    ov.querySelectorAll('.lc-hs').forEach(b => b.addEventListener('click', () => call({ hs_color: [+b.dataset.h, +b.dataset.s] })));
+    ov.querySelectorAll('.lc-k').forEach(b => b.addEventListener('click', () => call({ color_temp_kelvin: +b.dataset.k })));
+
+    // Hue bar: drag shows the colour, release applies it
+    const bar = ov.querySelector('.lc-hue'), knob = bar.querySelector('.lc-knob');
+    const hueAt = ev => {
+      const r = bar.getBoundingClientRect();
+      return Math.max(0, Math.min(359, Math.round((ev.clientX - r.left) / r.width * 360)));
+    };
+    let hue = null;
+    const move = ev => {
+      hue = hueAt(ev);
+      knob.style.left = (hue / 360 * 100) + '%';
+      knob.style.background = dsHsHex(hue, 100);
+      knob.style.display = 'block';
+    };
+    bar.addEventListener('pointerdown', ev => { this._lcDragging = true; bar.setPointerCapture(ev.pointerId); move(ev); bar.onpointermove = move; });
+    bar.addEventListener('pointerup', () => {
+      bar.onpointermove = null;
+      this._lcDragging = false;
+      if (hue != null) call({ hs_color: [hue, 100] });
+      hue = null;
+    });
+
+    // Effects: filtered by the search text, tap applies
+    const q = ov.querySelector('.lc-q');
+    if (q) {
+      this._lcFx();
+      q.addEventListener('input', () => this._lcFx());
+      ov.querySelector('.lc-fx').addEventListener('click', e => {
+        const b = e.target.closest('.lc-e');
+        if (b) call({ effect: b.dataset.fx });
+      });
+    }
+    this._lcRefresh();
+  }
+
+  /** Fills the effect list (search text filter, current effect marked) */
+  _lcFx() {
+    const box = this._lcEl?.querySelector('.lc-fx');
+    if (!box) return;
+    const a = this._hass.states[this._lcEid]?.attributes || {};
+    const q = (this._lcEl.querySelector('.lc-q')?.value || '').trim().toLocaleLowerCase(this._locale());
+    const list = (a.effect_list || []).filter(e => !q || String(e).toLocaleLowerCase(this._locale()).includes(q));
+    box.innerHTML = list.length
+      ? list.map(e => `<button class="lc-e ${e === a.effect ? 'sel' : ''}" data-fx="${dsEsc(e)}">${dsEsc(e)}</button>`).join('')
+      : `<div class="lc-none">${this._t('lc.noMatch')}</div>`;
+  }
+
+  /** Updates the open popup from the current state (header colour, status, marks); keeps the search text */
+  _lcRefresh() {
+    const ov = this._lcEl;
+    if (!ov?.isConnected) return;
+    const st = this._hass.states[this._lcEid];
+    if (!st || st.state === 'unavailable') { this._lcClose(); return; }
+    const a = st.attributes || {}, on = st.state === 'on';
+    const rgb = on && Array.isArray(a.rgb_color)
+      ? '#' + a.rgb_color.map(c => Math.max(0, Math.min(255, c | 0)).toString(16).padStart(2, '0')).join('') : null;
+    const cur = ov.querySelector('.lc-cur');
+    cur.style.background = rgb || 'transparent';
+    cur.classList.toggle('off', !rgb);
+    ov.querySelector('.lc-st').textContent = this._entStatus(this._lcEid) + (on && a.effect ? ` · ${a.effect}` : '');
+    const hs = a.color_mode !== 'color_temp' && !a.effect && Array.isArray(a.hs_color) ? a.hs_color : null;
+    ov.querySelectorAll('.lc-hs').forEach(b => b.classList.toggle('sel', on && !!hs
+      && Math.abs(+b.dataset.h - hs[0]) < 3 && Math.abs(+b.dataset.s - hs[1]) < 5));
+    ov.querySelectorAll('.lc-k').forEach(b => b.classList.toggle('sel', on && a.color_mode === 'color_temp' && !a.effect
+      && Math.abs(+b.dataset.k - (a.color_temp_kelvin || 0)) < 60));
+    const knob = ov.querySelector('.lc-knob');
+    if (on && hs && !this._lcDragging) {
+      knob.style.left = (hs[0] / 360 * 100) + '%';
+      knob.style.background = dsHsHex(hs[0], 100);
+      knob.style.display = 'block';
+    } else if (!this._lcDragging) knob.style.display = 'none';
+    ov.querySelectorAll('.lc-e').forEach(b => b.classList.toggle('sel', on && b.dataset.fx === a.effect));
+  }
+
+  _lcClose() {
+    clearTimeout(this._lcTimer);
+    this._lcEl?.remove();
+    this._lcEl = null;
+    this._lcEid = null;
+    if (this._renderPending) { this._renderPending = false; this._render(); }
   }
 
   /** Mushroom card for on/off ("Kitchen LED") and dimmable ("Bar Lights") devices */
@@ -3828,6 +4258,8 @@ class DeepSpaceDashboard extends HTMLElement {
       <div class="mc-r">
         <div class="mi">${dsEntityIcon(dom, a.device_class)}</div>
         <div class="mt"><div class="mn1">${dsEsc(this._entName(eid, areaName))}</div><div class="ms1">${dsEsc(status)}</div></div>
+        ${this._isColorLight(eid) && !unav ? `<button class="mcol ${rgb ? 'set' : ''}" data-entity="${eid}" title="${dsEsc(this._t('lc.open'))}"
+          style="--sw:${rgb || 'transparent'};--sw45:${rgb ? dsAlpha(rgb, .45) : 'transparent'}">${DS_PALETTE_SVG}</button>` : ''}
       </div>
       ${dim ? `<div class="mbar" data-entity="${eid}"><div class="mfill" style="width:${pct}%"></div></div>` : ''}
     </div>`;
@@ -4267,6 +4699,8 @@ class DeepSpaceDashboard extends HTMLElement {
     if (this._shopPopupEl?.isConnected) { this._renderPending = true; this._shopRefresh(); return; }
     // The internet popup (03.07) likewise: refresh only its body, full render on close
     if (this._netPopupEl?.isConnected) { this._renderPending = true; this._netRefresh(); return; }
+    // The light colour popup (07) likewise: its search text keeps focus; full render on close
+    if (this._lcEl?.isConnected) { this._renderPending = true; this._lcRefresh(); return; }
     // Correct hyphenation and text-transform (e.g. Turkish dotted İ) for the active language
     this.lang = this._lang();
 
@@ -4319,9 +4753,8 @@ class DeepSpaceDashboard extends HTMLElement {
     if (planView) {
       this._ensureLayout();
       this._planSelId = this._selectedAreaOf(af)?.id;   // sensor pills only in this room (A5)
-      if (this._activeView === '2d') planHtml = this._plan2DHtml(af);
-      else if (this._activeView === '3d') planHtml = this._plan3DHtml(af);
-      else planHtml = this._plan3DPlusHtml(af);
+      if (this._activeView === 'top') planHtml = this._planTopHtml(af);
+      else planHtml = this._planIsoHtml(af);
     }
 
     let roomsHtml = '';
@@ -4887,7 +5320,24 @@ class DeepSpaceDashboard extends HTMLElement {
       .adm-pv { height: min(58vh, 560px); flex-shrink: 0; border-radius: calc(12px * var(--ds-radius-k)); background: rgba(var(--ds-shade-rgb),.25); border: 1px solid rgba(var(--ds-fg-rgb),.08); overflow: hidden; }
       .adm-pv.picking { outline: 2px dashed rgb(var(--ds-warn-rgb)); cursor: crosshair; }
       .adm-pv .dev { cursor: grab; touch-action: none; }
+      .adm-pv.room-mode .dev, .adm-pv.room-mode .sens { pointer-events: none; opacity: .35; }
+      .adm-pv .redit .rp { fill: rgba(var(--ds-accent-rgb, 99,102,241),.18); stroke: rgb(var(--ds-accent-rgb, 99,102,241)); pointer-events: none; }
+      .adm-pv .redit .rv { fill: #fff; stroke: rgb(var(--ds-accent-rgb, 99,102,241)); stroke-width: 3; cursor: grab; touch-action: none; vector-effect: non-scaling-stroke; }
+      .adm-pv .redit .rv.sel { fill: rgb(var(--ds-warn-rgb, 245,158,11)); }
+      .adm-pv .redit .rm { cursor: copy; }
+      .adm-pv .redit .rm circle { fill: rgba(var(--ds-shade-rgb),.7); stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
+      .adm-pv .redit .rm path { stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
+      .adm-sel button[disabled] { opacity: .4; cursor: default; }
       .adm-note { font-size: 10px; color: rgba(var(--ds-fg-rgb),.45); }
+      .adm-imgs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 6px 8px; margin-bottom: 6px;
+        border: 1px solid rgba(var(--ds-fg-rgb),.12); border-radius: 10px; background: rgba(var(--ds-fg-rgb),.03); }
+      .adm-imgs > .adm-note { flex-basis: 100%; }
+      .adm-img { display: flex; align-items: center; gap: 6px; }
+      .adm-img.dirty .adm-ith { outline: 2px solid #f59e0b; }
+      .adm-ith { width: 56px; height: 38px; border-radius: 6px; overflow: hidden; display: flex; align-items: center;
+        justify-content: center; background: rgba(var(--ds-fg-rgb),.06); font-size: 9px; text-align: center; }
+      .adm-ith img { width: 100%; height: 100%; object-fit: contain; }
+      .adm-ith img.dim { opacity: .35; }
       .adm-muted { font-size: 10px; color: rgba(var(--ds-fg-rgb),.35); }
       .adm-unp { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
       .adm-unp .adm-cap { width: 100%; margin: 0; }
@@ -5083,6 +5533,34 @@ class DeepSpaceDashboard extends HTMLElement {
       .mc:hover { background: rgba(var(--ds-tile-hover-rgb),.65); }
       .mc.unav { opacity: .4; }
       .mc.clim { grid-column: 1 / -1; }
+      /* Colour button of a colour light (07): ring in the current colour, palette glyph */
+      .mcol { flex-shrink: 0; width: 28px; height: 28px; padding: 5px; border-radius: 50%; cursor: pointer;
+        color: rgba(var(--ds-fg-rgb),.75); background: rgba(var(--ds-fg-rgb),.07); border: 2px solid rgba(var(--ds-fg-rgb),.18); }
+      .mcol.set { background: var(--sw45); border-color: var(--sw); color: rgb(var(--ds-fg-rgb)); }
+      .mcol svg { width: 100%; height: 100%; display: block; }
+      /* Colour popup (07): uses the .np-* popup frame of the internet popup */
+      .lc-box { width: 440px; }
+      .lc-hd { display: flex; align-items: center; gap: 10px; min-width: 0; }
+      .lc-cur { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; border: 2px solid rgba(var(--ds-fg-rgb),.3); }
+      .lc-cur.off { background: rgba(var(--ds-fg-rgb),.06); }
+      .lc-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 14px; }
+      .lc-row:not(.lc-pre) { grid-template-columns: repeat(5, 1fr); }
+      .lc-sw { height: 38px; border-radius: calc(12px * var(--ds-radius-k)); cursor: pointer; padding: 0;
+        border: 2px solid rgba(var(--ds-fg-rgb),.12); }
+      .lc-sw.sel { border-color: rgb(var(--ds-fg-rgb)); box-shadow: 0 0 0 2px rgba(var(--ds-shade-rgb),.6) inset; }
+      .lc-hue { position: relative; height: 34px; border-radius: calc(12px * var(--ds-radius-k)); margin-bottom: 14px; touch-action: none; cursor: pointer;
+        background: linear-gradient(90deg,#f00,#ff0 16.7%,#0f0 33.3%,#0ff 50%,#00f 66.7%,#f0f 83.3%,#f00); }
+      .lc-knob { display: none; position: absolute; top: -3px; bottom: -3px; width: 14px; margin-left: -7px; border-radius: 7px;
+        border: 3px solid rgb(var(--ds-fg-rgb)); box-shadow: 0 0 4px rgba(var(--ds-shade-rgb),.8); pointer-events: none; }
+      .lc-q { width: 100%; box-sizing: border-box; font: inherit; font-size: 12px; padding: 8px 12px; margin-bottom: 8px;
+        color: rgb(var(--ds-fg-rgb)); background: rgba(var(--ds-fg-rgb),.06); border: 1px solid rgba(var(--ds-fg-rgb),.15);
+        border-radius: calc(10px * var(--ds-radius-k)); outline: none; }
+      .lc-fx { display: flex; flex-wrap: wrap; gap: 6px; max-height: 150px; overflow-y: auto; scrollbar-width: none; }
+      .lc-fx::-webkit-scrollbar { display: none; }
+      .lc-e { font: inherit; font-size: 11px; padding: 6px 10px; cursor: pointer; color: rgba(var(--ds-fg-rgb),.85);
+        background: rgba(var(--ds-fg-rgb),.06); border: 1px solid rgba(var(--ds-fg-rgb),.1); border-radius: calc(14px * var(--ds-radius-k)); }
+      .lc-e.sel { background: rgba(var(--ds-accent-rgb),.3); border-color: rgb(var(--ds-accent-rgb)); color: rgb(var(--ds-fg-rgb)); }
+      .lc-none { font-size: 11px; color: rgba(var(--ds-fg-rgb),.4); padding: 4px 2px; }
       /* Device card: several visible entities of one device (Admin Panel choice) */
       .dcard { grid-column: 1 / -1; border-radius: calc(12px * var(--ds-radius-k)); padding: 8px; background: rgba(var(--ds-tile-rgb),.35);
         border: 1px solid rgba(var(--ds-fg-rgb),.08); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -5321,6 +5799,10 @@ class DeepSpaceDashboard extends HTMLElement {
         if (el.dataset.action === 'toggle') this._toggle(el.dataset.entity);
         else this._moreInfo(el.dataset.entity);
       })
+    );
+    // Colour button of a colour light: opens the colour popup (does not toggle the card)
+    sr.querySelectorAll('.mcol').forEach(btn =>
+      btn.addEventListener('click', ev => { ev.stopPropagation(); this._lcOpen(btn.dataset.entity); })
     );
     // Brightness bar: tap/drag → on release light.turn_on brightness_pct (0 → off)
     sr.querySelectorAll('.mbar').forEach(bar => {
@@ -5641,7 +6123,7 @@ class DeepSpaceDashboard extends HTMLElement {
           <div class="mm">
             <div class="mm-tb">${fixed(this._t('mm.time'))}${fixed(this._t('mm.floors'))}${fixed(this._t('mm.persons'))}</div>
             <div class="mm-sb">${DS_SLOTS.sb.map(s => slotBox('sb', s)).join('')}</div>
-            <div class="mm-mn">${fixed('Card / 2D / 3D / 3D+')}${fixed(this._t('mm.room'))}</div>
+            <div class="mm-mn">${fixed(this._viewList().map(v => this._t('view.' + v[0])).join(' / '))}${fixed(this._t('mm.room'))}</div>
             <div class="mm-bb">${DS_SLOTS.bb.map(s => slotBox('bb', s)).join('')}${fixed('K')}${fixed('⚙')}</div>
           </div>
           <div class="mm-leg"><span class="mm-box">${this._t('mm.existing')}</span><span class="mm-box mm-ph">${this._t('mm.placeholder')}</span></div>
@@ -6217,6 +6699,8 @@ class DeepSpaceDashboard extends HTMLElement {
     this._adminOpen = true;
     this._adminDraft = this._adminDraft || {};
     this._adminDevDraft = this._adminDevDraft || {};
+    this._adminRoomDraft = this._adminRoomDraft || {};
+    this._adminImgDraft = this._adminImgDraft || {};
     this._adminRemember();
     this._mountAdmin();
   }
@@ -6224,6 +6708,8 @@ class DeepSpaceDashboard extends HTMLElement {
   /** Number of unsaved changes (entity visibility + device icon/position + language + start floor/view + changed card slots) */
   _adminDirty() {
     return Object.keys(this._adminDraft || {}).length + Object.keys(this._adminDevDraft || {}).length
+      + Object.keys(this._adminRoomDraft || {}).length
+      + Object.values(this._adminImgDraft || {}).reduce((n, d) => n + Object.keys(d).length, 0)
       + (this._adminLangDraft !== undefined ? 1 : 0) + (this._adminStartDraft !== undefined ? 1 : 0)
       + this._layoutDiff().length
       + Object.keys(this._adminCardsDraft || {}).length;
@@ -6235,6 +6721,9 @@ class DeepSpaceDashboard extends HTMLElement {
     this._adminOpen = false;
     this._adminDraft = {};
     this._adminDevDraft = {};
+    this._adminRoomDraft = {};
+    this._adminImgDraft = {};
+    this._adminRoomVtx = null;
     this._adminLangDraft = undefined;
     this._adminStartDraft = undefined;
     this._adminLayoutDraft = undefined;
@@ -6255,13 +6744,14 @@ class DeepSpaceDashboard extends HTMLElement {
    * a save (or the page is reloaded), the panel reopens on the same tab/room.
    */
   _adminRemember(draft = this._adminDraft, devDraft = this._adminDevDraft, langDraft = this._adminLangDraft,
-    layoutDraft = this._adminLayoutDraft, startDraft = this._adminStartDraft) {
+    layoutDraft = this._adminLayoutDraft, startDraft = this._adminStartDraft, roomDraft = this._adminRoomDraft,
+    imgDraft = this._adminImgDraft) {
     try {
       sessionStorage.setItem('ds-admin', JSON.stringify({
         tab: this._adminTab, area: this._adminArea || null, view: this._adminView || '2d', sel: this._adminSelDev || null,
         draft: draft || {}, devDraft: devDraft || {}, langDraft: langDraft ?? null,
         layoutDraft: layoutDraft ?? null, startDraft: startDraft ?? null, cardSel: this._adminCardSel || null,
-        cardsDraft: this._adminCardsDraft || {},
+        cardsDraft: this._adminCardsDraft || {}, roomDraft: roomDraft || {}, imgDraft: imgDraft || {}, mode: this._adminMode || 'dev',
       }));
     } catch (e) { /* storage unavailable */ }
   }
@@ -6282,6 +6772,9 @@ class DeepSpaceDashboard extends HTMLElement {
     this._adminStartDraft = s.startDraft ?? undefined;
     this._adminCardSel = s.cardSel || null;
     this._adminCardsDraft = s.cardsDraft || {};
+    this._adminRoomDraft = s.roomDraft || {};
+    this._adminImgDraft = s.imgDraft || {};
+    this._adminMode = s.mode || 'dev';
     this._adminOpen = true;
   }
 
@@ -6339,6 +6832,30 @@ class DeepSpaceDashboard extends HTMLElement {
       }
       if (Object.keys(cur).length) admin.devices[key] = cur; else delete admin.devices[key];
     }
+    // Room boundaries per picture (admin.rooms.<area>.poly.<view>); null = back to the layout file (03.11)
+    const roomDraft = this._adminRoomDraft || {};
+    if (Object.keys(roomDraft).length) {
+      admin.rooms = Object.assign({}, admin.rooms);
+      for (const [id, views] of Object.entries(roomDraft)) {
+        const cur = Object.assign({}, admin.rooms[id]);
+        cur.poly = Object.assign({}, cur.poly);
+        for (const [v, polys] of Object.entries(views)) { if (polys) cur.poly[v] = polys; else delete cur.poly[v]; }
+        if (!Object.keys(cur.poly).length) delete cur.poly;
+        if (Object.keys(cur).length) admin.rooms[id] = cur; else delete admin.rooms[id];
+      }
+      if (!Object.keys(admin.rooms).length) delete admin.rooms;
+    }
+    // Floor images uploaded to HA (admin.floors.<floor>.top / .iso); null = back to the layout file
+    const imgDraft = this._adminImgDraft || {};
+    if (Object.keys(imgDraft).length) {
+      admin.floors = Object.assign({}, admin.floors);
+      for (const [fid, views] of Object.entries(imgDraft)) {
+        const cur = Object.assign({}, admin.floors[fid]);
+        for (const [v, img] of Object.entries(views)) { if (img) cur[v] = img; else delete cur[v]; }
+        if (Object.keys(cur).length) admin.floors[fid] = cur; else delete admin.floors[fid];
+      }
+      if (!Object.keys(admin.floors).length) delete admin.floors;
+    }
     // UI language: 'auto' (or unset) = follow the HA user language
     const lang = this._adminLangDraft;
     if (lang !== undefined) { if (DS_LANGS[lang]) admin.language = lang; else delete admin.language; }
@@ -6366,13 +6883,17 @@ class DeepSpaceDashboard extends HTMLElement {
     this._adminMsg = this._t('admin.saving');
     this._mountAdmin();
     // If the card is re-created after the save, the old draft must not come back
-    this._adminRemember({}, {}, null, null, null);
+    this._adminRemember({}, {}, null, null, null, {}, {});
     try {
       await this._adminSave(admin);
       this._adminDraft = {};
       this._adminDevDraft = {};
-      // Keep the saved language / layout active until HA hands the card its new config
-      if (lang !== undefined || start !== undefined || layoutDraft !== undefined || Object.keys(cardsDraft).length) {
+      this._adminRoomDraft = {};
+      this._adminImgDraft = {};
+      this._adminRoomVtx = null;
+      // Keep the saved language / layout / room boundaries active until HA hands the card its new config
+      if (lang !== undefined || start !== undefined || layoutDraft !== undefined || Object.keys(cardsDraft).length
+        || Object.keys(roomDraft).length || Object.keys(imgDraft).length) {
         this._config = Object.assign({}, this._config, { admin });
       }
       this._adminCardsDraft = {};
@@ -6441,10 +6962,13 @@ class DeepSpaceDashboard extends HTMLElement {
     </div>`;
   }
 
-  /** Plan views available on this floor: 2D always; 3D and 3D+ only with a render image */
+  /**
+   * Plan views of the editor, as on the dashboard: TopView and 3D. The ids are the icon position keys of the drawn
+   * picture (see _planSources); 3D gets no tab of its own when it shows the TopView picture or the vector drawing.
+   */
   _adminViews(floor) {
-    const L = window.DS_LAYOUT?.floors?.[floor.id] || {};
-    return [['2d', '▭ 2D'], ...(L.render3d ? [['3d', '◇ 3D']] : []), ...(L.render ? [['3dplus', '◈ 3D+']] : [])];
+    const { top, iso } = this._planSources(floor);
+    return [[top.key, '▭ ' + this._t('view.top')], ...(iso.rd && iso.key !== top.key ? [[iso.key, '◈ ' + this._t('view.iso')]] : [])];
   }
 
   /** Draws the plan for the editor (main renderers in edit mode; selected room = room selected in the panel) */
@@ -6454,7 +6978,9 @@ class DeepSpaceDashboard extends HTMLElement {
     this._planSelId = this._adminArea;
     this._planEdit = true;
     try {
-      return view === '2d' ? this._plan2DHtml(floor) : view === '3d' ? this._plan3DHtml(floor) : this._plan3DPlusHtml(floor);
+      const { top, iso } = this._planSources(floor);
+      const src = [top, iso].find(x => x.rd && x.key === view);
+      return src ? this._renderImageHtml(floor, src.rd, '', '', src.key) : this._plan2DHtml(floor);
     } finally {
       this._selectedArea = prev;
       this._planSelId = prevSel;
@@ -6467,21 +6993,27 @@ class DeepSpaceDashboard extends HTMLElement {
     this._ensureLayout();
     if (!window.DS_LAYOUT) return `<div class="adm-plan"><div class="soon">${this._t('admin.layoutLoading')}</div></div>`;
     const views = this._adminViews(floor);
-    if (!views.some(([v]) => v === this._adminView)) this._adminView = '2d';
+    if (!views.some(([v]) => v === this._adminView)) this._adminView = views[0][0];
     const view = this._adminView;
     const svg = this._adminPlanSvg(floor, view);
     const unplaced = this._devGroups(area).filter(g => !this._devCfg(g.key).pos?.[view]);
     const sel = this._adminSelDev;
     const selPos = sel ? this._devCfg(sel).pos?.[view] : null;
     const noImg = view === '2d' && !window.DS_LAYOUT?.floors?.[floor.id];
+    const rooms = this._adminMode === 'room';
+    const modeSw = `<div class="vsw">${[['dev', this._t('admin.modeDevices')], ['room', this._t('admin.modeRooms')]].map(([m, l]) =>
+      `<button class="adm-mode ${(rooms ? 'room' : 'dev') === m ? 'act' : ''}" data-mode="${m}">${l}</button>`).join('')}</div>`;
+    if (rooms) return this._adminRoomEdHtml(floor, area, view, views, svg, modeSw);
     return `<div class="adm-plan">
+      ${this._adminImgBarHtml(floor)}
       <div class="adm-pt">
         <span class="adm-cap">${this._t('admin.plan')}</span>
         <div class="vsw">${views.map(([v, l]) => `<button class="adm-view ${v === view ? 'act' : ''}" data-view="${v}">${l}</button>`).join('')}</div>
+        ${modeSw}
         <button class="adm-bulk" id="adm-auto" title="${this._t('admin.autoPlaceTip')}">${this._t('admin.autoPlace')}</button>
       </div>
       ${noImg ? `<div class="adm-note">${this._t('admin.noImage')}</div>` : ''}
-      ${view === '3d' || view === '3dplus' ? '' : `<div class="adm-note">${this._t('admin.pos2dNote')}</div>`}
+      ${view === '2d' ? `<div class="adm-note">${this._t('admin.pos2dNote')}</div>` : ''}
       <div class="adm-pv ${this._adminPick ? 'picking' : ''}">${svg}</div>
       <div class="adm-unp">
         <span class="adm-cap">${this._t('admin.unplaced', { area: dsEsc(area.name) })}</span>
@@ -6496,6 +7028,56 @@ class DeepSpaceDashboard extends HTMLElement {
         <label>Y <input type="number" class="adm-xy" data-i="1" step="any" value="${selPos[1]}"></label>
         <button class="adm-bulk adm-icon" data-key="${dsEsc(sel)}">${this._t('admin.icon')}</button>
         <button class="adm-bulk" id="adm-unplace">${this._t('admin.unplace')}</button>
+      </div>` : ''}
+    </div>`;
+  }
+
+  /** Picture (layout image) drawn in an editor view, or null for the vector plan */
+  _adminViewImage(floor, view) {
+    const { top, iso } = this._planSources(floor);
+    return [top, iso].find(x => x.rd && x.key === view)?.rd || null;
+  }
+
+  /**
+   * PLAN column in "Room boundary" mode (03.11): the selected room's polygons with corner handles (drag),
+   * + handles on the edges (add a corner), Delete corner / Draw rectangle / Reset.
+   */
+  _adminRoomEdHtml(floor, area, view, views, svg, modeSw) {
+    const rd = this._adminViewImage(floor, view);
+    const polys = rd ? this._roomPolys(area.id, view, rd) : null;
+    let overlay = '';
+    if (rd && polys) {
+      const r = Math.max(6, Math.round(Math.max(rd.w, rd.h) / 45)), sel = this._adminRoomVtx;   // finger-sized handles
+      overlay = '<g class="redit">' + polys.map((poly, pi) => {
+        const pts = poly.map(p => p.join(',')).join(' ');
+        const mids = poly.map((p, vi) => {
+          const q = poly[(vi + 1) % poly.length];
+          return `<g class="rm" data-pi="${pi}" data-vi="${vi}"><circle cx="${(p[0] + q[0]) / 2}" cy="${(p[1] + q[1]) / 2}" r="${r * 0.8}"/>
+            <path d="M${(p[0] + q[0]) / 2 - r * 0.45} ${(p[1] + q[1]) / 2}h${r * 0.9}M${(p[0] + q[0]) / 2} ${(p[1] + q[1]) / 2 - r * 0.45}v${r * 0.9}"/></g>`;
+        }).join('');
+        const verts = poly.map((p, vi) => `<circle class="rv ${sel && sel[0] === pi && sel[1] === vi ? 'sel' : ''}" data-pi="${pi}" data-vi="${vi}"
+          cx="${p[0]}" cy="${p[1]}" r="${r}"/>`).join('');
+        return `<polygon class="rp" data-pi="${pi}" points="${pts}" stroke-width="${Math.max(2, r / 3)}"/>${mids}${verts}`;
+      }).join('') + '</g>';
+    }
+    const i = svg.lastIndexOf('</svg>');
+    const plan = overlay && i > 0 ? svg.slice(0, i) + overlay + svg.slice(i) : svg;
+    const canDel = this._adminRoomVtx && polys?.[this._adminRoomVtx[0]]?.length > 3;
+    const custom = !!(this._adminRoomDraft?.[area.id]?.[view] || this._config?.admin?.rooms?.[area.id]?.poly?.[view]);
+    return `<div class="adm-plan">
+      ${this._adminImgBarHtml(floor)}
+      <div class="adm-pt">
+        <span class="adm-cap">${this._t('admin.plan')}</span>
+        <div class="vsw">${views.map(([v, l]) => `<button class="adm-view ${v === view ? 'act' : ''}" data-view="${v}">${l}</button>`).join('')}</div>
+        ${modeSw}
+      </div>
+      <div class="adm-note">${rd ? (polys ? this._t('admin.roomHint') : this._t('admin.roomNone')) : this._t('admin.roomImgOnly')}</div>
+      <div class="adm-pv room-mode">${plan}</div>
+      ${rd ? `<div class="adm-sel">
+        <b>${dsEsc(area.name)}</b>
+        <button class="adm-bulk" id="adm-rdel" ${canDel ? '' : 'disabled'}>${this._t('admin.roomDelPt')}</button>
+        <button class="adm-bulk" id="adm-rnew">${this._t('admin.roomCreate')}</button>
+        <button class="adm-bulk" id="adm-rreset" ${custom ? '' : 'disabled'}>${this._t('admin.roomReset')}</button>
       </div>` : ''}
     </div>`;
   }
@@ -6629,7 +7211,8 @@ class DeepSpaceDashboard extends HTMLElement {
     }));
     el.querySelector('#adm-cancel')?.addEventListener('click', () => {
       this._adminDraft = {}; this._adminDevDraft = {}; this._adminLangDraft = undefined; this._adminStartDraft = undefined;
-      this._adminLayoutDraft = undefined; this._adminCardSel = null; this._adminCardsDraft = {}; redraw();
+      this._adminLayoutDraft = undefined; this._adminCardSel = null; this._adminCardsDraft = {};
+      this._adminRoomDraft = {}; this._adminRoomVtx = null; this._adminImgDraft = {}; redraw();
     });
     el.querySelector('#adm-save')?.addEventListener('click', () => this._adminCommit());
     // Language: selecting the saved value again clears the draft
@@ -6657,9 +7240,101 @@ class DeepSpaceDashboard extends HTMLElement {
     else if (this._adminTab > 1) this._bindAdminPlan(el, floors[this._adminTab - 2], redraw);
   }
 
+  /** Room boundary editor events (03.11): view switch, corner drag, add / delete corner, rectangle, reset */
+  _bindRoomEditor(el, floor, view, redraw) {
+    el.querySelectorAll('.adm-view').forEach(b => b.addEventListener('click', () => {
+      this._adminView = b.dataset.view;
+      this._adminRoomVtx = null;
+      redraw();
+    }));
+    const areaId = this._adminArea;
+    const rd = this._adminViewImage(floor, view);
+    if (!rd || !areaId) return;
+    const polys = () => JSON.parse(JSON.stringify(this._roomPolys(areaId, view, rd) || []));
+    const put = v => {
+      this._adminRoomDraft = this._adminRoomDraft || {};
+      this._adminRoomDraft[areaId] = Object.assign({}, this._adminRoomDraft[areaId], { [view]: v });
+    };
+    const svg = el.querySelector('.adm-pv svg.plan');
+    const toImg = ev => {
+      const pt = svg.createSVGPoint();
+      pt.x = ev.clientX; pt.y = ev.clientY;
+      const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      return [Math.round(Math.min(rd.w, Math.max(0, p.x))), Math.round(Math.min(rd.h, Math.max(0, p.y)))];
+    };
+    // Drag a corner (a tap without movement selects it)
+    svg?.querySelectorAll('.redit .rv').forEach(c => c.addEventListener('pointerdown', ev => {
+      ev.preventDefault(); ev.stopPropagation();
+      const pi = +c.dataset.pi, vi = +c.dataset.vi, ps = polys();
+      const poly = svg.querySelector(`.redit .rp[data-pi="${pi}"]`);
+      let moved = false;
+      c.setPointerCapture(ev.pointerId);
+      c.onpointermove = e2 => {
+        moved = true;
+        ps[pi][vi] = toImg(e2);
+        c.setAttribute('cx', ps[pi][vi][0]); c.setAttribute('cy', ps[pi][vi][1]);
+        poly?.setAttribute('points', ps[pi].map(p => p.join(',')).join(' '));
+      };
+      c.onpointerup = () => {
+        c.onpointermove = null;
+        if (moved) put(ps);
+        this._adminRoomVtx = [pi, vi];
+        redraw();
+      };
+    }));
+    // + on an edge: new corner in the middle of that edge
+    svg?.querySelectorAll('.redit .rm').forEach(m => m.addEventListener('click', ev => {
+      ev.stopPropagation();
+      const pi = +m.dataset.pi, vi = +m.dataset.vi, ps = polys(), poly = ps[pi], q = poly[(vi + 1) % poly.length];
+      poly.splice(vi + 1, 0, [Math.round((poly[vi][0] + q[0]) / 2), Math.round((poly[vi][1] + q[1]) / 2)]);
+      put(ps);
+      this._adminRoomVtx = [pi, vi + 1];
+      redraw();
+    }));
+    // A tap on another room selects it (same as in the device mode)
+    svg?.addEventListener('click', ev => {
+      const room = ev.target.closest?.('[data-area]');
+      if (room && !ev.target.closest('.redit') && room.dataset.area !== areaId) {
+        this._adminArea = room.dataset.area;
+        this._adminRoomVtx = null;
+        redraw();
+      }
+    });
+    el.querySelector('#adm-rdel')?.addEventListener('click', () => {
+      const [pi, vi] = this._adminRoomVtx || [];
+      const ps = polys();
+      if (!ps[pi] || ps[pi].length <= 3) return;
+      ps[pi].splice(vi, 1);
+      put(ps);
+      this._adminRoomVtx = null;
+      redraw();
+    });
+    // Rectangle in the middle of the picture (a quarter of its size), replaces the room's polygons
+    el.querySelector('#adm-rnew')?.addEventListener('click', () => {
+      const w = rd.w / 4, h = rd.h / 4, x = Math.round(rd.w / 2 - w / 2), y = Math.round(rd.h / 2 - h / 2);
+      put([[[x, y], [Math.round(x + w), y], [Math.round(x + w), Math.round(y + h)], [x, Math.round(y + h)]]]);
+      this._adminRoomVtx = null;
+      redraw();
+    });
+    // Back to the layout file boundary (deletes the saved one on Save)
+    el.querySelector('#adm-rreset')?.addEventListener('click', () => {
+      put(null);
+      this._adminRoomVtx = null;
+      redraw();
+    });
+  }
+
   /** PLAN column and icon dialog events */
   _bindAdminPlan(el, floor, redraw) {
     const view = this._adminView;
+    this._bindAdminImgBar(el, floor, redraw);
+    el.querySelectorAll('.adm-mode').forEach(b => b.addEventListener('click', () => {
+      this._adminMode = b.dataset.mode;
+      this._adminPick = null;
+      this._adminRoomVtx = null;
+      redraw();
+    }));
+    if (this._adminMode === 'room') { this._bindRoomEditor(el, floor, view, redraw); return; }
     // Device selection (list header) and icon dialog
     el.querySelectorAll('.adm-pick').forEach(s => s.addEventListener('click', () => {
       this._adminSelDev = s.dataset.key === this._adminSelDev ? null : s.dataset.key;
@@ -6793,7 +7468,7 @@ class DeepSpaceDashboard extends HTMLElement {
   /** Saved start floor/view (null = automatic) */
   _adminStartSaved() {
     const s = this._adminCfg().start || {};
-    return { floor: s.floor || null, view: DS_START_VIEWS.includes(s.view) ? s.view : null };
+    return { floor: s.floor || null, view: dsViewId(s.view) };   // older ids ('2d', '3dplus' …) are mapped
   }
 
   /** Main tab: floor and view the dashboard opens with on every load (T3) */
@@ -6805,7 +7480,8 @@ class DeepSpaceDashboard extends HTMLElement {
     if (cur.floor && !opts.some(([id]) => id === cur.floor)) opts.push([cur.floor, `${cur.floor} (?)`]);
     const btn = (attr, val, label, act) =>
       `<button class="adm-view ${act ? 'act' : ''}" data-${attr}="${dsEsc(val)}">${dsEsc(label)}</button>`;
-    const views = [['card', '▦ Card'], ['2d', '▭ 2D'], ['3d', '◇ 3D'], ['3dplus', '◈ 3D+']];
+    const views = this._viewList();
+    const curView = dsViewId(cur.view);
     return `
       <div class="adm-lang">
         <span class="adm-cap">${this._t('admin.startFloor')}</span>
@@ -6814,8 +7490,8 @@ class DeepSpaceDashboard extends HTMLElement {
       </div>
       <div class="adm-lang">
         <span class="adm-cap">${this._t('admin.startView')}</span>
-        <div class="adm-pt">${btn('sview', '', this._t('admin.startViewAuto'), !cur.view)}${
-          views.map(([id, label]) => btn('sview', id, label, cur.view === id)).join('')}</div>
+        <div class="adm-pt">${btn('sview', '', this._t('admin.startViewAuto'), !curView)}${
+          views.map(([id, label]) => btn('sview', id, label, curView === id)).join('')}</div>
         <span class="adm-muted">${this._t('admin.startHint')}</span>
       </div>`;
   }

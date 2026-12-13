@@ -23,7 +23,8 @@ and the electricity bill. One glance at the wall tablet in the hallway, and ever
   floor/area/device registry, in HA's own order. Add a lamp in HA and it shows up on the dashboard — no YAML
   lists to maintain, no entity ids to copy around.
 - **Flexible by design.** Pick which cards go where, which devices are shown, which view opens on start,
-  where every device sits on the floor plan — all in the built-in **Admin Panel**, without editing code.
+  where every device sits on the floor plan, upload the floor images of your own home and draw its room
+  boundaries — all in the built-in **Admin Panel**, without editing code.
 - **Made for wall tablets.** Kiosk mode is built in, touch targets are large, and it runs on older tablet
   WebViews (Chrome 101+).
 - **Speaks your language:** English, Türkçe, Deutsch and Español, switchable in the Admin Panel.
@@ -37,7 +38,7 @@ and the electricity bill. One glance at the wall tablet in the hallway, and ever
 
 ---
 
-## Four ways to see your home
+## Three ways to see your home
 
 | 2D floor plan | 3D isometric plan |
 | :---: | :---: |
@@ -46,9 +47,10 @@ and the electricity bill. One glance at the wall tablet in the hallway, and ever
 
 - **Card** — every room as a card with lights (brightness sliders), thermostats, TVs, vacuums, sensors and
   room chips (temperature, humidity, open windows and doors).
-- **2D** — a vector floor plan (or your own floor plan image) with clickable rooms and device icons.
-- **3D** — the same plan as an isometric 3D view, drawn from the vector plan.
-- **3D+** — your own 3D renders of the home, with clickable rooms and device icons on top.
+- **TopView** — your own top-down image of each floor (or a vector floor plan) with clickable rooms and device icons.
+- **3D** — your own isometric 3D image of the floor (or the vector plan drawn in isometric 3D).
+
+Tap a room on either plan to zoom into it; **‹ Back** zooms out to the whole floor.
 
 ![Upper floor in 3D](docs/images/plan-3d-upper.webp)
 
@@ -83,9 +85,17 @@ Admin users open it with ⚙ at the bottom right. Changes are saved in the card 
 | Place devices on your floor plan | Arrange the cards |
 | :---: | :---: |
 | ![Admin Panel: devices per room and the floor plan for drag and drop](docs/images/admin-floorplan.webp) | ![Admin Panel: card layout with sidebar and bottom bar slots](docs/images/admin-card-layout.webp) |
-| Per room: show or hide each entity, pick icons, and drag devices onto the 2D/3D plan. | Drag weather, transport, calendar, shopping, energy … into the sidebar and bottom bar slots. |
+| Per room: show or hide each entity, pick icons, and drag devices onto the TopView / 3D plan. | Drag weather, transport, calendar, shopping, energy … into the sidebar and bottom bar slots. |
 
-- **Main settings:** UI language, the floor and view the dashboard opens with (e.g. after a tablet restart).
+- **Your own floor images:** every floor tab has an 🖼 *Images* bar with *Upload / Replace* and *Default* for the
+  TopView (top-down) and the 3D (isometric) picture. JPEG, PNG and WebP work; the picture is stored in your
+  Home Assistant (its built-in image upload), not in a file you have to copy. A floor without a 3D picture gets
+  a 3D tab as soon as you upload one.
+- **Room boundaries:** switch the plan to *Room boundary*, then drag the corners of a room's outline, add a corner
+  with **+** on an edge, delete one, or start with *Draw rectangle*. Rooms light up and zoom along this outline,
+  and a new picture keeps the boundaries and device positions you already set.
+- **Main settings:** UI language, and the floor and view (Card / TopView / 3D) the dashboard opens with on every
+  load (e.g. after a tablet restart).
 - **🎨 Theme:** pick the look of the dashboard with a preview and one tap (see [Themes](#themes)).
 - **Shopping catalog:** edit categories, products and icons of the quick-add catalog.
 - **Device Discovery:** see new, renamed, moved and removed devices since the last check, and approve them.
@@ -204,7 +214,7 @@ place devices on the floor plans and more.
 | `discovery_last_scan` | `input_datetime.device_scan_last` | `input_datetime` with the time of the last scan. |
 | `layout_url` | `/local/deep-space/deep-space-layout.js` | Floor plan layout file (see below). |
 | `asset_base` | `/local/deep-space/` | Folder of floor plan / render images and custom icons. |
-| `default_view` | `card` | View used when nothing else is chosen: `card`, `2d`, `3d`, `3dplus`. |
+| `default_view` | `card` | View used when nothing else is chosen: `card`, `top`, `iso` (older `2d`, `3d`, `3dplus` still work). |
 | `floor_colors` | – | `{ <floor_id>: '#hex' }` accent colour per floor. |
 | `exclude_domains` / `exclude_entities` | – | Entities to leave out of the room cards. |
 | `themes_url` | `themes/` next to the card file | Folder of the bundled themes. |
@@ -214,12 +224,16 @@ The data sources are standard HA integrations: any `weather.*` entity, HA calend
 or a remote iCal), the built-in shopping list (`todo.*`), HA Energy, a public transport sensor with a
 `departures` attribute and the FRITZ!Box integration. Cards whose data is missing simply stay empty.
 
-## Floor plans (2D / 3D / 3D+)
+## Floor plans (TopView / 3D)
 Without a layout file, rooms are placed on an automatic grid. For real floor plans, copy
 [`examples/deep-space-layout.js`](examples/deep-space-layout.js) to `/config/www/deep-space/`, replace the
-floor and area ids with yours and draw walls, doors, windows, rooms and furniture in metres. You can also
-add your own floor plan images (`plan_image`) and 3D renders (`render3d`, `render`), placed in the
-`asset_base` folder. Device icons are placed by drag and drop in the Admin Panel.
+floor and area ids with yours and draw walls, doors, windows, rooms and furniture in metres. Or use your own
+images per floor: `top` (top-down, TopView) and `iso` (isometric, 3D) as `{ src, w, h, areas }` with the room
+areas in image pixels, placed in the `asset_base` folder. Device icons are placed by drag and drop in the Admin Panel.
+
+**No files to copy:** upload the TopView and 3D picture of each floor in the Admin Panel (floor tab → 🖼 *Images*),
+then draw the room boundaries in *Room boundary* mode and place the devices. Uploaded pictures are saved in
+Home Assistant and listed in the card config under `admin.floors`; *Default* goes back to the layout file.
 
 ## Device Discovery (optional)
 The Admin Panel tab *Device Discovery* compares the HA device registry with the last approved list and shows
