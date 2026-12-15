@@ -1,0 +1,101 @@
+[
+  {
+    "name": "wn-1.12.0-views",
+    "version": "1.12.0",
+    "setup": "view('top')",
+    "marks": [
+      {
+        "circle": ".vsw"
+      }
+    ]
+  },
+  {
+    "name": "wn-1.13.0-room-editor",
+    "version": "1.13.0",
+    "setup": "C._openAdmin(); await wait(500); tab('Ground Floor'); await wait(600); clk('.adm-mode[data-mode=\"room\"]')",
+    "wait": 1800,
+    "marks": [
+      {
+        "circle": ".adm-mode[data-mode=\"room\"]"
+      }
+    ]
+  },
+  {
+    "name": "wn-1.14.0-colour-button",
+    "version": "1.14.0",
+    "setup": "view('card')",
+    "marks": [
+      {
+        "zoom": ".mcol",
+        "scale": 3.4,
+        "pad": 22,
+        "at": [
+          1000,
+          590
+        ]
+      }
+    ]
+  },
+  {
+    "name": "wn-1.14.0-colour-popup",
+    "version": "1.14.0",
+    "setup": "view('card'); await wait(400); clk('.mcol')",
+    "wait": 1500
+  },
+  {
+    "name": "wn-1.15.0-floor-images",
+    "version": "1.15.0",
+    "setup": "C._openAdmin(); await wait(500); tab('Ground Floor')",
+    "wait": 1800,
+    "marks": [
+      {
+        "circle": ".adm-imgs"
+      }
+    ]
+  },
+  {
+    "name": "wn-1.16.0-thermostat-history",
+    "version": "1.16.0",
+    "setup": "view('card'); await wait(400); clk('.chist')",
+    "wait": 2500,
+    "marks": [
+      {
+        "zoom": ".mc.clim",
+        "scale": 1.6,
+        "pad": 6
+      }
+    ]
+  },
+  {
+    "name": "wn-1.17.0-device-icons",
+    "version": "1.17.0",
+    "setup": "C._openAdmin(); await wait(500); tab('Ground Floor'); await wait(600); clk('.adm-icon')",
+    "wait": 1500,
+    "marks": [
+      {
+        "circle": ".adm-emo:has([data-icon^=\"ds:\"])"
+      }
+    ]
+  },
+  {
+    "name": "wn-1.18.0-automations",
+    "version": "1.18.0",
+    "setup": "C._openAdmin(); await wait(500); tab('Automations')",
+    "wait": 2000,
+    "marks": [
+      {
+        "circle": "#ds-admin .adm-tab.act"
+      }
+    ]
+  },
+  {
+    "name": "wn-1.19.0-screen-saver",
+    "version": "1.19.0",
+    "setup": "C._openAdmin(); await wait(500); tab('Editing Main Dashboard'); await wait(500); $('.adm-lang:has([data-saver])')?.scrollIntoView({block:'center'}); await wait(400);",
+    "marks": [
+      {
+        "circle": ".adm-lang:has([data-saver])"
+      }
+    ]
+  }
+]

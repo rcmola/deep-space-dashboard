@@ -99,6 +99,9 @@ Admin users open it with ⚙ at the bottom right. Changes are saved in the card 
 - **🎨 Theme:** pick the look of the dashboard with a preview and one tap (see [Themes](#themes)).
 - **Shopping catalog:** edit categories, products and icons of the quick-add catalog.
 - **Device Discovery:** see new, renamed, moved and removed devices since the last check, and approve them.
+- **🤖 Automations:** every Home Assistant automation in plain words — *when* it runs, *only if* what, and what it
+  *does* — grouped by floor with the rooms it touches. Enable, disable or run one now, each after a confirmation.
+  Automations are made in HA; give one the label `ds_hidden` to leave it out here.
 - **About:** version, license, source code and contributors.
 
 ![Admin Panel: main settings](docs/images/admin-main.webp)
@@ -217,6 +220,7 @@ place devices on the floor plans and more.
 | `default_view` | `card` | View used when nothing else is chosen: `card`, `top`, `iso` (older `2d`, `3d`, `3dplus` still work). |
 | `floor_colors` | – | `{ <floor_id>: '#hex' }` accent colour per floor. |
 | `exclude_domains` / `exclude_entities` | – | Entities to leave out of the room cards. |
+| `automations_hidden_label` | `ds_hidden` | HA label id that hides an automation from the Admin Panel's Automations tab. |
 | `themes_url` | `themes/` next to the card file | Folder of the bundled themes. |
 | `themes_remote_url` | this repository's `dist/themes/` | Folder of the extra themes listed in the Theme tab; `''` turns the list off. |
 

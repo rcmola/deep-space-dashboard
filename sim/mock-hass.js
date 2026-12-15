@@ -19,6 +19,8 @@
  *                                              (todo/item/subscribe), WS todo/item/list and
  *                                              todo.add_item / update_item / remove_item / remove_completed_items
  *   hass.fetchWithAuth (04)                → /api/image/upload (floor images, kept as blob URLs)
+ *   automations (04)                         → made-up automations built from the snapshot's lights and
+ *                                              sensors; WS automation/config, automation.turn_on / turn_off / trigger
  *   hass.callApi (03.04)                     → calendars/<id> (made-up "Family" calendar), Remote Calendar
  *                                              config flow; WS config/entity_registry/list
  *
@@ -56,6 +58,8 @@
       this._cals = { 'calendar.family': { name: 'Family', entry: 'sim-entry-family', events: this._calSample() } };
       this._calFlows = {};
       this._calState();
+      // Automations (04): made-up configs, entity registry rows (labels) and states
+      this._autoInit();
       // Like in real HA: the card sits alone in a panel view
       this._dashboard = { views: [{ title: 'Deep Space', path: 'deep-space', type: 'panel', cards: [JSON.parse(JSON.stringify(snapshot.config))] }] };
     }
@@ -86,6 +90,7 @@
       this._states = JSON.parse(JSON.stringify(this._snap.states));
       this._todoState();
       this._calState();
+      this._autoState();
       this._log('↺ States reset to the snapshot');
       this._emit();
     }
@@ -99,12 +104,14 @@
         user: Object.assign({}, this._user),
         floors: this._snap.floors,
         areas: this._snap.areas,
-        entities: this._snap.entities,
+        entities: this._entities,
         devices: this._snap.devices,
         language: lang,
         locale: { language: lang, number_format: 'language', time_format: '24' },
         themes: { darkMode: true },
         config: Object.assign({ location_name: 'Home', time_zone: 'Europe/Berlin', unit_system: { temperature: '°C' } }, LOCAL.haConfig || {}),
+        // Registered services (only what the card looks up: Companion app notify services for the screen saver)
+        services: LOCAL.services || { notify: { mobile_app_tablet: {}, mobile_app_phone: {}, persistent_notification: {} } },
         callService: (domain, service, data) => self._callService(domain, service, data || {}),
         connection: {
           sendMessagePromise: msg => self._ws(msg),
@@ -145,6 +152,76 @@
         t('Family dinner', d(6, 18, 30), d(6, 21)),
         t('Football match', d(9, 11), d(9, 13)),
       ];
+    }
+
+    // ── Automations (04) ─────────────────────────────────────────
+    /** Made-up automations with the snapshot's own lights / humidity sensor / switch, so the rooms are real */
+    _autoInit() {
+      const st = this._snap.states, ents = this._snap.entities || {}, devs = this._snap.devices || {};
+      const area = e => ents[e]?.area_id || devs[ents[e]?.device_id]?.area_id || null;
+      const lights = Object.keys(st).filter(e => e.startsWith('light.') && area(e) && st[e].state !== 'unavailable');
+      const hum = Object.keys(st).find(e => st[e].attributes?.device_class === 'humidity' && area(e));
+      const fan = Object.keys(st).find(e => /^(fan|switch)\./.test(e) && st[e].state !== 'unavailable');
+      const tv = Object.keys(st).find(e => e.startsWith('media_player.'));
+      const ago = h => new Date(Date.now() - h * 3600e3).toISOString();
+      const L = (i, n) => lights.slice(i, i + n);
+      const list = [];
+      const add = (eid, name, config, extra = {}) => list.push(Object.assign({ eid, name, config: Object.assign({ id: String(1700000000000 + list.length), alias: name, mode: 'single' }, config), state: 'on', last: null, labels: [] }, extra));
+      if (lights.length) {
+        add('automation.lights_after_sunset', 'Lights on after sunset', {
+          description: 'Turns on the living area lights a quarter of an hour after sunset.',
+          triggers: [{ trigger: 'sun', event: 'sunset', offset: '00:15:00' }],
+          actions: [{ action: 'light.turn_on', target: { entity_id: L(0, 3) }, data: { brightness_pct: 80 } }],
+        }, { last: ago(20) });
+        add('automation.night_mode', 'Night light mode at midnight', {
+          description: 'At midnight most lights go off and one stays on dimmed as a night light.',
+          triggers: [{ trigger: 'time', at: '00:00:00' }],
+          actions: [{ action: 'light.turn_off', target: { entity_id: L(0, 2) } },
+            { action: 'light.turn_on', target: { entity_id: L(2, 1) }, data: { brightness_pct: 10 } }],
+        }, { last: ago(14) });
+        add('automation.lights_off_after_sunrise', 'Lights off after sunrise', {
+          triggers: [{ trigger: 'sun', event: 'sunrise', offset: '01:00:00' }],
+          conditions: [{ condition: 'time', weekday: ['mon', 'tue', 'wed', 'thu', 'fri'] }],
+          actions: [{ action: 'light.turn_off', target: { area_id: [...new Set(lights.map(area))].slice(0, 2) } }],
+        }, { last: ago(5) });
+      }
+      if (hum && fan) {
+        add('automation.fan_on_high_humidity', 'Fan on high humidity', {
+          description: 'Runs the fan for 15 minutes when the humidity stays high.',
+          triggers: [{ trigger: 'numeric_state', entity_id: hum, above: 70, for: { minutes: 2 } }],
+          conditions: [{ condition: 'time', after: '07:00:00', before: '23:00:00' }],
+          actions: [{ action: fan.split('.')[0] + '.turn_on', target: { entity_id: fan } }, { delay: '00:15:00' },
+            { action: fan.split('.')[0] + '.turn_off', target: { entity_id: fan } }],
+        }, { state: 'off' });
+      }
+      if (tv && lights.length) {
+        add('automation.tv_backlight', 'TV backlight sync', {
+          triggers: [{ trigger: 'media_player.turned_on', target: { entity_id: tv }, id: 'on' },
+            { trigger: 'media_player.turned_off', target: { entity_id: tv }, options: { for: '00:00:10' }, id: 'off' }],
+          actions: [{ choose: [
+            { conditions: [{ condition: 'trigger', id: 'on' }], sequence: [{ action: 'light.turn_on', target: { entity_id: L(lights.length - 1, 1) } }] },
+            { conditions: [{ condition: 'trigger', id: 'off' }], sequence: [{ action: 'light.turn_off', target: { entity_id: L(lights.length - 1, 1) } }] }] }],
+          mode: 'restart',
+        }, { last: ago(50) });
+      }
+      add('automation.nightly_device_scan', 'Nightly device scan', {
+        triggers: [{ trigger: 'time', at: '00:00:00' }],
+        actions: [{ action: 'script.device_scan' }],
+      }, { last: ago(9), labels: ['ds_hidden'] });   // hidden in the Automations tab by its label
+      this._autos = list;
+      this._entities = Object.assign({}, ents);
+      for (const a of list) this._entities[a.eid] = { entity_id: a.eid, device_id: null, area_id: null, name: null, hidden: false, entity_category: null, platform: 'automation', labels: a.labels };
+      this._autoState();
+    }
+
+    _autoState() {
+      for (const a of this._autos || []) {
+        this._states[a.eid] = {
+          entity_id: a.eid, state: a.state,
+          attributes: { id: a.config.id, friendly_name: a.name, last_triggered: a.last, mode: a.config.mode, current: 0 },
+          last_changed: new Date().toISOString(), last_updated: new Date().toISOString(),
+        };
+      }
     }
 
     _calState() {
@@ -326,6 +403,21 @@
         return;
       }
 
+      if (domain === 'automation') {
+        for (const eid of ids) {
+          const st = this._states[eid];
+          if (!st) { this._log(`  ⚠ ${eid} is not an automation in the sim`); continue; }
+          if (service === 'turn_on' || service === 'turn_off') this._set(eid, { state: service === 'turn_on' ? 'on' : 'off' });
+          else if (service === 'trigger') {
+            this._set(eid, { attributes: { last_triggered: new Date().toISOString() } });
+            this._log(`  ✓ ${eid} run (sim: actions only logged)`);
+          }
+        }
+        await new Promise(r => setTimeout(r, 120));
+        this._emit();
+        return;
+      }
+
       if (domain === 'todo') {
         for (const eid of ids) {
           if (this._todo[eid]) this._todoService(service, eid, data);
@@ -401,6 +493,11 @@
         return null;
       }
       // Electricity (03.06): Energy Dashboard settings + daily statistics
+      if (msg && msg.type === 'automation/config') {
+        const a = this._autos.find(x => x.eid === msg.entity_id);
+        if (!a) throw { code: 'not_found', message: 'Entity not found' };
+        return { config: JSON.parse(JSON.stringify(a.config)) };
+      }
       if (msg && msg.type === 'energy/get_prefs') return JSON.parse(JSON.stringify(this._energyPrefs()));
       if (msg && msg.type === 'recorder/statistics_during_period') return this._energyStats(msg);
       // Thermostat history (03.12): made-up 8 hours (cooling → heating → cooling), HA compressed format {s, a, lu}

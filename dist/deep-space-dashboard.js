@@ -36,6 +36,13 @@ const DS_LANGS = { en: 'en-GB', tr: 'tr-TR', de: 'de-DE', es: 'es-ES' };
 const DS_LANG_NAMES = { en: 'English', tr: 'Türkçe', de: 'Deutsch', es: 'Español' };
 /** Views of the dashboard (03.09): Card, TopView (top-down image) and 3D (isometric render) */
 const DS_START_VIEWS = ['card', 'top', 'iso'];
+// Screen saver for kiosk users (T9, admin.saver): minutes without a touch until dim / black (0 = never),
+// dim brightness 0-255 and the Companion app notify service that sets the tablet brightness
+const DS_SAVER_DEFAULTS = { on: true, dim: 10, dark: 30, level: 20, notify: null };
+const DS_SAVER_DIM = [0, 2, 5, 10, 15, 20];
+const DS_SAVER_DARK = [0, 5, 10, 15, 30, 60];
+const DS_SAVER_LEVEL = [5, 13, 20, 38, 64];
+const DS_SAVER_BLACK_LEVEL = 1;   // brightness behind the black screen (Companion cannot switch the screen off)
 
 /** View id of an older release ('2d' / '3d' → TopView, '3dplus' → 3D) mapped to the current one; unknown → null */
 function dsViewId(v) {
@@ -43,7 +50,7 @@ function dsViewId(v) {
 }
 
 /** Card version (semver, see WHATS_NEW.md). Raise it with every release. */
-const DS_VERSION = '1.17.0';
+const DS_VERSION = '1.19.0';
 
 /**
  * Folder URL of this card file (with a trailing /), e.g. /local/deep-space/ or /hacsfiles/deep-space-dashboard/.
@@ -116,7 +123,21 @@ const DS_I18N = {
     'admin.startFloorAuto': 'Auto (first floor)',
     'admin.startViewAuto': 'Auto (last used)',
     'admin.startHint': 'Shown every time the dashboard is loaded (e.g. tablet restart). Switching floor/view stays possible; it is not remembered.',
+    'saver.title': 'Screen saver (wall tablet)',
+    'saver.hint': 'Only for kiosk users ({users}). Without a touch the brightness drops, later the screen turns black. One tap wakes it (that tap does nothing else) and sets full brightness.',
+    'saver.on': 'On',
+    'saver.off': 'Off',
+    'saver.dim': 'Dim after',
+    'saver.dark': 'Black after',
+    'saver.level': 'Dim brightness',
+    'saver.notify': 'Brightness via Companion app',
+    'saver.none': 'None',
+    'saver.never': 'Never',
+    'saver.min': '{n} min',
+    'saver.noNotify': 'Without the Companion app the screen is only darkened (the brightness stays the same).',
+    'saver.wake': 'Tap to wake the screen',
     'admin.tabAbout': 'ℹ️ About',
+    'admin.tabAuto': '🤖 Automations',
     'about.version': 'Version',
     'about.license': 'License',
     'about.repo': 'Source code',
@@ -496,6 +517,111 @@ const DS_I18N = {
     'disc.scanningMsg': '🔎 Scanning… (reloading integrations)',
     'disc.scanDone': '✓ Scan finished',
     'disc.scanFailed': '⚠ Scan failed: {err}',
+    'auto.loading': '⏳ Reading the automations from Home Assistant…',
+    'auto.none': 'No automations yet. Create them in Home Assistant (Settings → Automations & scenes); they show up here.',
+    'auto.summary': '<b>{on}</b> active · <b>{off}</b> disabled',
+    'auto.refresh': '↻ Refresh',
+    'auto.all': 'All',
+    'auto.home': 'Whole home',
+    'auto.on': 'Active',
+    'auto.off': 'Disabled',
+    'auto.unavail': 'Error',
+    'auto.lastRun': 'last run {t}',
+    'auto.never': 'not run yet',
+    'auto.justNow': 'just now',
+    'auto.agoMin': '{n} min ago',
+    'auto.agoH': '{n} h ago',
+    'auto.agoD': '{n} days ago',
+    'auto.when': 'When',
+    'auto.if': 'Only if',
+    'auto.then': 'Does',
+    'auto.or': 'or',
+    'auto.noDetail': 'The details could not be read (Home Assistant admin rights are needed).',
+    'auto.enable': 'Enable',
+    'auto.disable': 'Disable',
+    'auto.run': '▶ Run now',
+    'auto.haLink': 'Edit in HA',
+    'auto.ask.off': 'Disable “{name}”?',
+    'auto.ask.on': 'Enable “{name}”?',
+    'auto.ask.run': 'Run “{name}” now?',
+    'auto.askBody.off': 'It will no longer run by itself until you enable it again.',
+    'auto.askBody.on': 'It runs by itself again whenever its trigger happens.',
+    'auto.askBody.run': 'Its actions run once now; the conditions are skipped.',
+    'auto.cancel': 'Cancel',
+    'auto.do.off': 'Disable',
+    'auto.do.on': 'Enable',
+    'auto.do.run': 'Run',
+    'auto.done.off': '✓ {name} disabled',
+    'auto.done.on': '✓ {name} enabled',
+    'auto.done.run': '✓ {name} was run',
+    'auto.failed': '⚠ Failed: {err}',
+    'auto.footer': 'Read live from Home Assistant; create and edit automations there. To hide one here, give it the label “{label}” in HA.',
+    'auto.dH': '{n} h',
+    'auto.dMin': '{n} min',
+    'auto.dS': '{n} s',
+    'auto.s.on': 'on',
+    'auto.s.off': 'off',
+    'auto.s.home': 'home',
+    'auto.s.not_home': 'away',
+    'auto.s.open': 'open',
+    'auto.s.closed': 'closed',
+    'auto.s.playing': 'playing',
+    'auto.s.unavailable': 'unavailable',
+    'auto.t.sunset': 'At sunset',
+    'auto.t.sunrise': 'At sunrise',
+    'auto.t.sunsetAfter': '{d} after sunset',
+    'auto.t.sunsetBefore': '{d} before sunset',
+    'auto.t.sunriseAfter': '{d} after sunrise',
+    'auto.t.sunriseBefore': '{d} before sunrise',
+    'auto.t.time': 'Every day at {t}',
+    'auto.t.pattern': 'Repeatedly ({p})',
+    'auto.t.on': '{e} turns on',
+    'auto.t.off': '{e} turns off',
+    'auto.t.to': '{e} becomes {s}',
+    'auto.t.change': '{e} changes',
+    'auto.t.above': '{e} rises above {v}',
+    'auto.t.below': '{e} drops below {v}',
+    'auto.t.between': '{e} is between {a} and {b}',
+    'auto.t.for': ' for {d}',
+    'auto.t.start': 'Home Assistant starts',
+    'auto.t.stop': 'Home Assistant shuts down',
+    'auto.t.zoneEnter': '{e} arrives at {z}',
+    'auto.t.zoneLeave': '{e} leaves {z}',
+    'auto.t.device': '{e}: {x}',
+    'auto.t.template': 'A template becomes true',
+    'auto.t.event': 'Event “{x}”',
+    'auto.t.webhook': 'A webhook is called',
+    'auto.t.other': '{x}',
+    'auto.c.state': '{e} is {s}',
+    'auto.c.above': '{e} is above {v}',
+    'auto.c.below': '{e} is below {v}',
+    'auto.c.between': '{e} is between {a} and {b}',
+    'auto.c.after_sunset': 'after sunset',
+    'auto.c.before_sunset': 'before sunset',
+    'auto.c.after_sunrise': 'after sunrise',
+    'auto.c.before_sunrise': 'before sunrise',
+    'auto.c.after': 'after {t}',
+    'auto.c.before': 'before {t}',
+    'auto.c.or': 'one of: {x}',
+    'auto.c.not': 'not: {x}',
+    'auto.c.zone': '{e} is in {z}',
+    'auto.c.template': 'a template condition',
+    'auto.a.on': '{e} on',
+    'auto.a.onB': '{e} on at {b}%',
+    'auto.a.off': '{e} off',
+    'auto.a.toggle': '{e} toggled',
+    'auto.a.scene': 'Scene {e}',
+    'auto.a.script': 'Script {e} runs',
+    'auto.a.notify': 'Sends a notification',
+    'auto.a.temp': '{e} set to {v}°',
+    'auto.a.open': '{e} opens',
+    'auto.a.close': '{e} closes',
+    'auto.a.fan': '{e} at {v}%',
+    'auto.a.delay': 'waits {d}',
+    'auto.a.wait': 'waits for something to happen',
+    'auto.a.device': '{e}: {x}',
+    'auto.a.call': '{svc}: {e}',
+    'auto.a.svc': '{svc}',
   },
   tr: {
     'admin.title': 'Admin Paneli',
@@ -535,7 +661,21 @@ const DS_I18N = {
     'admin.startFloorAuto': 'Otomatik (ilk kat)',
     'admin.startViewAuto': 'Otomatik (son kullanılan)',
     'admin.startHint': 'Dashboard her yüklendiğinde (ör. tablet yeniden başlayınca) bu kat ve görünüm açılır. Kat/görünüm değiştirilebilir, ama hatırlanmaz.',
+    'saver.title': 'Ekran koruyucu (duvar tableti)',
+    'saver.hint': 'Yalnızca kiosk kullanıcılarında ({users}). Dokunulmazsa parlaklık düşer, sonra ekran kararır. Tek dokunuş açar (bu dokunuş başka bir şey yapmaz) ve parlaklığı %100 yapar.',
+    'saver.on': 'Açık',
+    'saver.off': 'Kapalı',
+    'saver.dim': 'Kısma',
+    'saver.dark': 'Karartma',
+    'saver.level': 'Kısık parlaklık',
+    'saver.notify': 'Companion uygulamasıyla parlaklık',
+    'saver.none': 'Yok',
+    'saver.never': 'Hiç',
+    'saver.min': '{n} dk',
+    'saver.noNotify': 'Companion uygulaması seçilmezse ekran yalnızca karartılır (parlaklık değişmez).',
+    'saver.wake': 'Ekranı açmak için dokun',
     'admin.tabAbout': 'ℹ️ Hakkında',
+    'admin.tabAuto': '🤖 Otomasyonlar',
     'about.version': 'Sürüm',
     'about.license': 'Lisans',
     'about.repo': 'Kaynak kod',
@@ -915,6 +1055,108 @@ const DS_I18N = {
     'disc.scanningMsg': '🔎 Taranıyor… (entegrasyonlar yeniden yükleniyor)',
     'disc.scanDone': '✓ Tarama bitti',
     'disc.scanFailed': '⚠ Tarama başarısız: {err}',
+    'auto.loading': '⏳ Otomasyonlar Home Assistant\'tan okunuyor…',
+    'auto.none': 'Henüz otomasyon yok. Home Assistant\'ta oluştur (Ayarlar → Otomasyonlar ve sahneler); burada görünür.',
+    'auto.summary': '<b>{on}</b> etkin · <b>{off}</b> devre dışı',
+    'auto.refresh': '↻ Yenile',
+    'auto.all': 'Tümü',
+    'auto.home': 'Tüm ev',
+    'auto.on': 'Etkin',
+    'auto.off': 'Devre dışı',
+    'auto.unavail': 'Hata',
+    'auto.lastRun': 'son çalışma {t}',
+    'auto.never': 'henüz çalışmadı',
+    'auto.justNow': 'az önce',
+    'auto.agoMin': '{n} dk önce',
+    'auto.agoH': '{n} sa önce',
+    'auto.agoD': '{n} gün önce',
+    'auto.when': 'Ne zaman',
+    'auto.if': 'Şu durumda',
+    'auto.then': 'Ne yapar',
+    'auto.or': 'veya',
+    'auto.noDetail': 'Ayrıntılar okunamadı (Home Assistant yönetici yetkisi gerekir).',
+    'auto.enable': 'Etkinleştir',
+    'auto.disable': 'Devre dışı bırak',
+    'auto.run': '▶ Şimdi çalıştır',
+    'auto.haLink': 'HA\'da düzenle',
+    'auto.ask.off': '“{name}” devre dışı bırakılsın mı?',
+    'auto.ask.on': '“{name}” etkinleştirilsin mi?',
+    'auto.ask.run': '“{name}” şimdi çalıştırılsın mı?',
+    'auto.askBody.off': 'Yeniden etkinleştirene kadar kendiliğinden çalışmaz.',
+    'auto.askBody.on': 'Tetikleyicisi gerçekleştiğinde yine kendiliğinden çalışır.',
+    'auto.askBody.run': 'İşlemleri şimdi bir kez yapılır; koşullar atlanır.',
+    'auto.cancel': 'Vazgeç',
+    'auto.do.off': 'Devre dışı bırak',
+    'auto.do.on': 'Etkinleştir',
+    'auto.do.run': 'Çalıştır',
+    'auto.done.off': '✓ {name} devre dışı',
+    'auto.done.on': '✓ {name} etkin',
+    'auto.done.run': '✓ {name} çalıştırıldı',
+    'auto.failed': '⚠ Başarısız: {err}',
+    'auto.footer': 'Home Assistant\'tan canlı okunur; otomasyonlar orada oluşturulur ve düzenlenir. Birini burada gizlemek için HA\'da “{label}” etiketini ver.',
+    'auto.dH': '{n} sa',
+    'auto.dMin': '{n} dk',
+    'auto.dS': '{n} sn',
+    'auto.s.on': 'açık',
+    'auto.s.off': 'kapalı',
+    'auto.s.home': 'evde',
+    'auto.s.not_home': 'dışarıda',
+    'auto.s.open': 'açık',
+    'auto.s.closed': 'kapalı',
+    'auto.s.playing': 'oynatıyor',
+    'auto.s.unavailable': 'ulaşılamıyor',
+    'auto.t.sunset': 'Güneş batınca',
+    'auto.t.sunrise': 'Güneş doğunca',
+    'auto.t.sunsetAfter': 'Güneş battıktan {d} sonra',
+    'auto.t.sunsetBefore': 'Güneş batmadan {d} önce',
+    'auto.t.sunriseAfter': 'Güneş doğduktan {d} sonra',
+    'auto.t.sunriseBefore': 'Güneş doğmadan {d} önce',
+    'auto.t.time': 'Her gün {t}',
+    'auto.t.pattern': 'Düzenli aralıkla ({p})',
+    'auto.t.on': '{e} açılınca',
+    'auto.t.off': '{e} kapanınca',
+    'auto.t.to': '{e} “{s}” olunca',
+    'auto.t.change': '{e} değişince',
+    'auto.t.above': '{e} {v} üstüne çıkınca',
+    'auto.t.below': '{e} {v} altına düşünce',
+    'auto.t.between': '{e} {a} ile {b} arasındayken',
+    'auto.t.for': ' ({d} boyunca)',
+    'auto.t.start': 'Home Assistant başlayınca',
+    'auto.t.stop': 'Home Assistant kapanırken',
+    'auto.t.zoneEnter': '{e} {z} bölgesine gelince',
+    'auto.t.zoneLeave': '{e} {z} bölgesinden ayrılınca',
+    'auto.t.device': '{e}: {x}',
+    'auto.t.template': 'Bir şablon doğru olunca',
+    'auto.t.event': '“{x}” olayı',
+    'auto.t.webhook': 'Webhook çağrılınca',
+    'auto.c.state': '{e} {s}',
+    'auto.c.above': '{e} {v} üstündeyse',
+    'auto.c.below': '{e} {v} altındaysa',
+    'auto.c.between': '{e} {a} ile {b} arasındaysa',
+    'auto.c.after_sunset': 'güneş battıktan sonra',
+    'auto.c.before_sunset': 'güneş batmadan önce',
+    'auto.c.after_sunrise': 'güneş doğduktan sonra',
+    'auto.c.before_sunrise': 'güneş doğmadan önce',
+    'auto.c.after': '{t}\'den sonra',
+    'auto.c.before': '{t}\'den önce',
+    'auto.c.or': 'şunlardan biri: {x}',
+    'auto.c.not': 'şu değilse: {x}',
+    'auto.c.zone': '{e} {z} bölgesindeyse',
+    'auto.c.template': 'bir şablon koşulu',
+    'auto.a.on': '{e} açılır',
+    'auto.a.onB': '{e} %{b} parlaklıkla açılır',
+    'auto.a.off': '{e} kapanır',
+    'auto.a.toggle': '{e} aç/kapa',
+    'auto.a.scene': '{e} sahnesi',
+    'auto.a.script': '{e} scripti çalışır',
+    'auto.a.notify': 'Bildirim gönderir',
+    'auto.a.temp': '{e} {v}° yapılır',
+    'auto.a.open': '{e} açılır',
+    'auto.a.close': '{e} kapanır',
+    'auto.a.fan': '{e} %{v}',
+    'auto.a.delay': '{d} bekler',
+    'auto.a.wait': 'bir şeyin olmasını bekler',
+    'auto.a.device': '{e}: {x}',
   },
   de: {
     'admin.title': 'Admin-Bereich',
@@ -954,7 +1196,21 @@ const DS_I18N = {
     'admin.startFloorAuto': 'Automatisch (erste Etage)',
     'admin.startViewAuto': 'Automatisch (zuletzt verwendet)',
     'admin.startHint': 'Wird bei jedem Laden des Dashboards angezeigt (z. B. Tablet-Neustart). Etage/Ansicht lassen sich wechseln, werden aber nicht gemerkt.',
+    'saver.title': 'Bildschirmschoner (Wandtablet)',
+    'saver.hint': 'Nur für Kiosk-Benutzer ({users}). Ohne Berührung sinkt die Helligkeit, später wird der Bildschirm schwarz. Ein Tippen weckt ihn (dieses Tippen löst sonst nichts aus) und setzt volle Helligkeit.',
+    'saver.on': 'Ein',
+    'saver.off': 'Aus',
+    'saver.dim': 'Dimmen nach',
+    'saver.dark': 'Schwarz nach',
+    'saver.level': 'Gedimmte Helligkeit',
+    'saver.notify': 'Helligkeit über die Companion-App',
+    'saver.none': 'Keine',
+    'saver.never': 'Nie',
+    'saver.min': '{n} Min.',
+    'saver.noNotify': 'Ohne Companion-App wird der Bildschirm nur abgedunkelt (die Helligkeit bleibt gleich).',
+    'saver.wake': 'Zum Aufwecken tippen',
     'admin.tabAbout': 'ℹ️ Info',
+    'admin.tabAuto': '🤖 Automationen',
     'about.version': 'Version',
     'about.license': 'Lizenz',
     'about.repo': 'Quellcode',
@@ -1334,6 +1590,108 @@ const DS_I18N = {
     'disc.scanningMsg': '🔎 Scanne… (Integrationen werden neu geladen)',
     'disc.scanDone': '✓ Scan abgeschlossen',
     'disc.scanFailed': '⚠ Scan fehlgeschlagen: {err}',
+    'auto.loading': '⏳ Automationen werden aus Home Assistant gelesen…',
+    'auto.none': 'Noch keine Automationen. Lege sie in Home Assistant an (Einstellungen → Automationen & Szenen); sie erscheinen dann hier.',
+    'auto.summary': '<b>{on}</b> aktiv · <b>{off}</b> deaktiviert',
+    'auto.refresh': '↻ Aktualisieren',
+    'auto.all': 'Alle',
+    'auto.home': 'Ganzes Haus',
+    'auto.on': 'Aktiv',
+    'auto.off': 'Deaktiviert',
+    'auto.unavail': 'Fehler',
+    'auto.lastRun': 'zuletzt {t}',
+    'auto.never': 'noch nie ausgeführt',
+    'auto.justNow': 'gerade eben',
+    'auto.agoMin': 'vor {n} Min.',
+    'auto.agoH': 'vor {n} Std.',
+    'auto.agoD': 'vor {n} Tagen',
+    'auto.when': 'Wann',
+    'auto.if': 'Nur wenn',
+    'auto.then': 'Macht',
+    'auto.or': 'oder',
+    'auto.noDetail': 'Die Details konnten nicht gelesen werden (Home-Assistant-Adminrechte nötig).',
+    'auto.enable': 'Aktivieren',
+    'auto.disable': 'Deaktivieren',
+    'auto.run': '▶ Jetzt ausführen',
+    'auto.haLink': 'In HA bearbeiten',
+    'auto.ask.off': '„{name}“ deaktivieren?',
+    'auto.ask.on': '„{name}“ aktivieren?',
+    'auto.ask.run': '„{name}“ jetzt ausführen?',
+    'auto.askBody.off': 'Sie läuft nicht mehr von selbst, bis du sie wieder aktivierst.',
+    'auto.askBody.on': 'Sie läuft wieder von selbst, sobald ihr Auslöser eintritt.',
+    'auto.askBody.run': 'Die Aktionen laufen jetzt einmal; Bedingungen werden übersprungen.',
+    'auto.cancel': 'Abbrechen',
+    'auto.do.off': 'Deaktivieren',
+    'auto.do.on': 'Aktivieren',
+    'auto.do.run': 'Ausführen',
+    'auto.done.off': '✓ {name} deaktiviert',
+    'auto.done.on': '✓ {name} aktiviert',
+    'auto.done.run': '✓ {name} ausgeführt',
+    'auto.failed': '⚠ Fehlgeschlagen: {err}',
+    'auto.footer': 'Live aus Home Assistant gelesen; Automationen werden dort angelegt und bearbeitet. Zum Ausblenden hier gib ihr in HA das Label „{label}“.',
+    'auto.dH': '{n} Std.',
+    'auto.dMin': '{n} Min.',
+    'auto.dS': '{n} s',
+    'auto.s.on': 'an',
+    'auto.s.off': 'aus',
+    'auto.s.home': 'zu Hause',
+    'auto.s.not_home': 'abwesend',
+    'auto.s.open': 'offen',
+    'auto.s.closed': 'geschlossen',
+    'auto.s.playing': 'spielt',
+    'auto.s.unavailable': 'nicht verfügbar',
+    'auto.t.sunset': 'Bei Sonnenuntergang',
+    'auto.t.sunrise': 'Bei Sonnenaufgang',
+    'auto.t.sunsetAfter': '{d} nach Sonnenuntergang',
+    'auto.t.sunsetBefore': '{d} vor Sonnenuntergang',
+    'auto.t.sunriseAfter': '{d} nach Sonnenaufgang',
+    'auto.t.sunriseBefore': '{d} vor Sonnenaufgang',
+    'auto.t.time': 'Täglich um {t}',
+    'auto.t.pattern': 'Regelmäßig ({p})',
+    'auto.t.on': '{e} geht an',
+    'auto.t.off': '{e} geht aus',
+    'auto.t.to': '{e} wird „{s}“',
+    'auto.t.change': '{e} ändert sich',
+    'auto.t.above': '{e} steigt über {v}',
+    'auto.t.below': '{e} fällt unter {v}',
+    'auto.t.between': '{e} liegt zwischen {a} und {b}',
+    'auto.t.for': ' (für {d})',
+    'auto.t.start': 'Home Assistant startet',
+    'auto.t.stop': 'Home Assistant fährt herunter',
+    'auto.t.zoneEnter': '{e} kommt in {z} an',
+    'auto.t.zoneLeave': '{e} verlässt {z}',
+    'auto.t.device': '{e}: {x}',
+    'auto.t.template': 'Ein Template wird wahr',
+    'auto.t.event': 'Ereignis „{x}“',
+    'auto.t.webhook': 'Ein Webhook wird aufgerufen',
+    'auto.c.state': '{e} ist {s}',
+    'auto.c.above': '{e} über {v}',
+    'auto.c.below': '{e} unter {v}',
+    'auto.c.between': '{e} zwischen {a} und {b}',
+    'auto.c.after_sunset': 'nach Sonnenuntergang',
+    'auto.c.before_sunset': 'vor Sonnenuntergang',
+    'auto.c.after_sunrise': 'nach Sonnenaufgang',
+    'auto.c.before_sunrise': 'vor Sonnenaufgang',
+    'auto.c.after': 'nach {t}',
+    'auto.c.before': 'vor {t}',
+    'auto.c.or': 'eins von: {x}',
+    'auto.c.not': 'nicht: {x}',
+    'auto.c.zone': '{e} ist in {z}',
+    'auto.c.template': 'eine Template-Bedingung',
+    'auto.a.on': '{e} an',
+    'auto.a.onB': '{e} an mit {b}%',
+    'auto.a.off': '{e} aus',
+    'auto.a.toggle': '{e} umschalten',
+    'auto.a.scene': 'Szene {e}',
+    'auto.a.script': 'Skript {e} läuft',
+    'auto.a.notify': 'Sendet eine Benachrichtigung',
+    'auto.a.temp': '{e} auf {v}°',
+    'auto.a.open': '{e} öffnet',
+    'auto.a.close': '{e} schließt',
+    'auto.a.fan': '{e} auf {v}%',
+    'auto.a.delay': 'wartet {d}',
+    'auto.a.wait': 'wartet auf ein Ereignis',
+    'auto.a.device': '{e}: {x}',
   },
   es: {
     'admin.title': 'Panel de administración',
@@ -1373,7 +1731,21 @@ const DS_I18N = {
     'admin.startFloorAuto': 'Automático (primera planta)',
     'admin.startViewAuto': 'Automático (última usada)',
     'admin.startHint': 'Se muestra cada vez que se carga el panel (p. ej. al reiniciar la tableta). Se puede cambiar de planta/vista, pero no se recuerda.',
+    'saver.title': 'Salvapantallas (tableta de pared)',
+    'saver.hint': 'Solo para usuarios kiosco ({users}). Sin tocarla, el brillo baja y después la pantalla se pone negra. Un toque la despierta (ese toque no hace nada más) y pone el brillo al máximo.',
+    'saver.on': 'Activado',
+    'saver.off': 'Desactivado',
+    'saver.dim': 'Atenuar tras',
+    'saver.dark': 'Negro tras',
+    'saver.level': 'Brillo atenuado',
+    'saver.notify': 'Brillo con la app Companion',
+    'saver.none': 'Ninguna',
+    'saver.never': 'Nunca',
+    'saver.min': '{n} min',
+    'saver.noNotify': 'Sin la app Companion la pantalla solo se oscurece (el brillo no cambia).',
+    'saver.wake': 'Toca para activar la pantalla',
     'admin.tabAbout': 'ℹ️ Acerca de',
+    'admin.tabAuto': '🤖 Automatizaciones',
     'about.version': 'Versión',
     'about.license': 'Licencia',
     'about.repo': 'Código fuente',
@@ -1753,6 +2125,108 @@ const DS_I18N = {
     'disc.scanningMsg': '🔎 Escaneando… (recargando integraciones)',
     'disc.scanDone': '✓ Escaneo terminado',
     'disc.scanFailed': '⚠ Error en el escaneo: {err}',
+    'auto.loading': '⏳ Leyendo las automatizaciones de Home Assistant…',
+    'auto.none': 'Aún no hay automatizaciones. Créalas en Home Assistant (Ajustes → Automatizaciones y escenas); aparecerán aquí.',
+    'auto.summary': '<b>{on}</b> activas · <b>{off}</b> desactivadas',
+    'auto.refresh': '↻ Actualizar',
+    'auto.all': 'Todas',
+    'auto.home': 'Toda la casa',
+    'auto.on': 'Activa',
+    'auto.off': 'Desactivada',
+    'auto.unavail': 'Error',
+    'auto.lastRun': 'última vez {t}',
+    'auto.never': 'aún no se ha ejecutado',
+    'auto.justNow': 'ahora mismo',
+    'auto.agoMin': 'hace {n} min',
+    'auto.agoH': 'hace {n} h',
+    'auto.agoD': 'hace {n} días',
+    'auto.when': 'Cuándo',
+    'auto.if': 'Solo si',
+    'auto.then': 'Hace',
+    'auto.or': 'o',
+    'auto.noDetail': 'No se pudieron leer los detalles (se necesitan permisos de administrador de Home Assistant).',
+    'auto.enable': 'Activar',
+    'auto.disable': 'Desactivar',
+    'auto.run': '▶ Ejecutar ahora',
+    'auto.haLink': 'Editar en HA',
+    'auto.ask.off': '¿Desactivar «{name}»?',
+    'auto.ask.on': '¿Activar «{name}»?',
+    'auto.ask.run': '¿Ejecutar «{name}» ahora?',
+    'auto.askBody.off': 'Ya no se ejecutará sola hasta que la vuelvas a activar.',
+    'auto.askBody.on': 'Volverá a ejecutarse sola cuando ocurra su disparador.',
+    'auto.askBody.run': 'Sus acciones se ejecutan una vez ahora; se omiten las condiciones.',
+    'auto.cancel': 'Cancelar',
+    'auto.do.off': 'Desactivar',
+    'auto.do.on': 'Activar',
+    'auto.do.run': 'Ejecutar',
+    'auto.done.off': '✓ {name} desactivada',
+    'auto.done.on': '✓ {name} activada',
+    'auto.done.run': '✓ {name} ejecutada',
+    'auto.failed': '⚠ Error: {err}',
+    'auto.footer': 'Se lee en directo de Home Assistant; las automatizaciones se crean y editan allí. Para ocultar una aquí, ponle la etiqueta «{label}» en HA.',
+    'auto.dH': '{n} h',
+    'auto.dMin': '{n} min',
+    'auto.dS': '{n} s',
+    'auto.s.on': 'encendido',
+    'auto.s.off': 'apagado',
+    'auto.s.home': 'en casa',
+    'auto.s.not_home': 'fuera',
+    'auto.s.open': 'abierto',
+    'auto.s.closed': 'cerrado',
+    'auto.s.playing': 'reproduciendo',
+    'auto.s.unavailable': 'no disponible',
+    'auto.t.sunset': 'Al ponerse el sol',
+    'auto.t.sunrise': 'Al salir el sol',
+    'auto.t.sunsetAfter': '{d} después de la puesta de sol',
+    'auto.t.sunsetBefore': '{d} antes de la puesta de sol',
+    'auto.t.sunriseAfter': '{d} después del amanecer',
+    'auto.t.sunriseBefore': '{d} antes del amanecer',
+    'auto.t.time': 'Cada día a las {t}',
+    'auto.t.pattern': 'Periódicamente ({p})',
+    'auto.t.on': '{e} se enciende',
+    'auto.t.off': '{e} se apaga',
+    'auto.t.to': '{e} pasa a «{s}»',
+    'auto.t.change': '{e} cambia',
+    'auto.t.above': '{e} sube de {v}',
+    'auto.t.below': '{e} baja de {v}',
+    'auto.t.between': '{e} está entre {a} y {b}',
+    'auto.t.for': ' (durante {d})',
+    'auto.t.start': 'Home Assistant se inicia',
+    'auto.t.stop': 'Home Assistant se apaga',
+    'auto.t.zoneEnter': '{e} llega a {z}',
+    'auto.t.zoneLeave': '{e} sale de {z}',
+    'auto.t.device': '{e}: {x}',
+    'auto.t.template': 'Una plantilla se cumple',
+    'auto.t.event': 'Evento «{x}»',
+    'auto.t.webhook': 'Se llama a un webhook',
+    'auto.c.state': '{e} está {s}',
+    'auto.c.above': '{e} por encima de {v}',
+    'auto.c.below': '{e} por debajo de {v}',
+    'auto.c.between': '{e} entre {a} y {b}',
+    'auto.c.after_sunset': 'tras la puesta de sol',
+    'auto.c.before_sunset': 'antes de la puesta de sol',
+    'auto.c.after_sunrise': 'tras el amanecer',
+    'auto.c.before_sunrise': 'antes del amanecer',
+    'auto.c.after': 'después de las {t}',
+    'auto.c.before': 'antes de las {t}',
+    'auto.c.or': 'una de: {x}',
+    'auto.c.not': 'no: {x}',
+    'auto.c.zone': '{e} está en {z}',
+    'auto.c.template': 'una condición de plantilla',
+    'auto.a.on': '{e} se enciende',
+    'auto.a.onB': '{e} se enciende al {b}%',
+    'auto.a.off': '{e} se apaga',
+    'auto.a.toggle': '{e} conmuta',
+    'auto.a.scene': 'Escena {e}',
+    'auto.a.script': 'Se ejecuta el script {e}',
+    'auto.a.notify': 'Envía una notificación',
+    'auto.a.temp': '{e} a {v}°',
+    'auto.a.open': '{e} se abre',
+    'auto.a.close': '{e} se cierra',
+    'auto.a.fan': '{e} al {v}%',
+    'auto.a.delay': 'espera {d}',
+    'auto.a.wait': 'espera a que ocurra algo',
+    'auto.a.device': '{e}: {x}',
   },
 };
 
@@ -2912,6 +3386,7 @@ class DeepSpaceDashboard extends HTMLElement {
     this._shopSubscribe();
     this._enInit();
     this._calInit();
+    this._saverInit();
     // Do not rewrite the DOM while the brightness slider is dragged or the Admin Panel is open
     // (the slider must not slip away / the panel form must not reset); render on release/close
     if (this._dragging || this._adminOpen) { this._renderPending = true; return; }
@@ -5719,6 +6194,40 @@ class DeepSpaceDashboard extends HTMLElement {
       .disc-row .adm-rn small { white-space: normal; }
       .disc-old { text-decoration: line-through; opacity: .6; }
       .disc-lnk { color: rgba(var(--ds-fg-rgb),.4); text-decoration: none; font-size: 11px; }
+      .au-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+      .au-bar .adm-note { flex: 1; font-size: 12px; }
+      .au-fs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+      .au-f { font: inherit; font-size: 12px; padding: 5px 12px; border-radius: 999px; cursor: pointer; color: rgba(var(--ds-fg-rgb),.7);
+        background: rgba(var(--ds-fg-rgb),.05); border: 1px solid rgba(var(--ds-fg-rgb),.12); }
+      .au-f small { opacity: .55; margin-left: 2px; }
+      .au-f.act { color: rgb(var(--ds-fg-rgb)); background: rgba(var(--ds-accent-rgb),.3); border-color: rgb(var(--ds-accent-rgb)); }
+      .au-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+      .au-card { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; font-size: 12px; border-radius: calc(12px * var(--ds-radius-k));
+        background: rgba(var(--ds-fg-rgb),.05); border: 1px solid rgba(var(--ds-fg-rgb),.1); }
+      .au-card.off { opacity: .62; }
+      .au-h { display: flex; align-items: center; gap: 10px; }
+      .au-i { font-size: 22px; line-height: 1; }
+      .au-n { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; }
+      .au-n small { display: block; font-size: 10px; font-weight: 400; color: rgba(var(--ds-fg-rgb),.45); margin-top: 2px; }
+      .au-st { font-size: 10px; padding: 3px 8px; border-radius: 999px; white-space: nowrap; background: rgba(var(--ds-fg-rgb),.1); color: rgba(var(--ds-fg-rgb),.6); }
+      .au-st.on { background: rgba(34,197,94,.2); color: #4ade80; }
+      .au-st.err { background: rgba(239,68,68,.2); color: #f87171; }
+      .au-d { font-style: italic; color: rgba(var(--ds-fg-rgb),.75); }
+      .au-r { display: flex; gap: 10px; line-height: 1.45; }
+      .au-k { flex: 0 0 78px; font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: rgba(var(--ds-fg-rgb),.4); padding-top: 2px; }
+      .au-v { flex: 1; min-width: 0; }
+      .au-v i { color: rgba(var(--ds-fg-rgb),.45); }
+      .au-pl { display: flex; flex-wrap: wrap; gap: 5px; }
+      .au-pl:empty { display: none; }
+      .au-chip { font-size: 10px; padding: 2px 8px; border-radius: 999px; background: rgba(var(--ds-accent-rgb),.16); color: rgba(var(--ds-fg-rgb),.8); }
+      .au-btns { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+      .au-ha { margin-left: auto; }
+      .au-ask { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.55); }
+      .au-box { width: min(420px, 90%); padding: 20px; display: flex; flex-direction: column; gap: 10px; background: var(--ds-panel-bg);
+        border: 1px solid rgba(var(--ds-fg-rgb),.15); border-radius: calc(14px * var(--ds-radius-k)); box-shadow: 0 12px 40px rgba(0,0,0,.5); }
+      .au-q { font-size: 15px; font-weight: 600; }
+      .au-qb { font-size: 12px; color: rgba(var(--ds-fg-rgb),.65); }
+      .au-box .au-btns { justify-content: flex-end; margin-top: 6px; }
       .disc-lnk:hover { color: rgb(var(--ds-accent-rgb)); }
       .disc-ok:disabled { opacity: .4; }
       .adm-mf { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
@@ -7016,6 +7525,7 @@ class DeepSpaceDashboard extends HTMLElement {
       + Object.keys(this._adminRoomDraft || {}).length
       + Object.values(this._adminImgDraft || {}).reduce((n, d) => n + Object.keys(d).length, 0)
       + (this._adminLangDraft !== undefined ? 1 : 0) + (this._adminStartDraft !== undefined ? 1 : 0)
+      + (this._adminSaverDraft !== undefined ? 1 : 0)
       + this._layoutDiff().length
       + Object.keys(this._adminCardsDraft || {}).length;
   }
@@ -7024,6 +7534,8 @@ class DeepSpaceDashboard extends HTMLElement {
     const n = this._adminDirty();
     if (n && !confirm(this._t('admin.confirmClose', { n }))) return;
     this._adminOpen = false;
+    this._autoAsk = null;
+    this._autoCfgs = null;
     this._adminDraft = {};
     this._adminDevDraft = {};
     this._adminRoomDraft = {};
@@ -7031,6 +7543,7 @@ class DeepSpaceDashboard extends HTMLElement {
     this._adminRoomVtx = null;
     this._adminLangDraft = undefined;
     this._adminStartDraft = undefined;
+    this._adminSaverDraft = undefined;
     this._adminLayoutDraft = undefined;
     this._adminCardSel = null;
     this._adminSelDev = null;
@@ -7050,13 +7563,14 @@ class DeepSpaceDashboard extends HTMLElement {
    */
   _adminRemember(draft = this._adminDraft, devDraft = this._adminDevDraft, langDraft = this._adminLangDraft,
     layoutDraft = this._adminLayoutDraft, startDraft = this._adminStartDraft, roomDraft = this._adminRoomDraft,
-    imgDraft = this._adminImgDraft) {
+    imgDraft = this._adminImgDraft, saverDraft = this._adminSaverDraft) {
     try {
       sessionStorage.setItem('ds-admin', JSON.stringify({
         tab: this._adminTab, area: this._adminArea || null, view: this._adminView || '2d', sel: this._adminSelDev || null,
         draft: draft || {}, devDraft: devDraft || {}, langDraft: langDraft ?? null,
         layoutDraft: layoutDraft ?? null, startDraft: startDraft ?? null, cardSel: this._adminCardSel || null,
         cardsDraft: this._adminCardsDraft || {}, roomDraft: roomDraft || {}, imgDraft: imgDraft || {}, mode: this._adminMode || 'dev',
+        saverDraft: saverDraft ?? null,
       }));
     } catch (e) { /* storage unavailable */ }
   }
@@ -7075,6 +7589,7 @@ class DeepSpaceDashboard extends HTMLElement {
     this._adminLangDraft = s.langDraft ?? undefined;
     this._adminLayoutDraft = s.layoutDraft ?? undefined;
     this._adminStartDraft = s.startDraft ?? undefined;
+    this._adminSaverDraft = s.saverDraft ?? undefined;
     this._adminCardSel = s.cardSel || null;
     this._adminCardsDraft = s.cardsDraft || {};
     this._adminRoomDraft = s.roomDraft || {};
@@ -7172,6 +7687,9 @@ class DeepSpaceDashboard extends HTMLElement {
       if (DS_START_VIEWS.includes(start.view)) st.view = start.view;
       if (Object.keys(st).length) admin.start = st; else delete admin.start;
     }
+    // Screen saver (admin.saver, T9): the whole settings object
+    const saver = this._adminSaverDraft;
+    if (saver !== undefined) admin.saver = saver;
     // Card layout: the whole (cleaned) slot map is stored; an empty map means "all slots empty"
     const layoutDraft = this._adminLayoutDraft;
     if (layoutDraft !== undefined) admin.layout = this._cardLayout(layoutDraft);
@@ -7188,7 +7706,7 @@ class DeepSpaceDashboard extends HTMLElement {
     this._adminMsg = this._t('admin.saving');
     this._mountAdmin();
     // If the card is re-created after the save, the old draft must not come back
-    this._adminRemember({}, {}, null, null, null, {}, {});
+    this._adminRemember({}, {}, null, null, null, {}, {}, null);
     try {
       await this._adminSave(admin);
       this._adminDraft = {};
@@ -7197,13 +7715,14 @@ class DeepSpaceDashboard extends HTMLElement {
       this._adminImgDraft = {};
       this._adminRoomVtx = null;
       // Keep the saved language / layout / room boundaries active until HA hands the card its new config
-      if (lang !== undefined || start !== undefined || layoutDraft !== undefined || Object.keys(cardsDraft).length
+      if (lang !== undefined || start !== undefined || saver !== undefined || layoutDraft !== undefined || Object.keys(cardsDraft).length
         || Object.keys(roomDraft).length || Object.keys(imgDraft).length) {
         this._config = Object.assign({}, this._config, { admin });
       }
       this._adminCardsDraft = {};
       this._adminLangDraft = undefined;
       this._adminStartDraft = undefined;
+      this._adminSaverDraft = undefined;
       this._adminLayoutDraft = undefined;
       this._adminCardSel = null;
       this._adminMsg = this._t('admin.saved');
@@ -7454,16 +7973,18 @@ class DeepSpaceDashboard extends HTMLElement {
     const layoutTab = floors.length + 2;
     const shopTab = floors.length + 3;
     const discTab = floors.length + 4;
-    const aboutTab = floors.length + 5;
+    const autoTab = floors.length + 5;
+    const aboutTab = floors.length + 6;
     const disc = this._discDiff();
     const discN = disc.added.length + disc.changed.length + disc.removed.length;
     const tabs = [this._t('admin.tabMain'), this._t('admin.tabTheme'), ...floors.map(f => f.name), this._t('admin.tabCards'), this._t('admin.tabShop'),
-      `${this._t('admin.tabDiscovery')}${discN ? ` (${discN})` : ''}`, this._t('admin.tabAbout')];
+      `${this._t('admin.tabDiscovery')}${discN ? ` (${discN})` : ''}`, this._t('admin.tabAuto'), this._t('admin.tabAbout')];
     if (this._adminTab >= tabs.length) this._adminTab = 0;
     const body = this._adminTab === 0 ? this._adminMainHtml()
       : this._adminTab === layoutTab ? this._layoutTabHtml()
       : this._adminTab === shopTab ? this._shopEdHtml()
       : this._adminTab === discTab ? this._discHtml(disc)
+      : this._adminTab === autoTab ? this._autoHtml()
       : this._adminTab === aboutTab ? this._aboutHtml()
       : this._adminTab === themeTab ? this._themeTabHtml()
       : this._adminFloorHtml(floors[this._adminTab - 2]);
@@ -7487,7 +8008,8 @@ class DeepSpaceDashboard extends HTMLElement {
         <button class="adm-sig" id="adm-sig" data-tab="${aboutTab}">v${DS_VERSION} · ${dsEsc(this._t('about.designedBy', { name: DS_CREDITS.author }))}</button>
       </div>
       ${this._adminIconFor ? this._adminIconHtml(this._adminIconFor) : ''}
-      ${this._adminTab === shopTab && this._shopEdIcon ? this._shopEdIconHtml() : ''}`;
+      ${this._adminTab === shopTab && this._shopEdIcon ? this._shopEdIconHtml() : ''}
+      ${this._adminTab === autoTab ? this._autoAskHtml() : ''}`;
     el.lang = this._lang();   // the panel previews the drafted language
     this._placeAdmin(el);
     el.querySelector('.adm-rooms')?.scrollTo(0, scroll[0]);
@@ -7502,6 +8024,8 @@ class DeepSpaceDashboard extends HTMLElement {
     el.querySelectorAll('.adm-tab, #adm-sig').forEach(b => b.addEventListener('click', () => {
       this._adminTab = parseInt(b.dataset.tab);
       this._adminArea = null;
+      this._autoAsk = null;
+      if (this._adminTab === autoTab) this._autoCfgs = null;   // read the automations again when the tab opens
       redraw();
     }));
     el.querySelectorAll('.adm-room').forEach(b => b.addEventListener('click', () => {
@@ -7520,7 +8044,7 @@ class DeepSpaceDashboard extends HTMLElement {
     }));
     el.querySelector('#adm-cancel')?.addEventListener('click', () => {
       this._adminDraft = {}; this._adminDevDraft = {}; this._adminLangDraft = undefined; this._adminStartDraft = undefined;
-      this._adminLayoutDraft = undefined; this._adminCardSel = null; this._adminCardsDraft = {};
+      this._adminSaverDraft = undefined; this._adminLayoutDraft = undefined; this._adminCardSel = null; this._adminCardsDraft = {};
       this._adminRoomDraft = {}; this._adminRoomVtx = null; this._adminImgDraft = {}; redraw();
     });
     el.querySelector('#adm-save')?.addEventListener('click', () => this._adminCommit());
@@ -7539,6 +8063,15 @@ class DeepSpaceDashboard extends HTMLElement {
       this._adminStartDraft = cur.floor === saved.floor && cur.view === saved.view ? undefined : cur;
       redraw();
     }));
+    // Screen saver: data-saver="key:value"; back to the saved values clears the draft
+    el.querySelectorAll('[data-saver]').forEach(b => b.addEventListener('click', () => {
+      const [k, v] = b.dataset.saver.split(/:(.*)/);
+      const saved = this._saverSaved();
+      const cur = Object.assign({}, this._adminSaverDraft ?? saved);
+      cur[k] = k === 'on' ? v === '1' : k === 'notify' ? (v || null) : Number(v);
+      this._adminSaverDraft = JSON.stringify(cur) === JSON.stringify(saved) ? undefined : cur;
+      redraw();
+    }));
     if (this._adminTab === discTab) {
       el.querySelector('#disc-scan')?.addEventListener('click', () => this._discScan());
       el.querySelector('#disc-all')?.addEventListener('click', () => this._discApprove(null));
@@ -7546,6 +8079,7 @@ class DeepSpaceDashboard extends HTMLElement {
     } else if (this._adminTab === layoutTab) this._bindLayoutTab(el, redraw);
     else if (this._adminTab === shopTab) this._bindShopEd(el, redraw);
     else if (this._adminTab === themeTab) this._bindThemeTab(el);
+    else if (this._adminTab === autoTab) this._bindAutoTab(el, redraw);
     else if (this._adminTab > 1) this._bindAdminPlan(el, floors[this._adminTab - 2], redraw);
   }
 
@@ -7771,7 +8305,35 @@ class DeepSpaceDashboard extends HTMLElement {
         <div class="adm-pt">${['auto', ...Object.keys(DS_LANGS)].map(langBtn).join('')}</div>
         <span class="adm-muted">${this._t('admin.langHint')}</span>
       </div>
-      ${this._adminStartHtml()}`;
+      ${this._adminStartHtml()}
+      ${this._adminSaverHtml()}`;
+  }
+
+  /** Main tab: screen saver of the kiosk users (T9) */
+  _adminSaverHtml() {
+    const c = this._adminSaverDraft ?? this._saverSaved();
+    const btn = (k, v, label, act) =>
+      `<button class="adm-view ${act ? 'act' : ''}" data-saver="${k}:${dsEsc(String(v ?? ''))}">${dsEsc(label)}</button>`;
+    const mins = (k, list) => list.map(n => btn(k, n, n ? this._t('saver.min', { n }) : this._t('saver.never'), c[k] === n)).join('');
+    const svcs = Object.keys(this._hass?.services?.notify || {}).filter(s => s.startsWith('mobile_app_'));
+    if (c.notify && !svcs.includes(c.notify)) svcs.push(c.notify);
+    const users = [].concat(this._config?.kiosk_users || []).join(', ') || '—';
+    const row = (cap, body, hint = '') => `
+      <div class="adm-lang">
+        <span class="adm-cap">${cap}</span>
+        <div class="adm-pt">${body}</div>${hint ? `<span class="adm-muted">${hint}</span>` : ''}
+      </div>`;
+    const on = c.on !== false;
+    return row(this._t('saver.title'),
+        btn('on', 1, this._t('saver.on'), on) + btn('on', 0, this._t('saver.off'), !on),
+        dsEsc(this._t('saver.hint', { users })))
+      + (!on ? '' : row(this._t('saver.dim'), mins('dim', DS_SAVER_DIM))
+        + row(this._t('saver.dark'), mins('dark', DS_SAVER_DARK))
+        + row(this._t('saver.notify'),
+          btn('notify', '', this._t('saver.none'), !c.notify) + svcs.map(s => btn('notify', s, s.replace(/^mobile_app_/, ''), c.notify === s)).join(''),
+          c.notify ? '' : dsEsc(this._t('saver.noNotify')))
+        + (!c.notify ? '' : row(this._t('saver.level'),
+          DS_SAVER_LEVEL.map(l => btn('level', l, Math.round(l / 2.55) + '%', c.level === l)).join(''))));
   }
 
   /** Saved start floor/view (null = automatic) */
@@ -7896,6 +8458,345 @@ class DeepSpaceDashboard extends HTMLElement {
     return out;
   }
 
+  // ── Automations tab (04, request 3) ──────────────────────────────
+  // Lists the HA automations in plain words (when / only if / does), grouped by floor, with the rooms they
+  // touch; enable, disable and run now ask for confirmation first. Automations are made and edited in HA.
+
+  /** Label id that hides an automation from the tab (YAML `automations_hidden_label`) */
+  _autoHiddenLabel() { return this._config?.automations_hidden_label || 'ds_hidden'; }
+
+  /** Automation entities shown in the tab (all except the ones with the hidden label) */
+  _autoEids() {
+    const h = this._hass || {};
+    const hid = this._autoHiddenLabel();
+    return Object.keys(h.states || {}).filter(e => e.startsWith('automation.') && !(h.entities?.[e]?.labels || []).includes(hid));
+  }
+
+  /** Reads the config of every shown automation (WS automation/config, HA admin only); null = could not be read */
+  async _autoLoad() {
+    if (this._autoBusy || !this._hass?.callWS) return;
+    this._autoBusy = true;
+    const out = {};
+    await Promise.all(this._autoEids().map(async eid => {
+      try { out[eid] = (await this._hass.callWS({ type: 'automation/config', entity_id: eid }))?.config || null; }
+      catch (e) { out[eid] = null; }
+    }));
+    this._autoCfgs = out;
+    this._autoBusy = false;
+    if (this._adminOpen) this._mountAdmin();
+  }
+
+  /** Areas and floors an automation watches or acts on (entities, devices, areas and floors in its config) */
+  _autoPlaces(cfg) {
+    const h = this._hass || {};
+    const areas = new Set(), floors = new Set();
+    const addArea = a => { if (a && h.areas?.[a]) areas.add(a); };
+    const walk = (x, key) => {
+      if (Array.isArray(x)) { x.forEach(v => walk(v, key)); return; }
+      if (x && typeof x === 'object') { for (const [k, v] of Object.entries(x)) walk(v, k); return; }
+      if (typeof x !== 'string') return;
+      if (key === 'entity_id') { const ent = h.entities?.[x]; addArea(ent?.area_id || h.devices?.[ent?.device_id]?.area_id); }
+      else if (key === 'device_id') addArea(h.devices?.[x]?.area_id);
+      else if (key === 'area_id') addArea(x);
+      else if (key === 'floor_id' && h.floors?.[x]) floors.add(x);
+    };
+    if (cfg) walk([cfg.triggers || cfg.trigger, cfg.conditions || cfg.condition, cfg.actions || cfg.action]);
+    for (const a of areas) if (h.areas[a].floor_id) floors.add(h.areas[a].floor_id);
+    return { areas: [...areas], floors: [...floors] };
+  }
+
+  /** Names of entities / devices / areas / floors, at most 3 (HTML-escaped) */
+  _autoEnts(ids) {
+    const h = this._hass || {};
+    const names = [].concat(ids ?? []).filter(x => typeof x === 'string' && x && !x.includes('{{')).map(id =>
+      id.includes('.') ? this._entName(id) : h.devices?.[id] ? this._devName(id) : (h.areas?.[id]?.name || h.floors?.[id]?.name || id));
+    if (!names.length) return '…';
+    return dsEsc(names.slice(0, 3).join(', ')) + (names.length > 3 ? ` +${names.length - 3}` : '');
+  }
+
+  /** Seconds of an HA duration ("01:30:00", "-00:30", 90, { minutes: 5 }); 0 when unknown (templates) */
+  _autoSecs(d) {
+    if (d == null) return 0;
+    if (typeof d === 'number') return d;
+    if (typeof d === 'object') return (+d.days || 0) * 86400 + (+d.hours || 0) * 3600 + (+d.minutes || 0) * 60 + (+d.seconds || 0);
+    const s = String(d).trim(), neg = s.startsWith('-');
+    const p = s.replace(/^[-+]/, '').split(':').map(Number);
+    if (!p.length || p.some(isNaN)) return 0;
+    const v = p.length >= 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p.length === 2 ? p[0] * 3600 + p[1] * 60 : p[0];
+    return neg ? -v : v;
+  }
+
+  _autoDur(sec) {
+    sec = Math.abs(Math.round(sec));
+    const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+    return [h && this._t('auto.dH', { n: h }), m && this._t('auto.dMin', { n: m }), s && !h && this._t('auto.dS', { n: s })]
+      .filter(Boolean).join(' ') || this._t('auto.dS', { n: 0 });
+  }
+
+  /** "07:00:00" → "07:00"; an input_datetime entity → its name */
+  _autoClock(v) {
+    const m = /^(\d{1,2}):(\d{2})/.exec(String(v ?? ''));
+    if (m) return `${m[1].padStart(2, '0')}:${m[2]}`;
+    return typeof v === 'string' && v.includes('.') ? this._autoEnts(v) : dsEsc(String(v ?? ''));
+  }
+
+  /** A state value in words (on → "on", "home" → "home" …), otherwise as it is */
+  _autoVal(v) {
+    const k = 'auto.s.' + v;
+    const t = this._t(k);
+    return dsEsc(t === k ? String(v) : t);
+  }
+
+  /** A number with the unit of the (first) entity, or the name of an entity used as the limit */
+  _autoNum(v, eid) {
+    if (typeof v === 'string' && v.includes('.')) return this._autoEnts(v);
+    const u = this._hass?.states?.[[].concat(eid ?? [])[0]]?.attributes?.unit_of_measurement;
+    return dsEsc(`${v}${u ? (u === '%' ? '%' : ' ' + u) : ''}`);
+  }
+
+  _autoDays(w) {
+    const fmt = new Intl.DateTimeFormat(this._locale(), { weekday: 'short' });
+    const idx = { mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6, sun: 7 };
+    return [].concat(w).map(d => idx[d] ? fmt.format(new Date(2024, 0, idx[d])) : d).map(dsEsc).join(', ');
+  }
+
+  /** One trigger in words */
+  _autoTrig(t) {
+    if (!t || typeof t !== 'object') return '';
+    const kind = t.trigger || t.platform || '';
+    const eid = t.entity_id || t.target?.entity_id;
+    const ents = this._autoEnts(eid || t.device_id);
+    const forTxt = () => { const s = this._autoSecs(t.for ?? t.options?.for); return s ? this._t('auto.t.for', { d: this._autoDur(s) }) : ''; };
+    switch (kind) {
+      case 'sun': {
+        const ev = t.event === 'sunrise' ? 'sunrise' : 'sunset';
+        const s = this._autoSecs(t.offset);
+        return s ? this._t(`auto.t.${ev}${s > 0 ? 'After' : 'Before'}`, { d: this._autoDur(s) }) : this._t(`auto.t.${ev}`);
+      }
+      case 'time': return [].concat(t.at).map(a => this._t('auto.t.time', { t: this._autoClock(a) })).join(` ${this._t('auto.or')} `);
+      case 'time_pattern':
+        return this._t('auto.t.pattern', { p: dsEsc(['hours', 'minutes', 'seconds'].filter(k => t[k] != null).map(k => `${k} ${t[k]}`).join(', ')) });
+      case 'state': {
+        const to = t.to;
+        if (to === 'on' || to === 'off') return this._t(`auto.t.${to}`, { e: ents }) + forTxt();
+        if (to != null && typeof to !== 'object') return this._t('auto.t.to', { e: ents, s: this._autoVal(to) }) + forTxt();
+        return this._t('auto.t.change', { e: ents }) + forTxt();
+      }
+      case 'numeric_state':
+        if (t.above != null && t.below != null) return this._t('auto.t.between', { e: ents, a: this._autoNum(t.above, eid), b: this._autoNum(t.below, eid) }) + forTxt();
+        return this._t(t.above != null ? 'auto.t.above' : 'auto.t.below', { e: ents, v: this._autoNum(t.above ?? t.below, eid) }) + forTxt();
+      case 'homeassistant': return this._t(t.event === 'shutdown' ? 'auto.t.stop' : 'auto.t.start');
+      case 'zone': return this._t(t.event === 'leave' ? 'auto.t.zoneLeave' : 'auto.t.zoneEnter', { e: ents, z: this._autoEnts(t.zone) });
+      case 'device': return this._t('auto.t.device', { e: ents, x: dsEsc(String(t.subtype || t.type || '').replace(/_/g, ' ')) });
+      case 'template': return this._t('auto.t.template');
+      case 'event': return this._t('auto.t.event', { x: dsEsc(t.event_type || '') });
+      case 'webhook': return this._t('auto.t.webhook');
+    }
+    // Purpose-specific triggers such as media_player.turned_on / light.turned_off
+    const m = /^\w+\.turned_(on|off)$/.exec(kind);
+    if (m) return this._t(`auto.t.${m[1]}`, { e: ents }) + forTxt();
+    return this._t('auto.t.other', { x: dsEsc(kind) });
+  }
+
+  /** One condition in words ('' for conditions that only make sense inside "choose", e.g. trigger id) */
+  _autoCond(c) {
+    if (typeof c === 'string') return this._t('auto.c.template');
+    if (!c || typeof c !== 'object' || c.enabled === false) return '';
+    const eid = c.entity_id;
+    const ents = this._autoEnts(eid);
+    const sub = () => [].concat(c.conditions || []).map(x => this._autoCond(x)).filter(Boolean);
+    switch (c.condition) {
+      case 'state': return this._t('auto.c.state', { e: ents, s: [].concat(c.state).map(v => this._autoVal(v)).join(' / ') });
+      case 'numeric_state':
+        if (c.above != null && c.below != null) return this._t('auto.c.between', { e: ents, a: this._autoNum(c.above, eid), b: this._autoNum(c.below, eid) });
+        return this._t(c.above != null ? 'auto.c.above' : 'auto.c.below', { e: ents, v: this._autoNum(c.above ?? c.below, eid) });
+      case 'sun': return [c.after && this._t(`auto.c.after_${c.after}`), c.before && this._t(`auto.c.before_${c.before}`)].filter(Boolean).join(', ');
+      case 'time': return [c.after && this._t('auto.c.after', { t: this._autoClock(c.after) }),
+        c.before && this._t('auto.c.before', { t: this._autoClock(c.before) }), c.weekday && this._autoDays(c.weekday)].filter(Boolean).join(', ');
+      case 'and': return sub().join(', ');
+      case 'or': return this._t('auto.c.or', { x: sub().join(' / ') });
+      case 'not': return this._t('auto.c.not', { x: sub().join(', ') });
+      case 'zone': return this._t('auto.c.zone', { e: ents, z: this._autoEnts(c.zone) });
+      case 'template': return this._t('auto.c.template');
+      case 'trigger': return '';
+    }
+    return dsEsc(c.condition || '');
+  }
+
+  /** The actions in words (flattened: choose / if / sequence / parallel / repeat) */
+  _autoActs(list, out = []) {
+    for (const a of [].concat(list || [])) {
+      if (!a || typeof a !== 'object' || a.enabled === false) continue;
+      if (a.choose) { [].concat(a.choose).forEach(o => this._autoActs(o.sequence, out)); this._autoActs(a.default, out); continue; }
+      if (a.if) { this._autoActs(a.then, out); this._autoActs(a.else, out); continue; }
+      if (a.sequence || a.parallel) { this._autoActs(a.sequence || a.parallel, out); continue; }
+      if (a.repeat) { this._autoActs(a.repeat.sequence, out); continue; }
+      if (a.delay != null) { const s = this._autoSecs(a.delay); out.push(this._t('auto.a.delay', { d: s ? this._autoDur(s) : '…' })); continue; }
+      if (a.wait_template || a.wait_for_trigger) { out.push(this._t('auto.a.wait')); continue; }
+      if (a.scene) { out.push(this._t('auto.a.scene', { e: this._autoEnts(a.scene) })); continue; }
+      if (a.device_id && a.type) {
+        out.push(this._t('auto.a.device', { e: this._autoEnts(a.entity_id || a.device_id), x: dsEsc(String(a.type).replace(/_/g, ' ')) }));
+        continue;
+      }
+      const svc = a.action || a.service;
+      if (typeof svc !== 'string') continue;
+      const [dom, srv] = svc.split('.');
+      const d = a.data || {}, tg = a.target || {};
+      const ids = tg.entity_id || d.entity_id || a.entity_id || tg.area_id || tg.device_id || tg.floor_id;
+      const e = this._autoEnts(ids);
+      if (dom === 'scene' && srv === 'turn_on') out.push(this._t('auto.a.scene', { e }));
+      else if (dom === 'script') out.push(this._t('auto.a.script', { e: srv === 'turn_on' ? e : this._autoEnts('script.' + srv) }));
+      else if (dom === 'notify' || dom === 'persistent_notification') out.push(this._t('auto.a.notify'));
+      else if (srv === 'turn_on' && (d.brightness_pct != null || d.brightness != null))
+        out.push(this._t('auto.a.onB', { e, b: dsEsc(d.brightness_pct ?? Math.round(d.brightness / 2.55)) }));
+      else if (['turn_on', 'turn_off', 'toggle'].includes(srv)) out.push(this._t(`auto.a.${srv === 'turn_on' ? 'on' : srv === 'turn_off' ? 'off' : 'toggle'}`, { e }));
+      else if (dom === 'climate' && srv === 'set_temperature') out.push(this._t('auto.a.temp', { e, v: dsEsc(d.temperature ?? '…') }));
+      else if (dom === 'cover' && /^(open|close)_cover$/.test(srv)) out.push(this._t(srv === 'open_cover' ? 'auto.a.open' : 'auto.a.close', { e }));
+      else if (dom === 'fan' && srv === 'set_percentage') out.push(this._t('auto.a.fan', { e, v: dsEsc(d.percentage ?? '…') }));
+      else out.push(ids ? this._t('auto.a.call', { svc: dsEsc(svc), e }) : this._t('auto.a.svc', { svc: dsEsc(svc) }));
+    }
+    return out;
+  }
+
+  /** Icon from the first trigger: sunset, sunrise, night time, humidity … */
+  _autoIcon(cfg) {
+    const t = [].concat(cfg?.triggers || cfg?.trigger || [])[0] || {};
+    const k = t.trigger || t.platform || '';
+    const first = String([].concat(t.entity_id || t.target?.entity_id || [])[0] || '');
+    if (k === 'sun') return t.event === 'sunrise' ? '🌅' : '🌇';
+    if (k === 'time') { const h = parseInt(String([].concat(t.at)[0]), 10); return isNaN(h) ? '⏰' : h >= 21 || h < 5 ? '🌙' : '⏰'; }
+    if (k === 'time_pattern') return '🔁';
+    if (k === 'numeric_state') {
+      const dc = this._hass?.states?.[first]?.attributes?.device_class;
+      return dc === 'humidity' ? '💧' : dc === 'temperature' ? '🌡️' : '📈';
+    }
+    if (k === 'homeassistant') return '🏠';
+    if (k === 'zone') return '📍';
+    if (first.startsWith('media_player.') || k.startsWith('media_player.')) return '📺';
+    if (k === 'state' || k === 'device' || /\.turned_/.test(k)) return '🔔';
+    return '⚡';
+  }
+
+  _autoAgo(iso) {
+    const ms = iso ? Date.now() - new Date(iso).getTime() : NaN;
+    if (!(ms >= 0)) return this._t('auto.never');
+    const s = ms / 1000;
+    const t = s < 60 ? this._t('auto.justNow') : s < 3600 ? this._t('auto.agoMin', { n: Math.floor(s / 60) })
+      : s < 86400 ? this._t('auto.agoH', { n: Math.floor(s / 3600) }) : this._t('auto.agoD', { n: Math.floor(s / 86400) });
+    return this._t('auto.lastRun', { t });
+  }
+
+  _autoHtml() {
+    const h = this._hass || {};
+    const eids = this._autoEids();
+    if (!this._autoCfgs || eids.some(e => !(e in this._autoCfgs))) this._autoLoad();
+    const cfgs = this._autoCfgs || {};
+    const floors = (this._haModel() || []).filter(f => f.id !== '_unassigned');
+    const fName = id => floors.find(f => f.id === id)?.name || h.floors?.[id]?.name || id;
+    const items = eids.map(eid => ({ eid, cfg: cfgs[eid], pl: this._autoPlaces(cfgs[eid]), name: this._entName(eid) }))
+      .sort((a, b) => a.name.localeCompare(b.name, this._locale()));
+    // One floor → that floor's group; several floors or no room → "Whole home"
+    const groups = new Map([['_home', []], ...floors.map(f => [f.id, []])]);
+    for (const it of items) groups.get(it.pl.floors.length === 1 && groups.has(it.pl.floors[0]) ? it.pl.floors[0] : '_home').push(it);
+    const used = [...groups].filter(([, l]) => l.length);
+    const filt = used.some(([g]) => g === this._autoFloor) ? this._autoFloor : null;
+    const gName = g => g === '_home' ? this._t('auto.home') : fName(g);
+    const on = items.filter(i => h.states[i.eid]?.state === 'on').length;
+    const chip = (g, label, n) => `<button class="au-f ${filt === g ? 'act' : ''}" data-afloor="${g || ''}">${dsEsc(label)} <small>${n}</small></button>`;
+    const card = it => {
+      const st = h.states[it.eid];
+      const state = st?.state, isOn = state === 'on', bad = state === 'unavailable';
+      const cfg = it.cfg;
+      const trig = cfg ? [].concat(cfg.triggers || cfg.trigger || []).map(t => this._autoTrig(t)).filter(Boolean) : [];
+      const cond = cfg ? [].concat(cfg.conditions || cfg.condition || []).map(c => this._autoCond(c)).filter(Boolean) : [];
+      const acts = cfg ? [...new Set(this._autoActs(cfg.actions || cfg.action))] : [];
+      const row = (k, html) => html ? `<div class="au-r"><span class="au-k">${this._t(k)}</span><span class="au-v">${html}</span></div>` : '';
+      const multi = it.pl.floors.length > 1;
+      const places = it.pl.areas.length
+        ? it.pl.areas.map(a => `<span class="au-chip">${dsEsc(h.areas[a].name)}${multi && h.areas[a].floor_id ? ` · ${dsEsc(fName(h.areas[a].floor_id))}` : ''}</span>`).join('')
+        : it.pl.floors.length ? it.pl.floors.map(f => `<span class="au-chip">${dsEsc(fName(f))}</span>`).join('')
+        : `<span class="au-chip">🏠 ${this._t('auto.home')}</span>`;
+      const id = st?.attributes?.id;
+      const eid = dsEsc(it.eid);
+      return `
+        <div class="au-card ${isOn ? '' : 'off'}">
+          <div class="au-h"><span class="au-i">${this._autoIcon(cfg)}</span>
+            <span class="au-n">${dsEsc(it.name)}<small>${this._autoAgo(st?.attributes?.last_triggered)}</small></span>
+            <span class="au-st ${bad ? 'err' : isOn ? 'on' : ''}">${this._t(bad ? 'auto.unavail' : isOn ? 'auto.on' : 'auto.off')}</span></div>
+          ${cfg?.description ? `<div class="au-d">${dsEsc(cfg.description)}</div>` : ''}
+          ${cfg ? row('auto.when', trig.join(` <i>${this._t('auto.or')}</i> `)) + row('auto.if', cond.join(', ')) + row('auto.then', acts.join('<br>'))
+            : cfg === null ? `<div class="adm-note">${this._t('auto.noDetail')}</div>` : ''}
+          <div class="au-pl">${cfg === undefined ? '' : places}</div>
+          <div class="au-btns">
+            <button class="adm-x" data-auto="${eid}" data-op="run" ${bad ? 'disabled' : ''}>${this._t('auto.run')}</button>
+            <button class="adm-x ${isOn ? '' : 'adm-save'}" data-auto="${eid}" data-op="${isOn ? 'off' : 'on'}" ${bad ? 'disabled' : ''}>${this._t(isOn ? 'auto.disable' : 'auto.enable')}</button>
+            ${id ? `<a class="disc-lnk au-ha" href="/config/automation/edit/${encodeURIComponent(id)}" target="_blank">${this._t('auto.haLink')} ↗</a>` : ''}
+          </div>
+        </div>`;
+    };
+    return `
+      <div class="au">
+        <div class="au-bar">
+          <span class="adm-note">${eids.length ? this._t('auto.summary', { on, off: items.length - on }) : ''}</span>
+          <button class="adm-x" id="au-refresh" ${this._autoBusy ? 'disabled' : ''}>${this._t('auto.refresh')}</button>
+        </div>
+        ${!eids.length ? `<div class="disc-info">${this._t('auto.none')}</div>`
+          : !this._autoCfgs ? `<div class="disc-info">${this._t('auto.loading')}</div>`
+          : `<div class="au-fs">${chip(null, this._t('auto.all'), items.length)}${used.map(([g, l]) => chip(g, gName(g), l.length)).join('')}</div>
+            ${used.filter(([g]) => !filt || g === filt).map(([g, l]) => `
+              <div class="disc-sec"><div class="adm-cap">${dsEsc(gName(g))} (${l.length})</div><div class="au-list">${l.map(card).join('')}</div></div>`).join('')}`}
+        <div class="adm-muted">${this._t('auto.footer', { label: dsEsc(this._autoHiddenLabel()) })}</div>
+      </div>`;
+  }
+
+  /** Confirmation dialog for enable / disable / run now */
+  _autoAskHtml() {
+    const a = this._autoAsk;
+    if (!a) return '';
+    const name = dsEsc(this._entName(a.eid));
+    return `
+      <div class="au-ask" role="alertdialog" aria-modal="true">
+        <div class="au-box">
+          <div class="au-q">${this._t('auto.ask.' + a.op, { name })}</div>
+          <div class="au-qb">${this._t('auto.askBody.' + a.op)}</div>
+          <div class="au-btns">
+            <button class="adm-x" id="au-no">${this._t('auto.cancel')}</button>
+            <button class="adm-x adm-save" id="au-yes" ${this._autoBusyOp ? 'disabled' : ''}>${this._t('auto.do.' + a.op)}</button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  _bindAutoTab(el, redraw) {
+    el.querySelectorAll('[data-afloor]').forEach(b => b.addEventListener('click', () => { this._autoFloor = b.dataset.afloor || null; redraw(); }));
+    el.querySelectorAll('[data-auto]').forEach(b => b.addEventListener('click', () => { this._autoAsk = { eid: b.dataset.auto, op: b.dataset.op }; redraw(); }));
+    el.querySelector('#au-refresh')?.addEventListener('click', () => { this._autoCfgs = null; redraw(); });
+    el.querySelector('#au-no')?.addEventListener('click', () => { this._autoAsk = null; redraw(); });
+    el.querySelector('.au-ask')?.addEventListener('click', e => { if (e.target.classList.contains('au-ask')) { this._autoAsk = null; redraw(); } });
+    el.querySelector('#au-yes')?.addEventListener('click', () => this._autoDo());
+  }
+
+  /** Runs the confirmed action: automation.turn_on / turn_off / trigger */
+  async _autoDo() {
+    const a = this._autoAsk;
+    if (!a || this._autoBusyOp) return;
+    this._autoBusyOp = true;
+    this._mountAdmin();
+    const name = this._entName(a.eid);
+    const svc = { on: 'turn_on', off: 'turn_off', run: 'trigger' }[a.op];
+    try {
+      await this._hass.callService('automation', svc, { entity_id: a.eid });
+      this._adminMsg = this._t('auto.done.' + a.op, { name });
+    } catch (e) {
+      this._adminMsg = this._t('auto.failed', { err: e?.message || e });
+      console.warn('DeepSpace: automation service failed', e);
+    }
+    this._autoBusyOp = false;
+    this._autoAsk = null;
+    await new Promise(r => setTimeout(r, 300));   // let the new state reach the card
+    if (this._adminOpen) this._mountAdmin();
+  }
+
   _discHtml(d) {
     const h = this._hass || {};
     const aName = id => id ? dsEsc(h.areas?.[id]?.name || id) : `<i>${this._t('disc.noArea')}</i>`;
@@ -7994,6 +8895,137 @@ class DeepSpaceDashboard extends HTMLElement {
     clearTimeout(this._enPopTimer);
     clearInterval(this._calTimer); this._calTimer = null;
     clearTimeout(this._calPopTimer);
+    this._saverStop();
+  }
+
+  // ═══════════════════════════════════════════════════════════════
+  // SECTION 7D2: SCREEN SAVER (work package T9)
+  // Only for kiosk users (YAML `kiosk_users`, the wall tablet). No touch for `dim` minutes → the tablet
+  // brightness drops (Companion app notify commands); after `dark` minutes a black layer covers the
+  // whole page and the brightness goes to the minimum. One tap wakes it: the black layer swallows that
+  // tap (nothing underneath is pressed), the brightness goes to 255 and the timers restart.
+  // Without a notify service the dim stage is a see-through dark layer and the black stage only black.
+  // ═══════════════════════════════════════════════════════════════
+
+  _saverSaved() { return Object.assign({}, DS_SAVER_DEFAULTS, this._adminCfg().saver); }
+
+  /** Is the signed-in user a kiosk user (YAML `kiosk_users`)? */
+  _isKioskUserName() {
+    const norm = s => String(s || '').toLowerCase().replace(/[\s_-]/g, '');
+    const me = norm(this._hass?.user?.name);
+    return !!me && [].concat(this._config?.kiosk_users || []).some(u => norm(u) === me);
+  }
+
+  /** Starts / stops the screen saver to match the user and the settings (called from set hass) */
+  _saverInit() {
+    const c = this._saverSaved();
+    const want = this._isKioskUserName() && c.on !== false && (c.dim > 0 || c.dark > 0);
+    if (want && !this._saverTimer) {
+      this._saverLast = Date.now();
+      this._saverStage = 0;
+      this._saverUnknown = true;   // brightness after a page load is unknown (e.g. reloaded while black)
+      this._saverAct = () => this._saverActivity();
+      ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(t =>
+        window.addEventListener(t, this._saverAct, { capture: true, passive: true }));
+      this._saverTimer = setInterval(() => this._saverTick(), 5000);
+    } else if (!want && this._saverTimer) {
+      if (this._saverStage) this._saverBright(255);
+      this._saverStop();
+    }
+  }
+
+  _saverStop() {
+    clearInterval(this._saverTimer); this._saverTimer = null;
+    clearTimeout(this._saverWakeT);
+    if (this._saverAct) ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(t =>
+      window.removeEventListener(t, this._saverAct, { capture: true, passive: true }));
+    this._saverAct = null;
+    this._saverEl?.remove(); this._saverEl = null;
+    this._saverStage = 0;
+  }
+
+  /** Stage the idle time calls for: 0 awake, 1 dim, 2 black */
+  _saverTick() {
+    const c = this._saverSaved();
+    const idle = (Date.now() - this._saverLast) / 60000;
+    const stage = c.dark > 0 && idle >= c.dark ? 2
+      : c.dim > 0 && idle >= c.dim && !(c.dark > 0 && c.dim >= c.dark) ? 1 : 0;
+    if (stage > this._saverStage && !this._saverWaking) this._saverSet(stage);
+  }
+
+  /** Any touch/key while awake or dim (the black stage is woken by its own layer) */
+  _saverActivity() {
+    if (this._saverStage === 2 || this._saverWaking) return;
+    this._saverLast = Date.now();
+    if (this._saverStage === 1 || this._saverUnknown) this._saverWake();
+  }
+
+  _saverSet(stage) {
+    const c = this._saverSaved();
+    this._saverStage = stage;
+    this._saverUnknown = false;
+    this._saverBright(stage === 2 ? DS_SAVER_BLACK_LEVEL : c.level);
+    // Dim with brightness control: no layer; without it a see-through dark layer (touches pass through)
+    if (stage === 1 && this._saverSvc()) { this._saverEl?.remove(); this._saverEl = null; return; }
+    const el = this._saverEl?.isConnected ? this._saverEl : this._saverMount();
+    el.style.background = stage === 2 ? '#000' : 'rgba(0,0,0,.6)';
+    el.style.pointerEvents = stage === 2 ? 'auto' : 'none';
+  }
+
+  /** Back to awake: layer away, full brightness, timers restart */
+  _saverWake() {
+    this._saverWaking = false;
+    this._saverStage = 0;
+    this._saverUnknown = false;
+    this._saverLast = Date.now();
+    this._saverEl?.remove(); this._saverEl = null;
+    this._saverBright(255);
+  }
+
+  /**
+   * The layer lives on document.body (above HA dialogs, not wiped by _render).
+   * The waking tap is swallowed: the layer stays a moment after the finger lifts, so the
+   * click that follows a touch cannot reach the button underneath.
+   */
+  _saverMount() {
+    const el = document.createElement('div');
+    el.id = 'ds-saver';
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', this._t('saver.wake'));
+    el.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483647;cursor:none;'
+      + '-webkit-tap-highlight-color:transparent;touch-action:none;';
+    const swallow = e => { e.preventDefault(); e.stopPropagation(); };
+    ['pointerdown', 'mousedown', 'touchstart', 'click', 'contextmenu', 'touchmove']
+      .forEach(t => el.addEventListener(t, swallow, { passive: false }));
+    const up = e => {
+      swallow(e);
+      if (this._saverStage !== 2 || this._saverWaking) return;
+      this._saverWaking = true;
+      clearTimeout(this._saverWakeT);
+      this._saverWakeT = setTimeout(() => this._saverWake(), 400);
+    };
+    ['pointerup', 'touchend', 'mouseup'].forEach(t => el.addEventListener(t, up, { passive: false }));
+    document.body.appendChild(el);
+    this._saverEl = el;
+    return el;
+  }
+
+  /** Notify service of the Companion app (without "notify."), only if HA knows it */
+  _saverSvc() {
+    const svc = this._saverSaved().notify;
+    if (!svc) return null;
+    const known = this._hass?.services;
+    return !known || known.notify?.[svc] ? svc : null;
+  }
+
+  /** Sets the tablet brightness via the Companion app (auto brightness off, then the level) */
+  _saverBright(level) {
+    const svc = this._saverSvc();
+    if (!svc || !this._hass?.callService) return;
+    const send = (message, command) => Promise.resolve(this._hass.callService('notify', svc, { message, data: { command } }))
+      .catch(e => console.warn('DeepSpace: screen saver brightness command failed', e));
+    send('command_auto_screen_brightness', 'turn_off')
+      .then(() => send('command_screen_brightness_level', Math.max(0, Math.min(255, Math.round(level)))));
   }
 
   // ═══════════════════════════════════════════════════════════════

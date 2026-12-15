@@ -7,6 +7,36 @@ MINOR = new feature, PATCH = fix.
 
 ---
 
+## v1.19.0 · 2026-12-15
+
+### Added
+- **Screen saver for the wall tablet** (work package T9). For kiosk users (card option `kiosk_users`) only: after
+  10 minutes without a touch the tablet brightness drops, after 30 minutes the screen turns black. One tap wakes it:
+  that tap is swallowed (nothing underneath is pressed), the brightness goes back to 100 % and the timers restart.
+  The brightness is set through the HA Companion app (`notify.mobile_app_<device>` commands
+  `command_auto_screen_brightness` and `command_screen_brightness_level`; the app needs the *Modify system settings*
+  permission). Without the Companion app the screen is only darkened by a layer.
+- **Admin Panel → Editing Main Dashboard → Screen saver:** on/off, dim time, black time, the Companion app device and
+  the dim brightness (`admin.saver`).
+
+![Admin Panel: the new Screen saver settings for the wall tablet (red frame)](docs/images/wn-1.19.0-screen-saver.webp)
+
+## v1.18.0 · 2026-12-15
+
+### Added
+- **Admin Panel → 🤖 Automations tab** (work package 04, request 3). Lists the Home Assistant automations in plain
+  words, grouped by floor (*Whole home* for automations on several floors or without a room), with a floor filter:
+  icon from the trigger (🌇 sunset, 🌅 sunrise, 🌙 night time, 💧 humidity …), name, *Active* / *Disabled*, last run,
+  the HA description, and three lines **When** / **Only if** / **Does** written from the automation itself
+  (e.g. "15 min after sunset", "Humidity rises above 70% for 2 min", "Living room lamp on at 10%").
+  Chips show the rooms (and floors) the automation watches or acts on. **Enable / Disable** and **▶ Run now**
+  ask for confirmation first (`automation.turn_on` / `turn_off` / `trigger`); *Edit in HA* opens the HA editor.
+  Automations are still created and edited in HA; the tab reads them live (WS `automation/config`, admin users).
+  Give an automation the HA label `ds_hidden` (YAML `automations_hidden_label`) to leave it out.
+  Strings `auto.*` (en/tr/de/es). The simulation has made-up automations built from the snapshot's devices.
+
+![Admin Panel: the new Automations tab (red frame)](docs/images/wn-1.18.0-automations.webp)
+
 ## v1.17.0 · 2026-12-13
 
 ### Added
@@ -20,7 +50,7 @@ MINOR = new feature, PATCH = fix.
 - **Card view uses the device icon.** A device card now shows the icon chosen for the device in the Admin Panel
   (set icon, emoji or image file) instead of the generic one.
 
-![Device icon groups in the Admin Panel icon dialog](docs/images/device-icons.webp)
+![Icon dialog with the new device icon set (red frame on the Lighting group)](docs/images/wn-1.17.0-device-icons.webp)
 
 ## v1.16.1 · 2026-12-13
 
@@ -45,6 +75,8 @@ MINOR = new feature, PATCH = fix.
   cooling. Data comes from the HA recorder (`history/history_during_period`), refreshed at most every 5 minutes.
   Open/closed is remembered per browser/tablet.
 
+![Read-only thermostat card with the 8-hour history chart, magnified](docs/images/wn-1.16.0-thermostat-history.webp)
+
 ## v1.15.1 · 2026-12-13
 
 ### Fixed
@@ -65,6 +97,8 @@ MINOR = new feature, PATCH = fix.
 ### Fixed
 - **Admin Panel → Discard** now also drops unsaved room boundary changes.
 
+![Admin Panel floor tab: the new Images bar with Upload (red frame)](docs/images/wn-1.15.0-floor-images.webp)
+
 ## v1.14.0 · 2026-12-12
 
 ### Added
@@ -76,6 +110,10 @@ MINOR = new feature, PATCH = fix.
   `color_temp_kelvin` or `effect`); the popup closes itself after 60 s without a touch. Also in the room panel of
   TopView / 3D. The palette is an SVG, so it shows on old Android WebViews too. Strings `lc.*` (en/tr/de/es).
 
+![Colour button on a colour light card, magnified](docs/images/wn-1.14.0-colour-button.webp)
+
+![The colour popup: preset colours, hue bar and white tones](docs/images/wn-1.14.0-colour-popup.webp)
+
 ## v1.13.0 · 2026-12-10
 
 ### Added
@@ -85,6 +123,8 @@ MINOR = new feature, PATCH = fix.
   layout file). Saved per picture as `admin.rooms.<area_id>.poly.<view>` (image pixels); the dashboard, room zoom and
   auto place use it. Works on views with an image (TopView / 3D); the vector plan is edited in the layout file.
   Strings `admin.modeDevices`, `admin.modeRooms`, `admin.room*` (en/tr/de/es).
+
+![Admin Panel floor tab: the new Room boundary mode (red frame)](docs/images/wn-1.13.0-room-editor.webp)
 
 ## v1.12.0 · 2026-12-10
 
@@ -98,6 +138,8 @@ MINOR = new feature, PATCH = fix.
 ### Upgrade note
 - If you use your own images, device icons placed on the old 3D / 3D+ images keep their positions only when the same
   images are listed as `render3d` / `render`; for new `top` / `iso` images place them again (Admin Panel → Auto place).
+
+![The new Card / TopView / 3D view switcher (red frame)](docs/images/wn-1.12.0-views.webp)
 
 ## v1.11.0 · 2026-12-03
 
