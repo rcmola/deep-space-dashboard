@@ -7,6 +7,50 @@ MINOR = new feature, PATCH = fix.
 
 ---
 
+## v1.17.0 · 2026-12-13
+
+### Added
+- **Device icon set in the Admin Panel.** The ⚙ Icon dialog of a device now offers 19 line icons in five groups:
+  *Lighting* (ceiling lamp, floor lamp, desk lamp, wall light, spotlight, LED strip, night light), *Appliances*
+  (washing machine, tumble dryer, robot vacuum), *Climate* (radiator, ventilation, fan, pedestal fan),
+  *Electronics* (TV, computer, tablet, mobile phone) and *Mobility* (EV charger). The icons follow the theme colours
+  and are drawn on the TopView / 3D floor plans and on the Card view.
+
+### Changed
+- **Card view uses the device icon.** A device card now shows the icon chosen for the device in the Admin Panel
+  (set icon, emoji or image file) instead of the generic one.
+
+![Device icon groups in the Admin Panel icon dialog](docs/images/device-icons.webp)
+
+## v1.16.1 · 2026-12-13
+
+### Changed
+- **No duplicate temperature/humidity rows under thermostat cards.** When a device has a thermostat, its temperature
+  and humidity sensors set to *● Show* in the Admin Panel are no longer listed under the thermostat on the device card:
+  the thermostat already shows current temperature and humidity. They still appear as value pills next to the
+  device icon on the TopView / 3D floor plan. Other sensors of the device (e.g. Tado mode) are still listed.
+
+## v1.16.0 · 2026-12-13
+
+### Changed
+- **Thermostat cards are read-only**. The − / + and ⏻ / 🔥 buttons are gone from the dashboard
+  (they caused accidental changes). The card now shows the room's **current temperature** (large), the **target**
+  ("Off" when the thermostat is off) and the **humidity**, all from the thermostat itself; the subtitle shows the mode
+  and turns orange with 🔥 while it is heating. A tap anywhere on the card opens the original Home Assistant
+  thermostat dialog, where the target and mode are changed.
+
+### Added
+- **📈 History on thermostat cards.** The small 📈 button expands the card with an 8-hour chart: room temperature
+  (line), target (dashed) and heating periods (orange strip), so you can see how long a room has been heating or
+  cooling. Data comes from the HA recorder (`history/history_during_period`), refreshed at most every 5 minutes.
+  Open/closed is remembered per browser/tablet.
+
+## v1.15.1 · 2026-12-13
+
+### Fixed
+- **Public transport popup stayed open only a few seconds:** every Home Assistant update redraws the card and took the
+  popup with it. It now stays open (with fresh departures) until 1 minute without interaction has passed.
+
 ## v1.15.0 · 2026-12-13
 
 ### Added

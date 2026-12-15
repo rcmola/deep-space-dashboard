@@ -43,7 +43,7 @@ function dsViewId(v) {
 }
 
 /** Card version (semver, see WHATS_NEW.md). Raise it with every release. */
-const DS_VERSION = '1.15.0';
+const DS_VERSION = '1.17.0';
 
 /**
  * Folder URL of this card file (with a trailing /), e.g. /local/deep-space/ or /hacsfiles/deep-space-dashboard/.
@@ -239,6 +239,14 @@ const DS_I18N = {
     'room.lightsOn': v => `${v.n} ${v.n === 1 ? 'light' : 'lights'} on`,
     'room.devicesOn': '{on}/{total} devices on',
     'room.noControls': 'No controllable devices',
+    'clim.current': 'Current',
+    'clim.target': 'Target',
+    'clim.humidity': 'Humidity',
+    'clim.history': 'History (8 h)',
+    'clim.histLoading': 'Loading history…',
+    'clim.histEmpty': 'No history yet',
+    'clim.hAgo': '−{n}h',
+    'clim.now': 'Now',
     'room.allSensors': 'All sensors ({n})',
     'plan.on': '{on}/{total} on',
     'plan.noDevices': 'no devices',
@@ -303,6 +311,31 @@ const DS_I18N = {
     'admin.roomNone': 'This room has no boundary on this picture yet: Draw rectangle.',
     'admin.autoPlaced': v => `${v.n} ${v.n === 1 ? 'device' : 'devices'} placed automatically`,
     'admin.presetIcons': 'Preset icons',
+    'admin.devIcons': 'Device icons',
+    'icons.grp.light': 'Lighting',
+    'icons.grp.appliance': 'Appliances',
+    'icons.grp.climate': 'Climate',
+    'icons.grp.electronics': 'Electronics',
+    'icons.grp.mobility': 'Mobility',
+    'icons.ceiling': 'Ceiling lamp',
+    'icons.floorlamp': 'Floor lamp',
+    'icons.desklamp': 'Desk lamp',
+    'icons.walllamp': 'Wall light',
+    'icons.spot': 'Spotlight',
+    'icons.ledstrip': 'LED strip',
+    'icons.nightlight': 'Night light',
+    'icons.washer': 'Washing machine',
+    'icons.dryer': 'Tumble dryer',
+    'icons.vacuum': 'Robot vacuum',
+    'icons.radiator': 'Radiator',
+    'icons.vent': 'Ventilation',
+    'icons.fan': 'Fan',
+    'icons.standfan': 'Pedestal fan',
+    'icons.tv': 'TV',
+    'icons.computer': 'Computer',
+    'icons.tablet': 'Tablet',
+    'icons.phone': 'Mobile phone',
+    'icons.evcharger': 'EV charger',
     'admin.defaultIcon': 'Default (by entity type)',
     'admin.imageFile': 'Image file (from the img/ folder)',
     'admin.chooseFile': 'Choose file…',
@@ -625,6 +658,14 @@ const DS_I18N = {
     'room.lightsOn': 'Şu an {n} ışık açık',
     'room.devicesOn': '{on}/{total} cihaz açık',
     'room.noControls': 'Kontrol edilebilir cihaz yok',
+    'clim.current': 'Mevcut',
+    'clim.target': 'Hedef',
+    'clim.humidity': 'Nem',
+    'clim.history': 'Geçmiş (8 sa)',
+    'clim.histLoading': 'Geçmiş yükleniyor…',
+    'clim.histEmpty': 'Henüz geçmiş yok',
+    'clim.hAgo': '−{n} sa',
+    'clim.now': 'Şimdi',
     'room.allSensors': 'Tüm sensörler ({n})',
     'plan.on': '{on}/{total} açık',
     'plan.noDevices': 'cihaz yok',
@@ -689,6 +730,31 @@ const DS_I18N = {
     'admin.roomNone': 'Bu odanın bu görselde henüz sınırı yok: Dikdörtgen çiz.',
     'admin.autoPlaced': '{n} cihaz otomatik yerleştirildi',
     'admin.presetIcons': 'Hazır ikonlar',
+    'admin.devIcons': 'Cihaz ikonları',
+    'icons.grp.light': 'Aydınlatma',
+    'icons.grp.appliance': 'Beyaz eşya',
+    'icons.grp.climate': 'İklim',
+    'icons.grp.electronics': 'Elektronik',
+    'icons.grp.mobility': 'Mobilite',
+    'icons.ceiling': 'Tavan lambası',
+    'icons.floorlamp': 'Ayaklı lamba',
+    'icons.desklamp': 'Masaüstü lambası',
+    'icons.walllamp': 'Duvar aydınlatma lambası',
+    'icons.spot': 'Spot lamba',
+    'icons.ledstrip': 'LED şerit',
+    'icons.nightlight': 'Gece lambası',
+    'icons.washer': 'Çamaşır makinesi',
+    'icons.dryer': 'Kurutma makinesi',
+    'icons.vacuum': 'Robot süpürge',
+    'icons.radiator': 'Kalorifer',
+    'icons.vent': 'Havalandırma',
+    'icons.fan': 'Fan',
+    'icons.standfan': 'Vantilatör',
+    'icons.tv': 'TV',
+    'icons.computer': 'Bilgisayar',
+    'icons.tablet': 'Tablet',
+    'icons.phone': 'Cep telefonu',
+    'icons.evcharger': 'e-Auto şarjı',
     'admin.defaultIcon': 'Varsayılan (varlık türüne göre)',
     'admin.imageFile': 'Görsel dosyası (img/ klasöründen)',
     'admin.chooseFile': 'Dosya seç…',
@@ -1011,6 +1077,14 @@ const DS_I18N = {
     'room.lightsOn': v => `${v.n} ${v.n === 1 ? 'Licht' : 'Lichter'} an`,
     'room.devicesOn': '{on}/{total} Geräte an',
     'room.noControls': 'Keine steuerbaren Geräte',
+    'clim.current': 'Aktuell',
+    'clim.target': 'Soll',
+    'clim.humidity': 'Feuchte',
+    'clim.history': 'Verlauf (8 Std)',
+    'clim.histLoading': 'Verlauf wird geladen…',
+    'clim.histEmpty': 'Noch kein Verlauf',
+    'clim.hAgo': '−{n} Std',
+    'clim.now': 'Jetzt',
     'room.allSensors': 'Alle Sensoren ({n})',
     'plan.on': '{on}/{total} an',
     'plan.noDevices': 'keine Geräte',
@@ -1075,6 +1149,31 @@ const DS_I18N = {
     'admin.roomNone': 'Dieser Raum hat auf diesem Bild noch keine Grenze: Rechteck zeichnen.',
     'admin.autoPlaced': v => `${v.n} ${v.n === 1 ? 'Gerät' : 'Geräte'} automatisch platziert`,
     'admin.presetIcons': 'Vorgefertigte Symbole',
+    'admin.devIcons': 'Gerätesymbole',
+    'icons.grp.light': 'Beleuchtung',
+    'icons.grp.appliance': 'Haushaltsgeräte',
+    'icons.grp.climate': 'Klima',
+    'icons.grp.electronics': 'Elektronik',
+    'icons.grp.mobility': 'Mobilität',
+    'icons.ceiling': 'Deckenleuchte',
+    'icons.floorlamp': 'Stehlampe',
+    'icons.desklamp': 'Schreibtischlampe',
+    'icons.walllamp': 'Wandleuchte',
+    'icons.spot': 'Strahler',
+    'icons.ledstrip': 'LED-Streifen',
+    'icons.nightlight': 'Nachtlicht',
+    'icons.washer': 'Waschmaschine',
+    'icons.dryer': 'Wäschetrockner',
+    'icons.vacuum': 'Saugroboter',
+    'icons.radiator': 'Heizkörper',
+    'icons.vent': 'Lüftung',
+    'icons.fan': 'Ventilator',
+    'icons.standfan': 'Standventilator',
+    'icons.tv': 'Fernseher',
+    'icons.computer': 'Computer',
+    'icons.tablet': 'Tablet',
+    'icons.phone': 'Handy',
+    'icons.evcharger': 'E-Auto-Ladestation',
     'admin.defaultIcon': 'Standard (nach Entitätstyp)',
     'admin.imageFile': 'Bilddatei (aus dem Ordner img/)',
     'admin.chooseFile': 'Datei wählen…',
@@ -1397,6 +1496,14 @@ const DS_I18N = {
     'room.lightsOn': v => `${v.n} ${v.n === 1 ? 'luz encendida' : 'luces encendidas'}`,
     'room.devicesOn': '{on}/{total} dispositivos encendidos',
     'room.noControls': 'Sin dispositivos controlables',
+    'clim.current': 'Actual',
+    'clim.target': 'Objetivo',
+    'clim.humidity': 'Humedad',
+    'clim.history': 'Historial (8 h)',
+    'clim.histLoading': 'Cargando historial…',
+    'clim.histEmpty': 'Aún sin historial',
+    'clim.hAgo': '−{n} h',
+    'clim.now': 'Ahora',
     'room.allSensors': 'Todos los sensores ({n})',
     'plan.on': '{on}/{total} encendidos',
     'plan.noDevices': 'sin dispositivos',
@@ -1461,6 +1568,31 @@ const DS_I18N = {
     'admin.roomNone': 'Esta habitación aún no tiene límite en esta imagen: Dibujar rectángulo.',
     'admin.autoPlaced': v => `${v.n} ${v.n === 1 ? 'dispositivo colocado' : 'dispositivos colocados'} automáticamente`,
     'admin.presetIcons': 'Iconos predefinidos',
+    'admin.devIcons': 'Iconos de dispositivos',
+    'icons.grp.light': 'Iluminación',
+    'icons.grp.appliance': 'Electrodomésticos',
+    'icons.grp.climate': 'Clima',
+    'icons.grp.electronics': 'Electrónica',
+    'icons.grp.mobility': 'Movilidad',
+    'icons.ceiling': 'Lámpara de techo',
+    'icons.floorlamp': 'Lámpara de pie',
+    'icons.desklamp': 'Lámpara de escritorio',
+    'icons.walllamp': 'Aplique de pared',
+    'icons.spot': 'Foco',
+    'icons.ledstrip': 'Tira LED',
+    'icons.nightlight': 'Luz nocturna',
+    'icons.washer': 'Lavadora',
+    'icons.dryer': 'Secadora',
+    'icons.vacuum': 'Robot aspirador',
+    'icons.radiator': 'Radiador',
+    'icons.vent': 'Ventilación',
+    'icons.fan': 'Ventilador',
+    'icons.standfan': 'Ventilador de pie',
+    'icons.tv': 'TV',
+    'icons.computer': 'Ordenador',
+    'icons.tablet': 'Tableta',
+    'icons.phone': 'Móvil',
+    'icons.evcharger': 'Cargador de coche eléctrico',
     'admin.defaultIcon': 'Predeterminado (según el tipo de entidad)',
     'admin.imageFile': 'Archivo de imagen (de la carpeta img/)',
     'admin.chooseFile': 'Elegir archivo…',
@@ -2013,6 +2145,8 @@ const ICONS = {
 
 /** Weather popup closes by itself after this long without interaction (ms) */
 const DS_WX_POPUP_MS = 60 * 1000;
+/** Transport popup closes itself after this long without interaction (03.02) */
+const DS_TR_POPUP_MS = 60 * 1000;
 
 /**
  * Returns the weather icon as an HTML div.
@@ -2083,6 +2217,8 @@ const DS_EXCLUDED_DOMAINS = [
 ];
 
 /** Domains shown as control cards (order = order on screen). All others become sensor chips. */
+/** Thermostat history chart window (03.12) */
+const DS_CLIM_HIST_MS = 8 * 3600e3;
 const DS_CONTROL_DOMAINS = ['light', 'switch', 'fan', 'input_boolean', 'climate', 'media_player', 'cover', 'vacuum', 'lock', 'camera', 'scene', 'script'];
 
 /** Domains toggled on tap. All others open HA's more-info dialog on tap. */
@@ -2369,6 +2505,50 @@ const DS_ICON_CHOICES = [
   '💡', '🛋️', '📺', '🔌', '🌡️', '💧', '🚪', '🪟', '🔥', '❄️', '🌀', '🧺', '🍽️', '☕', '🎵', '🔊', '📷', '🔒',
   '🤖', '🖥️', '💻', '🎮', '🛏️', '🚿', '🛁', '🚗', '⚡', '🌿', '🪴', '🕯️', '📡', '🧊', '🍳', '🧹', '🔔', '🐾',
 ];
+
+/**
+ * Device icon set (Admin Panel → ⚙ Icon): line icons on a 24×24 grid, 1.8 stroke, currentColor only,
+ * so they follow the theme. Stored in admin.devices.<key>.icon as 'ds:<id>'.
+ */
+const DS_DEV_ICONS = {
+  ledstrip: '<rect x="2.5" y="9" width="19" height="6" rx="1.5"/><circle cx="6.5" cy="12" r=".6" fill="currentColor"/><circle cx="10.2" cy="12" r=".6" fill="currentColor"/><circle cx="13.8" cy="12" r=".6" fill="currentColor"/><circle cx="17.5" cy="12" r=".6" fill="currentColor"/><path d="M6.5 6V4.5M12 6V4.5M17.5 6V4.5M6.5 18v1.5M12 18v1.5M17.5 18v1.5"/>',
+  floorlamp: '<path d="M8 3h8l2.5 6h-13z"/><path d="M12 9v11.5M8.5 21h7"/>',
+  desklamp: '<path d="M6 21h8M10 21l-3-7 6-6"/><path d="M13.5 7.5 15 3l6 6-4.5 1.5z"/><path d="M19.5 13.5l.8 1.6M16.8 14.8l.3 1.7"/>',
+  walllamp: '<path d="M4 4v16"/><path d="M4 14h5a3 3 0 0 0 3-3v-1"/><path d="M8.5 4h7l1.5 6h-10z"/><path d="M15.5 14l1.5 1.5M18.5 12.5l1.5.5"/>',
+  spot: '<path d="M3 3h18M12 3v3"/><path d="M8.5 6h7l1.5 7h-10z"/><path d="M7 16l-2 4.5M12 16v5M17 16l2 4.5"/>',
+  ceiling: '<path d="M4 3h16M12 3v5"/><path d="M5 15a7 7 0 0 1 14 0z"/><path d="M10 15a2 2 0 0 0 4 0"/><path d="M12 19.5V21M7.5 18.5l-1 1.2M16.5 18.5l1 1.2"/>',
+  nightlight: '<path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10z"/><path d="M17 3v3M15.5 4.5h3"/>',
+  washer: '<rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M4 7h16M7 4.8h.01M9.5 4.8h.01"/><circle cx="12" cy="14" r="4.5"/><path d="M7.6 14.5c1.5-1 3-1 4.4 0s2.9 1 4.4 0"/>',
+  dryer: '<rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M4 7h16M7 4.8h.01"/><circle cx="16.5" cy="4.8" r=".8"/><circle cx="12" cy="14" r="4.5"/><path d="M10.5 12c.7.7.7 1.4 0 2.1s-.7 1.4 0 2.1M13.5 12c.7.7.7 1.4 0 2.1s-.7 1.4 0 2.1"/>',
+  vacuum: '<circle cx="12" cy="12" r="9"/><path d="M5.2 9a7.5 7.5 0 0 1 13.6 0"/><circle cx="12" cy="13.5" r="2.2"/>',
+  radiator: '<rect x="3" y="4" width="3.5" height="15" rx="1.75"/><rect x="7.5" y="4" width="3.5" height="15" rx="1.75"/><rect x="12" y="4" width="3.5" height="15" rx="1.75"/><rect x="16.5" y="4" width="3.5" height="15" rx="1.75"/><path d="M5 19v2M18 19v2"/>',
+  vent: '<rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 8h10M7 12h10M7 16h10"/>',
+  fan: '<circle cx="12" cy="12" r="1.8"/><path d="M12 10.2c-1-3.5 0-7.2 3-7.2 2.6 0 2.2 4-1.4 6.6"/><path d="M12 10.2c-1-3.5 0-7.2 3-7.2 2.6 0 2.2 4-1.4 6.6" transform="rotate(120 12 12)"/><path d="M12 10.2c-1-3.5 0-7.2 3-7.2 2.6 0 2.2 4-1.4 6.6" transform="rotate(240 12 12)"/>',
+  standfan: '<circle cx="12" cy="9" r="6.5"/><circle cx="12" cy="9" r="1.2"/><path d="M12 3.8v4M12 10.2v4M6.8 9h4M13.2 9h4"/><path d="M12 15.5V21M7.5 21h9"/>',
+  phone: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
+  tablet: '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M18.5 12h.01"/>',
+  tv: '<rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/>',
+  computer: '<rect x="2.5" y="4" width="13" height="10" rx="1.2"/><path d="M6 18.5h6M9 14v4.5"/><rect x="17.5" y="4" width="4" height="15" rx="1"/><path d="M19.5 7h.01"/>',
+  evcharger: '<rect x="4" y="3" width="10" height="18" rx="2"/><path d="M3 21h12"/><path d="M10 7l-2.5 4h3L8 15"/><path d="M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8M19.5 4.5V8M22 4.5V8"/>',
+};
+
+/** Groups of the device icon picker, in order: [i18n group key suffix, icon ids] */
+const DS_DEV_ICON_GROUPS = [
+  ['light', ['ceiling', 'floorlamp', 'desklamp', 'walllamp', 'spot', 'ledstrip', 'nightlight']],
+  ['appliance', ['washer', 'dryer', 'vacuum']],
+  ['climate', ['radiator', 'vent', 'fan', 'standfan']],
+  ['electronics', ['tv', 'computer', 'tablet', 'phone']],
+  ['mobility', ['evcharger']],
+];
+
+/** Is the admin icon value one of the device icon set ('ds:<id>') */
+const dsIsDevIcon = icon => typeof icon === 'string' && icon.startsWith('ds:') && !!DS_DEV_ICONS[icon.slice(3)];
+
+/** Device icon as inline SVG; `attrs` adds attributes (size, position, colour) */
+function dsDevIconSvg(icon, attrs = '') {
+  const body = DS_DEV_ICONS[String(icon).replace(/^ds:/, '')];
+  return body ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${attrs}>${body}</svg>` : '';
+}
 
 /** Admin Panel gear icon (mdi:cog) */
 const DS_GEAR_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64z"/></svg>';
@@ -3636,7 +3816,10 @@ class DeepSpaceDashboard extends HTMLElement {
     const cfg = d.key ? this._devCfg(d.key) : {};
     const r = rad * (cfg.size || 1);
     const isImg = typeof cfg.icon === 'string' && /\.(png|webp|gif|svg|jpe?g)$/i.test(cfg.icon);
-    const glyph = isImg
+    // Device set icon: the plan circle is always dark, so the line icon is drawn light (like the emoji)
+    const glyph = dsIsDevIcon(cfg.icon)
+      ? dsDevIconSvg(cfg.icon, `class="dsi" x="${(cx - r * .62).toFixed(1)}" y="${(cy - r * .62).toFixed(1)}" width="${(r * 1.24).toFixed(1)}" height="${(r * 1.24).toFixed(1)}" color="#fff" pointer-events="none"`)
+      : isImg
       ? `<image href="${dsEsc(this._asset(cfg.icon))}" x="${(cx - r * .72).toFixed(1)}" y="${(cy - r * .72).toFixed(1)}" width="${(r * 1.44).toFixed(1)}" height="${(r * 1.44).toFixed(1)}"/>`
       : `<text x="${cx.toFixed(1)}" y="${(cy + r * .36).toFixed(1)}" text-anchor="middle" font-size="${(r * .95).toFixed(0)}">${cfg.icon ? dsEsc(cfg.icon) : dsEntityIcon(d.eid.split('.')[0], st?.attributes?.device_class)}</text>`;
     const sel = this._planEdit && d.key && d.key === this._adminSelDev;
@@ -4242,6 +4425,15 @@ class DeepSpaceDashboard extends HTMLElement {
     if (this._renderPending) { this._renderPending = false; this._render(); }
   }
 
+  /** Card view icon of an entity from its device's admin icon (set icon, emoji or img/ file); '' when none */
+  _cardDevIcon(eid) {
+    const icon = this._devCfg(this._entDevice(eid) || eid).icon;
+    if (!icon) return '';
+    if (dsIsDevIcon(icon)) return dsDevIconSvg(icon, 'class="dsi"');
+    if (/\.(png|webp|gif|svg|jpe?g)$/i.test(icon)) return `<img class="dsi" src="${dsEsc(this._asset(icon))}" alt="">`;
+    return dsEsc(icon);
+  }
+
   /** Mushroom card for on/off ("Kitchen LED") and dimmable ("Bar Lights") devices */
   _mushCardHtml(eid, color, areaName) {
     const st = this._hass.states[eid];
@@ -4256,7 +4448,7 @@ class DeepSpaceDashboard extends HTMLElement {
     return `<div class="mc ${on ? 'on' : ''} ${unav ? 'unav' : ''} ${dim ? 'dim' : ''}" style="--ac:${ac};--ac28:${dsAlpha(ac, .28)};--ac22:${dsAlpha(ac, .22)}"
         data-entity="${eid}" data-action="${DS_TOGGLE_DOMAINS.includes(dom) ? 'toggle' : 'more-info'}" title="${dsEsc(eid)}">
       <div class="mc-r">
-        <div class="mi">${dsEntityIcon(dom, a.device_class)}</div>
+        <div class="mi">${this._cardDevIcon(eid) || dsEntityIcon(dom, a.device_class)}</div>
         <div class="mt"><div class="mn1">${dsEsc(this._entName(eid, areaName))}</div><div class="ms1">${dsEsc(status)}</div></div>
         ${this._isColorLight(eid) && !unav ? `<button class="mcol ${rgb ? 'set' : ''}" data-entity="${eid}" title="${dsEsc(this._t('lc.open'))}"
           style="--sw:${rgb || 'transparent'};--sw45:${rgb ? dsAlpha(rgb, .45) : 'transparent'}">${DS_PALETTE_SVG}</button>` : ''}
@@ -4265,25 +4457,133 @@ class DeepSpaceDashboard extends HTMLElement {
     </div>`;
   }
 
-  /** Thermostat card (full width): current temperature, mode, target − / +, off / heat */
+  /**
+   * Thermostat card (full width, read-only, 03.12): current room temperature, target, humidity from the
+   * climate entity. No controls on the dashboard (mis-taps) — a tap opens the HA more-info dialog.
+   * 📈 toggles an 8-hour temperature history chart below the values (remembered per browser).
+   */
   _climCardHtml(eid, color, areaName) {
     const st = this._hass.states[eid], a = st.attributes || {};
     const off = st.state === 'off', unav = st.state === 'unavailable';
-    const tgt = a.temperature != null ? Number(a.temperature).toFixed(1) : '—';
-    return `<div class="mc clim ${off ? '' : 'on'} ${unav ? 'unav' : ''}" style="--ac:${color};--ac28:${dsAlpha(color, .28)};--ac22:${dsAlpha(color, .22)}" data-entity="${eid}" data-action="more-info">
+    const fmt = v => { const n = parseFloat(v); return isNaN(n) || unav ? '—'
+      : n.toLocaleString(this._locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
+    const heating = a.hvac_action === 'heating';
+    const MODE = { off: 'state.off', heat: 'state.heat', cool: 'state.cool', auto: 'state.auto', heat_cool: 'state.auto', dry: 'state.dry', fan_only: 'state.fan_only' };
+    const mode = unav ? this._t('state.unavailable') : MODE[st.state] ? this._t(MODE[st.state]) : st.state;
+    const hum = parseFloat(a.current_humidity);
+    const open = this._climHistOpen().has(eid);
+    return `<div class="mc clim ${off ? '' : 'on'} ${heating ? 'heating' : ''} ${unav ? 'unav' : ''}" style="--ac:${color};--ac28:${dsAlpha(color, .28)};--ac22:${dsAlpha(color, .22)}" data-entity="${eid}" data-action="more-info">
       <div class="mc-r">
-        <div class="mi">🌡️</div>
-        <div class="mt"><div class="mn1">${dsEsc(this._entName(eid, areaName))}</div><div class="ms1">${dsEsc(this._entStatus(eid))}</div></div>
-        <div class="ct">
-          <button class="cbtn" data-entity="${eid}" data-cmd="down" ${off || unav ? 'disabled' : ''}>−</button>
-          <span class="cv">${off ? this._t('state.off') : tgt + '°'}</span>
-          <button class="cbtn" data-entity="${eid}" data-cmd="up" ${off || unav ? 'disabled' : ''}>+</button>
-        </div>
+        <div class="mi">${this._cardDevIcon(eid) || '🌡️'}</div>
+        <div class="mt"><div class="mn1">${dsEsc(this._entName(eid, areaName))}</div><div class="ms1">${dsEsc(mode)}${heating ? ' · 🔥' : ''}</div></div>
+        <button class="chist ${open ? 'act' : ''}" data-entity="${eid}" title="${dsEsc(this._t('clim.history'))}">📈</button>
       </div>
-      <div class="cm">
-        <button class="cbtn ${off ? 'sel' : ''}" data-entity="${eid}" data-cmd="off">⏻</button>
-        <button class="cbtn heat ${st.state === 'heat' ? 'sel' : ''}" data-entity="${eid}" data-cmd="heat">🔥</button>
+      <div class="cvals">
+        <div class="cvl big"><b>${fmt(a.current_temperature)}°</b><span>${this._t('clim.current')}</span></div>
+        <div class="cvl"><b>${off ? dsEsc(this._t('state.off')) : '→ ' + fmt(a.temperature) + '°'}</b><span>${this._t('clim.target')}</span></div>
+        ${isNaN(hum) ? '' : `<div class="cvl"><b>💧 ${Math.round(hum)}%</b><span>${this._t('clim.humidity')}</span></div>`}
       </div>
+      ${open ? this._climHistHtml(eid) : ''}
+    </div>`;
+  }
+
+  /** Thermostats whose history chart is open (localStorage, per browser/tablet) */
+  _climHistOpen() {
+    if (!this._climHist) {
+      let v = [];
+      try { v = JSON.parse(localStorage.getItem('ds-clim-hist') || '[]'); } catch (e) { /* storage unavailable */ }
+      this._climHist = new Set(Array.isArray(v) ? v : []);
+    }
+    return this._climHist;
+  }
+
+  _climHistToggle(eid) {
+    const s = this._climHistOpen();
+    s.has(eid) ? s.delete(eid) : s.add(eid);
+    try { localStorage.setItem('ds-clim-hist', JSON.stringify([...s])); } catch (e) { /* storage unavailable */ }
+    this._render();
+  }
+
+  /**
+   * Loads the last 8 hours of a climate entity from the recorder (history/history_during_period, with
+   * attributes: current_temperature lives there). Cached; refetched at most every 5 minutes.
+   */
+  async _climHistLoad(eid) {
+    if (!this._hass?.callWS) return;
+    this._climHistData = this._climHistData || {};
+    const old = this._climHistData[eid];
+    if (old && (old.busy || Date.now() - old.at < 5 * 60e3)) return;
+    this._climHistData[eid] = { pts: old?.pts || null, at: Date.now(), busy: true };
+    const end = new Date(), start = new Date(end.getTime() - DS_CLIM_HIST_MS);
+    let pts = old?.pts || null;
+    try {
+      const res = await this._hass.callWS({ type: 'history/history_during_period', entity_ids: [eid],
+        start_time: start.toISOString(), end_time: end.toISOString(), include_start_time_state: true,
+        significant_changes_only: false, minimal_response: false, no_attributes: false });
+      let attrs = {};
+      pts = (res?.[eid] || []).map(r => {
+        attrs = r.a || r.attributes || attrs;   // compressed rows ({s, a, lc, lu}) or full state objects
+        const ts = r.lu ?? r.lc;
+        const t = ts != null ? ts * 1000 : Date.parse(r.last_updated || r.last_changed);
+        const s = r.s ?? r.state;
+        const n = v => { const x = parseFloat(v); return isNaN(x) ? null : x; };
+        return { t, cur: n(attrs.current_temperature), tgt: s === 'off' ? null : n(attrs.temperature), heat: attrs.hvac_action === 'heating' };
+      }).filter(p => !isNaN(p.t));
+    } catch (e) {
+      console.warn('[deep-space] climate history', eid, e);
+    }
+    this._climHistData[eid] = { pts: pts || [], at: Date.now(), busy: false };
+    if (this._dragging || this._adminOpen) this._renderPending = true; else this._render();
+  }
+
+  /** 8-hour history chart: room temperature (line), target (dashed), heating periods (orange strip) */
+  _climHistHtml(eid) {
+    this._climHistLoad(eid);
+    const data = this._climHistData?.[eid];
+    if (!data?.pts) return `<div class="chg"><div class="chg-msg">${this._t('clim.histLoading')}</div></div>`;
+    const now = Date.now(), t0 = now - DS_CLIM_HIST_MS;
+    // Live state as the last point, so the line always reaches "now"
+    const st = this._hass.states[eid], a = st?.attributes || {};
+    const live = { t: now, cur: parseFloat(a.current_temperature), tgt: st?.state === 'off' ? null : parseFloat(a.temperature), heat: a.hvac_action === 'heating' };
+    ['cur', 'tgt'].forEach(k => { if (isNaN(live[k])) live[k] = null; });
+    const pts = [...data.pts.filter(p => p.t < now), live]
+      .filter((p, i, arr) => i === arr.length - 1 || arr[i + 1].t > t0)   // drop rows superseded before the window
+      .map(p => ({ ...p, t: Math.max(p.t, t0) }));
+    const vals = pts.flatMap(p => [p.cur, p.tgt]).filter(v => v != null);
+    if (pts.filter(p => p.cur != null).length < 2 || !vals.length) {
+      return `<div class="chg"><div class="chg-msg">${this._t('clim.histEmpty')}</div></div>`;
+    }
+    let lo = Math.floor(Math.min(...vals) - .5), hi = Math.ceil(Math.max(...vals) + .5);
+    if (hi - lo < 2) { lo -= 1; hi += 1; }
+    const W = 300, H = 54, X = t => ((t - t0) / DS_CLIM_HIST_MS * W).toFixed(1), Y = v => (H - (v - lo) / (hi - lo) * H).toFixed(1);
+    // Step lines: a value holds until the next recorded change
+    const step = k => {
+      let d = '', prev = null;
+      pts.forEach((p, i) => {
+        const v = p[k];
+        if (v == null) { prev = null; return; }
+        if (prev == null) d += `M${X(p.t)} ${Y(v)}`;
+        else d += `H${X(p.t)}V${Y(v)}`;
+        prev = v;
+        if (i === pts.length - 1) d += `H${W}`;
+      });
+      return d;
+    };
+    const heat = pts.map((p, i) => p.heat && i < pts.length - 1
+      ? `<rect x="${X(p.t)}" y="${H + 3}" width="${Math.max(.5, X(pts[i + 1].t) - X(p.t)).toFixed(1)}" height="3" rx="1"/>` : '').join('');
+    const hrs = DS_CLIM_HIST_MS / 3600e3;
+    const ticks = [hrs, hrs * 3 / 4, hrs / 2, hrs / 4].map(h => this._t('clim.hAgo', { n: h })).concat(this._t('clim.now'));
+    return `<div class="chg">
+      <div class="chg-plot">
+        <svg viewBox="0 0 ${W} ${H + 6}" preserveAspectRatio="none">
+          <path class="chg-grid" d="M0 0H${W}M0 ${H / 2}H${W}M0 ${H}H${W}"/>
+          <path class="chg-tgt" d="${step('tgt')}"/>
+          <path class="chg-cur" d="${step('cur')}"/>
+          <g class="chg-heat">${heat}</g>
+        </svg>
+        <span class="chg-y top">${hi}°</span><span class="chg-y bot">${lo}°</span>
+      </div>
+      <div class="chg-x">${ticks.map(s => `<span>${dsEsc(s)}</span>`).join('')}</div>
     </div>`;
   }
 
@@ -4321,6 +4621,16 @@ class DeepSpaceDashboard extends HTMLElement {
     const grp = key => groups.get(key) || groups.set(key, { ctrl: [], extra: [] }).get(key);
     ctrl.forEach(e => grp(this._entDevice(e) || e).ctrl.push(e));
     sens.filter(e => this._entPref(e) === true && this._entDevice(e)).forEach(e => grp(this._entDevice(e)).extra.push(e));
+    // A thermostat card already shows current temperature (and humidity when the climate entity has it):
+    // drop the device's matching sensor rows here. They stay on the floor plan sensor pills.
+    groups.forEach(g => {
+      const clim = g.ctrl.filter(e => e.startsWith('climate.')).map(e => this._hass.states[e]?.attributes || {});
+      if (!clim.length) return;
+      const dup = new Set();
+      if (clim.some(a => a.current_temperature != null)) dup.add('temperature');
+      if (clim.some(a => a.current_humidity != null)) dup.add('humidity');
+      g.extra = g.extra.filter(e => !(e.startsWith('sensor.') && dup.has(this._hass.states[e]?.attributes?.device_class)));
+    });
     const cards = [...groups.entries()].map(([key, g]) => {
       if (g.ctrl.length + g.extra.length === 1 && g.ctrl.length) return one(g.ctrl[0]);
       return `<div class="dcard">
@@ -5358,6 +5668,10 @@ class DeepSpaceDashboard extends HTMLElement {
       .adm-mh { font-size: 14px; margin-bottom: 4px; }
       .adm-emo { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
       .adm-e { font-size: 18px; aspect-ratio: 1 / 1; background: rgba(var(--ds-fg-rgb),.05); border: 1px solid transparent; border-radius: calc(8px * var(--ds-radius-k)); cursor: pointer; color: rgb(var(--ds-fg-rgb)); }
+      .adm-e svg { width: 22px; height: 22px; display: block; margin: auto; }
+      .adm-eg { font-size: 10.5px; font-weight: 600; color: rgba(var(--ds-fg-rgb),.55); margin-top: 2px; }
+      .mi svg.dsi { width: 17px; height: 17px; color: rgba(var(--ds-fg-rgb),.9); }
+      .mi img.dsi { width: 18px; height: 18px; object-fit: contain; }
       .adm-e.act { border-color: rgb(var(--ds-warn-rgb)); background: rgba(var(--ds-warn-rgb),.15); }
       /* Admin "🛒 Shopping" tab (03.03) */
       .se-wrap { display: flex; gap: 14px; height: 100%; min-height: 0; }
@@ -5581,15 +5895,29 @@ class DeepSpaceDashboard extends HTMLElement {
         background: var(--ac22); }
       .mc:not(.on) .mbar { background: rgba(var(--ds-fg-rgb),.06); }
       .mfill { position: absolute; inset: 0 auto 0 0; background: var(--ac); border-radius: 9px 0 0 9px; transition: width .15s; }
-      .ct { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-      .cv { font-size: 18px; font-weight: 300; color: rgb(var(--ds-fg-rgb)); min-width: 46px; text-align: center; white-space: nowrap; }
-      .cbtn { font: inherit; font-size: 15px; color: rgb(var(--ds-fg-rgb)); background: rgba(var(--ds-fg-rgb),.07); border: 0; border-radius: calc(8px * var(--ds-radius-k));
-        min-width: 30px; height: 30px; cursor: pointer; }
-      .cbtn:disabled { opacity: .3; cursor: default; }
-      .cm { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-      .cm .cbtn { width: 100%; font-size: 13px; }
-      .cm .cbtn.sel { background: rgba(var(--ds-fg-rgb),.18); }
-      .cm .cbtn.heat.sel { background: var(--ds-heat); }
+      /* Thermostat card (03.12): read-only values + optional 8 h history chart */
+      .chist { font: inherit; font-size: 13px; line-height: 1; flex-shrink: 0; width: 30px; height: 30px; border: 0;
+        border-radius: calc(8px * var(--ds-radius-k)); background: rgba(var(--ds-fg-rgb),.07); cursor: pointer; opacity: .75; }
+      .chist.act { background: var(--ac28); opacity: 1; }
+      .mc.clim.heating .ms1 { color: var(--ds-heat); }
+      .cvals { display: flex; align-items: flex-end; gap: 6px; }
+      .cvl { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+      .cvl b { font-size: 15px; font-weight: 500; color: rgb(var(--ds-fg-rgb)); white-space: nowrap; }
+      .cvl.big b { font-size: 22px; font-weight: 300; }
+      .mc.clim:not(.on) .cvl:not(.big) b { color: rgba(var(--ds-fg-rgb),.5); }
+      .cvl span { font-size: 9px; font-weight: 600; color: rgba(var(--ds-fg-rgb),.45); text-transform: uppercase; letter-spacing: .04em; }
+      .chg { border-top: 1px solid rgba(var(--ds-fg-rgb),.08); padding-top: 6px; }
+      .chg-msg { font-size: 10px; color: rgba(var(--ds-fg-rgb),.45); text-align: center; padding: 14px 0; }
+      .chg-plot { position: relative; height: 64px; }
+      .chg-plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+      .chg-plot path { fill: none; vector-effect: non-scaling-stroke; }
+      .chg-grid { stroke: rgba(var(--ds-fg-rgb),.08); stroke-width: 1; }
+      .chg-tgt { stroke: rgba(var(--ds-fg-rgb),.35); stroke-width: 1; stroke-dasharray: 3 3; }
+      .chg-cur { stroke: var(--ac); stroke-width: 2; stroke-linejoin: round; }
+      .chg-heat rect { fill: var(--ds-heat); }
+      .chg-y { position: absolute; left: 2px; font-size: 9px; color: rgba(var(--ds-fg-rgb),.45); pointer-events: none; }
+      .chg-y.top { top: -2px; } .chg-y.bot { bottom: 8px; }
+      .chg-x { display: flex; justify-content: space-between; font-size: 9px; color: rgba(var(--ds-fg-rgb),.4); margin-top: 2px; }
 
       /* ── Main area header + view switcher ── */
       .mh { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
@@ -5828,19 +6156,9 @@ class DeepSpaceDashboard extends HTMLElement {
         else if (pct != null) this._hass.callService('light', 'turn_on', { entity_id: eid, brightness_pct: pct });
       });
     });
-    // Thermostat: − / + target temperature, ⏻ / 🔥 mode
-    sr.querySelectorAll('.cbtn').forEach(btn =>
-      btn.addEventListener('click', ev => {
-        ev.stopPropagation();
-        const eid = btn.dataset.entity, cmd = btn.dataset.cmd;
-        const cur = parseFloat(this._hass.states[eid]?.attributes?.temperature);
-        if (cmd === 'up' || cmd === 'down') {
-          if (isNaN(cur)) return;
-          this._hass.callService('climate', 'set_temperature', { entity_id: eid, temperature: cur + (cmd === 'up' ? 0.5 : -0.5) });
-        } else {
-          this._hass.callService('climate', 'set_hvac_mode', { entity_id: eid, hvac_mode: cmd });
-        }
-      })
+    // Thermostat: 📈 shows / hides the history chart (the card itself opens more-info)
+    sr.querySelectorAll('.chist').forEach(btn =>
+      btn.addEventListener('click', ev => { ev.stopPropagation(); this._climHistToggle(btn.dataset.entity); })
     );
     // Chips: sensor → more-info dialog; ≡ → expand/collapse all sensors of the room
     sr.querySelectorAll('.chip[data-entity]').forEach(el =>
@@ -5933,27 +6251,14 @@ class DeepSpaceDashboard extends HTMLElement {
     if (this._wxOpen) this._wxMountPopup(sky);   // re-render wiped the popup: put it back
     this.shadowRoot.getElementById('wx-sb')?.addEventListener('click', openWxPopup);
 
-    // Public transport popup (closes itself after a timeout; any touch/scroll inside restarts it)
+    // Public transport popup (survives re-renders and closes itself, see _trMountPopup)
     this.shadowRoot.getElementById('transport-card')?.addEventListener('click', () => {
-      const ex = this.shadowRoot.getElementById('tr-overlay');
-      clearTimeout(this._trTimer);
-      if (ex) { ex.remove(); return; }
-      const tmp = document.createElement('div');
-      tmp.innerHTML = this._transportPopupHtml();
-      const ov = tmp.firstElementChild;
-      if (!ov) return;
-      this.shadowRoot.appendChild(ov);
-      const close = () => { clearTimeout(this._trTimer); ov.remove(); };
-      const arm = () => {
-        clearTimeout(this._trTimer);
-        this._trTimer = setTimeout(close, this._trPopupMs || 60000);
-      };
-      arm();
-      ['pointerdown', 'wheel', 'touchstart'].forEach(ev => ov.addEventListener(ev, arm, { passive: true }));
-      ov.firstElementChild?.addEventListener('scroll', arm, { passive: true });
-      ov.addEventListener('click', e => { if (e.target === ov) close(); });
-      ov.querySelector('#tr-close')?.addEventListener('click', close);
+      if (this._trOpen) { this._trClosePopup(); return; }
+      this._trOpen = true;
+      this._trScroll = 0;
+      this._trMountPopup();
     });
+    if (this._trOpen) this._trMountPopup();   // re-render wiped the popup: put it back
     this.shadowRoot.getElementById('wx-pill')?.addEventListener('click', openWxPopup);
 
     // Internet card (sidebar or bottom bar): details popup
@@ -7094,6 +7399,10 @@ class DeepSpaceDashboard extends HTMLElement {
         <button class="adm-e ${!t.icon ? 'act' : ''}" data-icon="" title="${this._t('admin.defaultIcon')}">↺</button>
         ${DS_ICON_CHOICES.map(e => `<button class="adm-e ${t.icon === e ? 'act' : ''}" data-icon="${e}">${e}</button>`).join('')}
       </div>
+      <div class="adm-cap">${this._t('admin.devIcons')}</div>
+      ${DS_DEV_ICON_GROUPS.map(([g, ids]) => `<div class="adm-eg">${this._t('icons.grp.' + g)}</div>
+        <div class="adm-emo">${ids.map(id => `<button class="adm-e ${t.icon === 'ds:' + id ? 'act' : ''}" data-icon="ds:${id}"
+          title="${this._t('icons.' + id)}">${dsDevIconSvg(id)}</button>`).join('')}</div>`).join('')}
       <div class="adm-cap">${this._t('admin.imageFile')}</div>
       <label class="adm-file">${this._t('admin.chooseFile')}<input type="file" id="adm-file" accept="image/*"></label>
       <span class="adm-muted">${isImg ? dsEsc(t.icon) : this._t('admin.fileHint')}</span>
@@ -7680,7 +7989,7 @@ class DeepSpaceDashboard extends HTMLElement {
   disconnectedCallback() {
     if (this._ticker) clearInterval(this._ticker);
     this._shopUnsubscribe();
-    clearTimeout(this._trTimer);
+    this._trClosePopup();
     clearInterval(this._enTimer);
     clearTimeout(this._enPopTimer);
     clearInterval(this._calTimer); this._calTimer = null;
@@ -8217,6 +8526,41 @@ class DeepSpaceDashboard extends HTMLElement {
       ${rows}
       <div style="margin-top:5px;font-size:8px;color:rgba(var(--ds-fg-rgb),.3);text-align:center">${this._t('transit.all')}</div>
     </div>`;
+  }
+
+  /**
+   * Draws the transport popup into the Shadow DOM. _render() rewrites the Shadow DOM on every
+   * HA update, so while the popup is open (_trOpen) it is mounted again after each render with
+   * fresh departures, keeping its scroll position. It closes by itself after DS_TR_POPUP_MS
+   * without interaction; a re-render does not restart that timer.
+   */
+  _trMountPopup() {
+    this.shadowRoot.getElementById('tr-overlay')?.remove();
+    const tmp = document.createElement('div');
+    tmp.innerHTML = this._transportPopupHtml();
+    const ov = tmp.firstElementChild;
+    if (!ov) { this._trClosePopup(); return; }
+    this.shadowRoot.appendChild(ov);
+    const box = ov.firstElementChild;
+    if (this._trScroll) box.scrollTop = this._trScroll;
+    box.addEventListener('scroll', () => { this._trScroll = box.scrollTop; this._trArmTimer(); }, { passive: true });
+    ['pointerdown', 'wheel', 'touchstart'].forEach(ev => box.addEventListener(ev, () => this._trArmTimer(), { passive: true }));
+    ov.addEventListener('click', e => { if (e.target === ov) this._trClosePopup(); });
+    ov.querySelector('#tr-close')?.addEventListener('click', () => this._trClosePopup());
+    if (!this._trTimer) this._trArmTimer();
+  }
+
+  /** (Re)starts the auto-close timer of the transport popup */
+  _trArmTimer() {
+    clearTimeout(this._trTimer);
+    this._trTimer = setTimeout(() => this._trClosePopup(), this._trPopupMs || DS_TR_POPUP_MS);
+  }
+
+  _trClosePopup() {
+    clearTimeout(this._trTimer);
+    this._trTimer = null;
+    this._trOpen = false;
+    this.shadowRoot?.getElementById('tr-overlay')?.remove();
   }
 
   /** Popup: all departures −30 min / +2 h */

@@ -403,12 +403,39 @@
       // Electricity (03.06): Energy Dashboard settings + daily statistics
       if (msg && msg.type === 'energy/get_prefs') return JSON.parse(JSON.stringify(this._energyPrefs()));
       if (msg && msg.type === 'recorder/statistics_during_period') return this._energyStats(msg);
+      // Thermostat history (03.12): made-up 8 hours (cooling → heating → cooling), HA compressed format {s, a, lu}
+      if (msg && msg.type === 'history/history_during_period') return this._climHistory(msg);
       // Calendar (03.04): to find the new Remote Calendar entity from its config entry
       if (msg && msg.type === 'config/entity_registry/list') {
         return Object.entries(this._cals || {}).map(([eid, c]) => ({ entity_id: eid, config_entry_id: c.entry, platform: 'remote_calendar' }));
       }
       this._log(`ℹ WebSocket message not answered in the simulation: ${JSON.stringify(msg).slice(0, 120)}`);
       return {};
+    }
+
+    // ── Thermostat history (03.12) ────────────────────────────
+    _climHistory(msg) {
+      const t0 = Date.parse(msg.start_time), t1 = msg.end_time ? Date.parse(msg.end_time) : Date.now();
+      const out = {};
+      for (const id of msg.entity_ids || []) {
+        const st = this._states[id];
+        if (!st || !id.startsWith('climate.')) { out[id] = []; continue; }
+        const a0 = st.attributes || {}, end = parseFloat(a0.current_temperature) || 19;
+        const rows = [];
+        // 0–35 %: cooling, 35–70 %: heating (target 21.5), 70–100 %: off, slow cooling → current value
+        for (let i = 0, n = 32; i <= n; i++) {
+          const f = i / n, t = t0 + (t1 - t0) * f;
+          let cur, heat = f >= .35 && f < .7;
+          if (f < .35) cur = end + 1.2 - f * 2;
+          else if (heat) cur = Math.min(21.5, end + .5 + (f - .35) * 9);
+          else cur = Math.max(end, 21.3 - (f - .7) * 10);
+          rows.push({ s: heat ? 'heat' : 'off', lu: t / 1000,
+            a: Object.assign({}, a0, { current_temperature: Math.round(cur * 10) / 10, temperature: heat ? 21.5 : 5,
+              hvac_action: heat ? 'heating' : 'off' }) });
+        }
+        out[id] = rows;
+      }
+      return out;
     }
 
     // ── Electricity (03.06) ──────────────────────────────────────
